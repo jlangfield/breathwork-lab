@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Breathwork Magick — 5-Vector Elemental Lab</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --card: #181c26;
+      --text: #eef1f6;
+      --muted: #9aa3b2;
+      --earth: #2e8b57;
+      --air: #e6c229;
+      --water: #2b82c9;
+      --fire: #d94e3b;
+      --spirit: #6c5ce7;
+      --active-color: #6c5ce7;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px 48px;
+    }
+
+    header { text-align: center; max-width: 600px; margin-bottom: 20px; }
+    header h1 { font-size: 1.5rem; margin-bottom: 6px; letter-spacing: 0.3px; }
+    header p { color: var(--muted); font-size: 0.92rem; }
+
+    .container {
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid #262c3a;
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    /* 5-Element Compass */
+    .compass-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .compass {
+      position: relative;
+      width: 280px;
+      height: 280px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-rows: 1fr 1fr 1fr;
+      gap: 8px;
+      align-items: center;
+      justify-items: center;
+    }
+
+    .el-btn {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .el-btn span { font-size: 0.7rem; font-weight: 400; opacity: 0.9; margin-top: 2px; }
+    .el-btn:hover { transform: scale(1.06); }
+    .el-btn.selected { border-color: #fff; box-shadow: 0 0 22px var(--active-color); }
+
+    .el-air    { grid-column: 2; grid-row: 1; background: var(--air); color: #111; }
+    .el-water  { grid-column: 1; grid-row: 2; background: var(--water); }
+    .el-spirit { grid-column: 2; grid-row: 2; background: var(--spirit); width: 92px; height: 92px; }
+    .el-fire   { grid-column: 3; grid-row: 2; background: var(--fire); }
+    .el-earth  { grid-column: 2; grid-row: 3; background: var(--earth); }
+
+    /* Breathing Pacer Orb */
+    .pacer-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      min-height: 210px;
+      padding-top: 20px;
+      justify-content: center;
+    }
+
+    .orb {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: var(--active-color);
+      box-shadow: 0 0 28px var(--active-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+      transition: transform 0.95s ease-in-out, background 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .phase-label { font-size: 1.15rem; font-weight: 600; margin-top: 4px; }
+    .cue-text { color: var(--muted); font-size: 0.92rem; text-align: center; max-width: 460px; min-height: 2.6em; }
+
+    /* Controls */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 560px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 5px; }
+    select, input[type="range"] { width: 100%; }
+    select {
+      background: #10131b;
+      color: var(--text);
+      border: 1px solid #2e3647;
+      border-radius: 8px;
+      padding: 9px 10px;
+      font-size: 0.92rem;
+    }
+
+    .voice-row {
+      display: flex;
+      gap: 10px;
+      align-items: stretch;
+    }
+    .voice-row select { flex: 1; }
+    .btn-test {
+      background: #2c3344;
+      color: var(--text);
+      border: 1px solid #3d465c;
+      border-radius: 8px;
+      padding: 0 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-test:hover { background: #384056; }
+
+    .toggles { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 12px; font-size: 0.88rem; }
+    .toggles label { display: flex; align-items: center; gap: 6px; color: var(--text); margin: 0; cursor: pointer; }
+
+    .btn-row { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+    button.action {
+      flex: 1;
+      min-width: 120px;
+      padding: 11px 16px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .btn-start { background: var(--active-color); color: #fff; }
+    .btn-stop { background: #2c3344; color: var(--text); }
+
+    .slider-row { display: flex; align-items: center; gap: 10px; }
+    .badge { font-weight: 700; min-width: 42px; text-align: center; }
+
+    .log-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-top: 10px; font-size: 0.86rem; }
+    .log-item {
+      background: #12151e;
+      border: 1px solid #232938;
+      border-radius: 8px;
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .muted { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Breathwork Magick — 5-Vector Lab</h1>
+    <p>Tap an element on the compass or choose how you feel below to launch a guided breathwork &amp; pentatonic drone session.</p>
+  </header>
+
+  <main class="container">
+    <!-- Interactive Compass + Pacer -->
+    <section class="panel compass-wrap">
+      <div class="compass">
+        <button type="button" class="el-btn el-air" data-el="air">AIR<span>YAM • G</span></button>
+        <button type="button" class="el-btn el-water" data-el="water">WATER<span>VAM • D</span></button>
+        <button type="button" class="el-btn el-spirit selected" data-el="spirit">SPIRIT<span>HAM • A</span></button>
+        <button type="button" class="el-btn el-fire" data-el="fire">FIRE<span>RAM • E</span></button>
+        <button type="button" class="el-btn el-earth" data-el="earth">EARTH<span>LAM • C</span></button>
+      </div>
+
+      <div class="pacer-box">
+        <div id="orb" class="orb">Ready</div>
+        <div id="phaseLabel" class="phase-label">Spirit Wheel (Akasha)</div>
+        <div id="cueText" class="cue-text">Akasha Mudra, middle finger to thumb on both hands. Gather breath evenly from all directions into the chest center.</div>
+      </div>
+
+      <div class="btn-row" style="width: 100%; max-width: 340px;">
+        <button type="button" id="startBtn" class="action btn-start">Start Session</button>
+        <button type="button" id="stopBtn" class="action btn-stop">Stop</button>
+      </div>
+    </section>
+
+    <!-- Check-In & Settings -->
+    <section class="panel">
+      <div class="grid-2">
+        <div>
+          <label for="stateSelect">How are you feeling? (Field Guide Preset)</label>
+          <select id="stateSelect">
+            <option value="earth">Anxiety / Racing Thoughts (Earth • 1:1:2)</option>
+            <option value="fire">Depression / Low Drive (Fire • 4-2 Energizing)</option>
+            <option value="water">Anger / Irritability (Water • 1:1:2)</option>
+            <option value="spirit" selected>Stress / Overwhelm (Spirit • 4-4-4-4 Box)</option>
+            <option value="air">Brain Fog / Stuck (Air • 4-2 Energizing)</option>
+            <option value="sleep">Sleep / Nighttime Rest (Earth/Water • 3-3-6)</option>
+          </select>
+        </div>
+        <div>
+          <label for="cyclesSelect">Session Length</label>
+          <select id="cyclesSelect">
+            <option value="3">Quick Reset (3 cycles)</option>
+            <option value="5" selected>Standard Practice (5 cycles)</option>
+            <option value="8">Deep Calibration (8 cycles)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="toggles">
+        <label><input type="checkbox" id="droneToggle" checked /> Pentatonic Drone (Web Audio)</label>
+        <label><input type="checkbox" id="voiceToggle" checked /> Spoken Counting &amp; Mantras</label>
+        <label><input type="checkbox" id="exhaleMantraToggle" /> Method A (Speak Mantra on Exhale)</label>
+      </div>
+
+      <div style="margin-top: 14px;">
+        <label for="voiceSelect">Voice (System Voices on Your Mac)</label>
+        <div class="voice-row">
+          <select id="voiceSelect">
+            <option value="">Loading voices...</option>
+          </select>
+          <button type="button" id="testVoiceBtn" class="btn-test">Test Voice</button>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top: 14px;">
+        <div>
+          <label for="rateSlider">Voice Speed: <span id="rateVal" class="badge">0.85×</span></label>
+          <div class="slider-row">
+            <span class="muted">0.6</span>
+            <input type="range" id="rateSlider" min="0.6" max="1.1" step="0.05" value="0.85" />
+            <span class="muted">1.1</span>
+          </div>
+        </div>
+        <div>
+          <label for="pitchSlider">Voice Pitch: <span id="pitchVal" class="badge">0.92</span></label>
+          <div class="slider-row">
+            <span class="muted">0.6</span>
+            <input type="range" id="pitchSlider" min="0.6" max="1.4" step="0.02" value="0.92" />
+            <span class="muted">1.4</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top: 14px;">
+        <div>
+          <label for="pauseSlider">Pause After Each Sentence: <span id="pauseVal" class="badge">1.0s</span></label>
+          <div class="slider-row">
+            <span class="muted">0s</span>
+            <input type="range" id="pauseSlider" min="0" max="4" step="0.5" value="1" />
+            <span class="muted">4s</span>
+          </div>
+        </div>
+        <div>
+          <label for="droneVolSlider">Drone Volume: <span id="droneVolVal" class="badge">50%</span></label>
+          <div class="slider-row">
+            <span class="muted">0%</span>
+            <input type="range" id="droneVolSlider" min="0" max="100" step="5" value="50" />
+            <span class="muted">100%</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: 14px;">
+        <label for="beforeSlider">Before Intensity Check (0–10): <span id="beforeVal" class="badge">5</span></label>
+        <div class="slider-row">
+          <span class="muted">0</span>
+          <input type="range" id="beforeSlider" min="0" max="10" value="5" />
+          <span class="muted">10</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- After Check & Local Log -->
+    <section class="panel" id="afterPanel" style="display: none;">
+      <label for="afterSlider">Session Complete! Rate how you feel now (0–10): <span id="afterVal" class="badge">3</span></label>
+      <div class="slider-row">
+        <span class="muted">0</span>
+        <input type="range" id="afterSlider" min="0" max="10" value="3" />
+        <span class="muted">10</span>
+      </div>
+      <div class="btn-row">
+        <button type="button" id="saveLogBtn" class="action btn-start">Save to N=1 Lab Log</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h2 style="font-size: 1rem;">Personal N=1 Lab Log (Local Browser)</h2>
+        <button type="button" id="clearLogBtn" class="btn-stop" style="padding: 4px 10px; border-radius: 6px; border: none; font-size: 0.78rem; cursor: pointer;">Clear</button>
+      </div>
+      <ul id="logList" class="log-list"></ul>
+    </section>
+  </main>
+
+  <script>
+    const NUMBER_WORDS = ["", "one", "two", "three", "four", "five", "six", "seven", "eight"];
+
+    const ELEMENTS = {
+      earth: {
+        name: "Earth (Prithvi)", color: "#2e8b57", freq: 130.81, mantra: "LAM", spoken: "Lum",
+        ratio: { inhale: 4, hold: 4, exhale: 8, rest: 0 },
+        cue: "Prithvi Mudra, ring finger to thumb on both hands. Draw breath down into your belly, hips, and feet."
+      },
+      water: {
+        name: "Water (Varuna)", color: "#2b82c9", freq: 146.83, mantra: "VAM", spoken: "Vum",
+        ratio: { inhale: 4, hold: 4, exhale: 8, rest: 0 },
+        cue: "Varun Mudra, pinky to thumb on your left hand. Soften and expand into your left ribcage and flank."
+      },
+      fire: {
+        name: "Fire (Agni)", color: "#d94e3b", freq: 164.81, mantra: "RAM", spoken: "Rahm",
+        ratio: { inhale: 4, hold: 0, exhale: 2, rest: 0 },
+        cue: "Agni Mudra, ring finger under thumb on your right hand. Draw warm breath into your solar plexus and right flank."
+      },
+      air: {
+        name: "Air (Vayu)", color: "#e6c229", freq: 196.00, mantra: "YAM", spoken: "Yahm",
+        ratio: { inhale: 4, hold: 0, exhale: 2, rest: 0 },
+        cue: "Vayu Mudra, index finger under thumb on both hands. Lift breath smoothly upward through your throat and crown."
+      },
+      spirit: {
+        name: "Spirit Wheel (Akasha)", color: "#6c5ce7", freq: 220.00, mantra: "HAM", spoken: "Hahm",
+        ratio: { inhale: 4, hold: 4, exhale: 4, rest: 4 },
+        cue: "Akasha Mudra, middle finger to thumb on both hands. Gather breath evenly from all directions into the chest center."
+      },
+      sleep: {
+        name: "Sleep Wind-Down (Earth & Water)", color: "#2e8b57", freq: 130.81, mantra: "LAM", spoken: "Lum",
+        ratio: { inhale: 3, hold: 3, exhale: 6, rest: 0 },
+        cue: "Rest your ring fingers lightly to your thumbs. Let your whole body sink heavier with each slow exhale."
+      }
+    };
+
+    let currentKey = "spirit";
+    let timer = null;
+    let running = false;
+    let audioCtx = null;
+    let droneOsc = null;
+    let droneGain = null;
+    let availableVoices = [];
+
+    const orb = document.getElementById("orb");
+    const phaseLabel = document.getElementById("phaseLabel");
+    const cueText = document.getElementById("cueText");
+    const stateSelect = document.getElementById("stateSelect");
+    const cyclesSelect = document.getElementById("cyclesSelect");
+    const voiceSelect = document.getElementById("voiceSelect");
+    const rateSlider = document.getElementById("rateSlider");
+    const rateVal = document.getElementById("rateVal");
+    const pitchSlider = document.getElementById("pitchSlider");
+    const pitchVal = document.getElementById("pitchVal");
+    const pauseSlider = document.getElementById("pauseSlider");
+    const pauseVal = document.getElementById("pauseVal");
+    const droneVolSlider = document.getElementById("droneVolSlider");
+    const droneVolVal = document.getElementById("droneVolVal");
+    const beforeSlider = document.getElementById("beforeSlider");
+    const afterSlider = document.getElementById("afterSlider");
+    const beforeVal = document.getElementById("beforeVal");
+    const afterVal = document.getElementById("afterVal");
+    const afterPanel = document.getElementById("afterPanel");
+    const logList = document.getElementById("logList");
+
+    function loadVoices() {
+      if (!("speechSynthesis" in window)) return;
+      availableVoices = window.speechSynthesis.getVoices();
+      const englishVoices = availableVoices.filter(v => v.lang && v.lang.toLowerCase().startsWith("en"));
+      const list = englishVoices.length ? englishVoices : availableVoices;
+      if (!list.length) return;
+
+      const prevSelected = voiceSelect.value;
+      voiceSelect.innerHTML = list.map(v => `<option value="${v.name}">${v.name} (${v.lang})</option>`).join("");
+
+      // Preserve user pick if already selected, otherwise default to Tessa (preferring Enhanced/Premium)
+      if (prevSelected && list.some(v => v.name === prevSelected)) {
+        voiceSelect.value = prevSelected;
+      } else {
+        const tessa =
+          list.find(v => v.name.toLowerCase().includes("tessa") && /enhanced|premium/i.test(v.name)) ||
+          list.find(v => v.name.toLowerCase().includes("tessa"));
+        if (tessa) voiceSelect.value = tessa.name;
+      }
+    }
+    loadVoices();
+    if ("speechSynthesis" in window && window.speechSynthesis.onvoiceschanged !== undefined) {
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function getTargetGain() {
+      return Math.max(0.0001, (Number(droneVolSlider.value) / 100) * 0.4);
+    }
+
+    function setElement(key) {
+      if (!ELEMENTS[key]) return;
+      if (running) stopSession(false);
+      currentKey = key;
+      const el = ELEMENTS[key];
+      document.documentElement.style.setProperty("--active-color", el.color);
+      document.querySelectorAll(".el-btn").forEach(b => {
+        b.classList.toggle("selected", b.getAttribute("data-el") === key);
+      });
+      phaseLabel.textContent = el.name;
+      cueText.textContent = el.cue;
+      orb.style.background = el.color;
+      orb.style.boxShadow = `0 0 28px ${el.color}`;
+      orb.textContent = "Ready";
+    }
+
+    document.querySelectorAll(".el-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-el");
+        setElement(key);
+        if (stateSelect.querySelector(`option[value="${key}"]`)) {
+          stateSelect.value = key;
+        }
+      });
+    });
+
+    stateSelect.addEventListener("change", () => setElement(stateSelect.value));
+    rateSlider.addEventListener("input", () => rateVal.textContent = `${Number(rateSlider.value).toFixed(2)}×`);
+    pitchSlider.addEventListener("input", () => pitchVal.textContent = Number(pitchSlider.value).toFixed(2));
+    pauseSlider.addEventListener("input", () => pauseVal.textContent = `${Number(pauseSlider.value).toFixed(1)}s`);
+    droneVolSlider.addEventListener("input", () => {
+      droneVolVal.textContent = `${droneVolSlider.value}%`;
+      if (droneGain && audioCtx) {
+        droneGain.gain.setTargetAtTime(getTargetGain(), audioCtx.currentTime, 0.08);
+      }
+    });
+    beforeSlider.addEventListener("input", () => beforeVal.textContent = beforeSlider.value);
+    afterSlider.addEventListener("input", () => afterVal.textContent = afterSlider.value);
+
+    document.getElementById("testVoiceBtn").addEventListener("click", () => {
+      try {
+        if (!("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.resume();
+        const u = new SpeechSynthesisUtterance("Inhale, two, three, four. Hold, Lum. Exhale slowly.");
+        const chosen = availableVoices.find(v => v.name === voiceSelect.value);
+        if (chosen) u.voice = chosen;
+        u.rate = Number(rateSlider.value);
+        u.pitch = Number(pitchSlider.value);
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    });
+
+    function speak(text, onDone = null) {
+      try {
+        if (!document.getElementById("voiceToggle").checked || !("speechSynthesis" in window)) {
+          if (onDone) onDone();
+          return;
+        }
+        window.speechSynthesis.resume();
+        const u = new SpeechSynthesisUtterance(text);
+        const chosen = availableVoices.find(v => v.name === voiceSelect.value);
+        if (chosen) u.voice = chosen;
+        u.rate = Number(rateSlider.value);
+        u.pitch = Number(pitchSlider.value);
+        if (onDone) u.onend = onDone;
+        window.speechSynthesis.speak(u);
+      } catch (e) {
+        if (onDone) onDone();
+      }
+    }
+
+    function speakSentences(text, onAllDone = null) {
+      const pauseMs = Number(pauseSlider.value) * 1000;
+      const sentences = text.match(/[^.!?]+[.!?]*/g)?.map(s => s.trim()).filter(Boolean) || [text];
+      let idx = 0;
+
+      function nextSentence() {
+        if (!running && idx > 0) return;
+        if (idx >= sentences.length) {
+          if (onAllDone) onAllDone();
+          return;
+        }
+        const current = sentences[idx++];
+        speak(current, () => {
+          if (!running && idx < sentences.length) return;
+          if (pauseMs > 0 && (idx < sentences.length || onAllDone)) {
+            timer = setTimeout(nextSentence, pauseMs);
+          } else {
+            nextSentence();
+          }
+        });
+      }
+      nextSentence();
+    }
+
+    function startDrone(freq) {
+      try {
+        if (!document.getElementById("droneToggle").checked) return;
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        audioCtx = new AudioContextClass();
+        droneOsc = audioCtx.createOscillator();
+        droneGain = audioCtx.createGain();
+        droneOsc.type = "sine";
+        droneOsc.frequency.value = freq;
+        droneGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+        droneGain.gain.exponentialRampToValueAtTime(getTargetGain(), audioCtx.currentTime + 1.2);
+        droneOsc.connect(droneGain).connect(audioCtx.destination);
+        droneOsc.start();
+      } catch (e) {}
+    }
+
+    function stopDrone() {
+      try {
+        if (droneGain && audioCtx) {
+          droneGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.4);
+          const osc = droneOsc;
+          const ctx = audioCtx;
+          droneOsc = null;
+          droneGain = null;
+          audioCtx = null;
+          setTimeout(() => {
+            try { osc?.stop(); ctx?.close(); } catch (e) {}
+          }, 450);
+        }
+      } catch (e) {}
+    }
+
+    function stopSession(completed = false) {
+      running = false;
+      clearTimeout(timer);
+      stopDrone();
+      try {
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      } catch (e) {}
+      orb.style.transform = "scale(1)";
+      orb.textContent = completed ? "Done" : "Ready";
+      if (completed) {
+        phaseLabel.textContent = "Session Complete";
+        speakSentences("Session complete. Let your breathing return to its natural rhythm, and notice how your body feels right now.");
+        afterSlider.value = Math.max(0, Number(beforeSlider.value) - 2);
+        afterVal.textContent = afterSlider.value;
+        afterPanel.style.display = "block";
+      }
+    }
+
+    function startSession() {
+      stopSession(false);
+      afterPanel.style.display = "none";
+      const el = ELEMENTS[currentKey];
+      const totalCycles = Number(cyclesSelect.value);
+      const useMethodA = document.getElementById("exhaleMantraToggle").checked;
+
+      const phases = [];
+      if (el.ratio.inhale) phases.push({ type: "inhale", label: "Inhale", sec: el.ratio.inhale });
+      if (el.ratio.hold)   phases.push({ type: "hold", label: `Hold • ${el.mantra}`, sec: el.ratio.hold });
+      if (el.ratio.exhale) phases.push({ type: "exhale", label: useMethodA ? `Exhale • ${el.mantra}` : "Exhale", sec: el.ratio.exhale });
+      if (el.ratio.rest)   phases.push({ type: "rest", label: "Rest", sec: el.ratio.rest });
+
+      running = true;
+      startDrone(el.freq);
+
+      let cycle = 1;
+      let pIdx = 0;
+
+      function getBeatMs() {
+        const rate = Number(rateSlider.value);
+        return Math.round(1000 / Math.min(rate, 0.95));
+      }
+
+      function runPhase() {
+        if (!running) return;
+        const p = phases[pIdx];
+        let count = 1;
+        const beatMs = getBeatMs();
+        orb.style.transition = `transform ${beatMs}ms ease-in-out, background 0.3s ease, box-shadow 0.3s ease`;
+        phaseLabel.textContent = `${p.label} — Cycle ${cycle}/${totalCycles}`;
+
+        function tick() {
+          if (!running) return;
+          orb.textContent = count;
+
+          const minScale = 0.85;
+          const maxScale = 1.32;
+          const progress = count / p.sec;
+          if (p.type === "inhale") {
+            const s = minScale + (maxScale - minScale) * progress;
+            orb.style.transform = `scale(${s.toFixed(3)})`;
+          } else if (p.type === "hold") {
+            orb.style.transform = `scale(${maxScale})`;
+          } else if (p.type === "exhale") {
+            const s = maxScale - (maxScale - minScale) * progress;
+            orb.style.transform = `scale(${s.toFixed(3)})`;
+          } else if (p.type === "rest") {
+            orb.style.transform = `scale(${minScale})`;
+          }
+
+          if (p.type === "inhale") {
+            speak(count === 1 ? "Inhale" : (NUMBER_WORDS[count] || String(count)));
+          } else if (p.type === "hold") {
+            speak(count === 1 ? "Hold" : el.spoken);
+          } else if (p.type === "exhale") {
+            if (useMethodA) {
+              speak(el.spoken);
+            } else {
+              speak(count === 1 ? "Exhale" : (NUMBER_WORDS[count] || String(count)));
+            }
+          } else if (p.type === "rest") {
+            speak(count === 1 ? "Rest" : (NUMBER_WORDS[count] || String(count)));
+          }
+
+          if (count >= p.sec) {
+            pIdx++;
+            if (pIdx >= phases.length) {
+              pIdx = 0;
+              cycle++;
+              if (cycle > totalCycles) {
+                timer = setTimeout(() => stopSession(true), beatMs);
+                return;
+              }
+            }
+            timer = setTimeout(runPhase, beatMs);
+            return;
+          }
+          count++;
+          timer = setTimeout(tick, beatMs);
+        }
+        tick();
+      }
+
+      speakSentences(el.cue, () => {
+        if (!running) return;
+        runPhase();
+      });
+    }
+
+    document.getElementById("startBtn").addEventListener("click", startSession);
+    document.getElementById("stopBtn").addEventListener("click", () => stopSession(false));
+
+    function renderLogs() {
+      const logs = JSON.parse(localStorage.getItem("bm_lab_logs") || "[]");
+      if (!logs.length) {
+        logList.innerHTML = `<li class="muted">No sessions logged yet. Run a practice to record your first N=1 check-in.</li>`;
+        return;
+      }
+      logList.innerHTML = logs.slice(0, 10).map(item => `
+        <li class="log-item">
+          <span><strong>${item.element}</strong> • ${item.date}</span>
+          <span>${item.before} → <strong>${item.after}</strong> / 10</span>
+        </li>
+      `).join("");
+    }
+
+    document.getElementById("saveLogBtn").addEventListener("click", () => {
+      const logs = JSON.parse(localStorage.getItem("bm_lab_logs") || "[]");
+      logs.unshift({
+        date: new Date().toLocaleDateString() + " " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+        element: ELEMENTS[currentKey].name,
+        before: beforeSlider.value,
+        after: afterSlider.value
+      });
+      localStorage.setItem("bm_lab_logs", JSON.stringify(logs));
+      afterPanel.style.display = "none";
+      renderLogs();
+    });
+
+    document.getElementById("clearLogBtn").addEventListener("click", () => {
+      localStorage.removeItem("bm_lab_logs");
+      renderLogs();
+    });
+
+    setElement("spirit");
+    renderLogs();
+  </script>
+</body>
+</html>
