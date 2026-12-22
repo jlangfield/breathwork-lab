@@ -39,7 +39,7 @@ header p { color: var(--muted); font-size: 0.92rem; }
   padding: 18px;
 }
 
-/* 5-Element Compass */
+/* 5-Element Compass (Non-clickable live indicator) */
 .compass-wrap {
   display: flex;
   flex-direction: column;
@@ -57,6 +57,7 @@ header p { color: var(--muted); font-size: 0.92rem; }
   gap: 8px;
   align-items: center;
   justify-items: center;
+  user-select: none;
 }
 
 .el-btn {
@@ -69,7 +70,8 @@ header p { color: var(--muted); font-size: 0.92rem; }
   color: #fff;
   font-weight: 700;
   font-size: 0.84rem;
-  cursor: pointer;
+  cursor: default;
+  pointer-events: none;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -78,8 +80,7 @@ header p { color: var(--muted); font-size: 0.92rem; }
 }
 .el-btn .el-label, .el-btn span { position: relative; z-index: 2; }
 .el-btn span { font-size: 0.68rem; font-weight: 500; opacity: 0.92; margin-top: 2px; }
-.el-btn:hover { transform: scale(1.06); }
-.el-btn.selected { border-color: #fff; box-shadow: 0 0 22px var(--active-color); }
+.el-btn.selected { border-color: #fff; box-shadow: 0 0 22px var(--active-color); transform: scale(1.04); }
 
 .el-air    { grid-column: 2; grid-row: 1; }
 .el-water  { grid-column: 1; grid-row: 2; }
@@ -127,6 +128,7 @@ body.style-solid .symbol-mark { display: none; }
   font-size: 1.4rem;
   font-weight: 700;
   margin-bottom: 24px;
+  user-select: none;
   transition: transform 0.95s ease-in-out, background-color 0.4s ease, box-shadow 0.4s ease, color 0.3s ease;
 }
 .orb-text { position: relative; z-index: 2; }
@@ -188,7 +190,7 @@ body.style-solid .symbol-mark { display: none; }
 /* High-Charge Nudge (Book Ch. 2) */
 .charge-alert {
   display: none;
-  margin-top: 10px;
+  margin-top: 12px;
   padding: 10px 12px;
   border-radius: 9px;
   background: rgba(46, 139, 87, 0.14);
@@ -199,6 +201,13 @@ body.style-solid .symbol-mark { display: none; }
   justify-content: space-between;
   gap: 10px;
   flex-wrap: wrap;
+}
+
+/* Merged CBT Check-In Row at Bottom of Practice Box */
+.cbt-inline {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
 }
 
 /* Mode Segmented Switch */
@@ -224,24 +233,6 @@ body.style-solid .symbol-mark { display: none; }
   transition: background 0.2s ease, color 0.2s ease;
 }
 .mode-btn.active { background: var(--active-color); color: var(--active-text); }
-
-/* Collapsible Cards */
-details.panel { padding: 0; overflow: hidden; }
-details.panel summary {
-  padding: 14px 18px;
-  cursor: pointer;
-  font-weight: 600;
-  font-size: 0.95rem;
-  list-style: none;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  user-select: none;
-}
-details.panel summary::-webkit-details-marker { display: none; }
-details.panel summary::after { content: "＋"; color: var(--muted); font-size: 1.05rem; }
-details.panel[open] summary::after { content: "－"; }
-.details-body { padding: 14px 18px 18px; border-top: 1px solid var(--border); }
 
 /* Controls */
 .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }

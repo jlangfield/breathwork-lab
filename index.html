@@ -3,94 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Breathwork Magick — 5-Vector Elemental Lab</title>
+  <title>Breathwork Magick Lab</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body class="style-solid">
   <header>
-    <h1>Breathwork Magick — 5-Vector Lab</h1>
-    <p>Tap an element on the compass or choose a Field Guide script below to calibrate breath, mudra, mantra, and pentatonic resonance.</p>
+    <h1>Breathwork Magick Lab</h1>
+    <p>Choose a Practice Style and click on Start Session below to start your practice.</p>
   </header>
 
   <main class="container">
-    <!-- Interactive Compass + Pacer + Merged Field Guide -->
-    <section class="panel compass-wrap">
-      <div class="compass">
-        <button type="button" class="el-btn el-air" data-el="air">
-          <div class="symbol-mark"></div>
-          <div class="el-label">AIR</div><span>YAM • G</span>
-        </button>
-        <button type="button" class="el-btn el-water" data-el="water">
-          <div class="symbol-mark"></div>
-          <div class="el-label">WATER</div><span>VAM • D</span>
-        </button>
-        <button type="button" class="el-btn el-spirit" data-el="spirit">
-          <div class="symbol-mark"></div>
-          <div class="el-label">SPIRIT</div><span>HAM • A</span>
-        </button>
-        <button type="button" class="el-btn el-fire" data-el="fire">
-          <div class="symbol-mark"></div>
-          <div class="el-label">FIRE</div><span>RAM • E</span>
-        </button>
-        <button type="button" class="el-btn el-earth selected" data-el="earth">
-          <div class="symbol-mark"></div>
-          <div class="el-label">EARTH</div><span>LAM • C</span>
-        </button>
-      </div>
-
-      <div class="pacer-box">
-        <div id="orb" class="orb">
-          <div class="symbol-mark" id="orbSymbol"></div>
-          <span id="orbText" class="orb-text">Ready</span>
-        </div>
-        <div id="stageBadge" class="stage-badge"></div>
-        <div id="phaseLabel" class="phase-label">Earth (Prithvi)</div>
-
-        <div class="guide-strip">
-          <div class="guide-pill"><span>Mudra:</span><strong id="guideMudra">Prithvi Mudra</strong></div>
-          <div class="guide-pill"><span>Mantra:</span><strong id="guideMantra">LAM ("Luhm")</strong></div>
-          <div class="guide-pill"><span>Ratio:</span><strong id="guideRatio">4 • 4 • 8 (1:1:2)</strong></div>
-          <div class="guide-pill"><span>Drone:</span><strong id="guideNote">C3 (130.81 Hz)</strong></div>
-        </div>
-
-        <p class="guide-focus" id="guideFocus">Focus: Grounding, slowing racing thoughts, and anchoring attention into the lower body.</p>
-        <div id="cueText" class="cue-text">Prithvi Mudra, ring finger to thumb on both hands. Draw breath down into your belly, hips, and feet.</div>
-      </div>
-
-      <div class="btn-row" style="width: 100%; max-width: 340px;">
-        <button type="button" id="startBtn" class="action btn-start">Start Session</button>
-        <button type="button" id="stopBtn" class="action btn-stop">Stop</button>
-      </div>
-    </section>
-
-    <!-- Collapsible Thought Distortion / Cognitive Reframe Check-In -->
-    <details class="panel">
-      <summary>Optional: 3-Point Baseline &amp; Thought Reframe (CBT Check-In)</summary>
-      <div class="details-body">
-        <div class="grid-2">
-          <div>
-            <label for="distortionSelect">Thought Pattern / Distortion</label>
-            <select id="distortionSelect">
-              <option value="">— None / Skip —</option>
-              <option value="Catastrophizing">Catastrophizing (worst-case spiral)</option>
-              <option value="All-or-Nothing">All-or-Nothing Thinking</option>
-              <option value="Mind Reading">Mind Reading (assuming what others think)</option>
-              <option value="Should Statements">Should / Must Statements</option>
-              <option value="Emotional Reasoning">Emotional Reasoning ("Feelings are not facts")</option>
-              <option value="Urge / Craving Wave">Urge / Craving Wave (90-Second Somatic Reset)</option>
-              <option value="Overwhelmed">General Overwhelm / Stress</option>
-            </select>
-          </div>
-          <div>
-            <label for="thoughtInput">One-line Trigger Thought or Sensation (optional)</label>
-            <input type="text" id="thoughtInput" placeholder="e.g., Jaw tight, racing mind before interview..." />
-          </div>
-        </div>
-      </div>
-    </details>
-
-    <!-- Main Controls & Settings -->
-    <section class="panel">
+    <!-- Practice Controls & Settings (above the orb box) -->
+    <section class="panel" id="practiceBox">
       <label>Practice Style</label>
       <div class="mode-switch">
         <button type="button" id="modeQuickBtn" class="mode-btn active">Quick Breathwork</button>
@@ -240,6 +164,77 @@
       <div id="chargeAlert" class="charge-alert">
         <span><strong>High Charge (7–10):</strong> Book Ch. 2 recommends grounding in Earth (1:1:2) first until intensity drops below 6.</span>
         <button type="button" id="switchEarthBtn" class="btn-small">Switch to Earth</button>
+      </div>
+
+      <!-- Merged Thought Distortion & Trigger Fields at Bottom of Practice Box -->
+      <div class="grid-2 cbt-inline">
+        <div>
+          <label for="distortionSelect">Thought Distortion</label>
+          <select id="distortionSelect">
+            <option value="">— None / Skip —</option>
+            <option value="Catastrophizing">Catastrophizing (worst-case spiral)</option>
+            <option value="All-or-Nothing">All-or-Nothing Thinking</option>
+            <option value="Mind Reading">Mind Reading (assuming what others think)</option>
+            <option value="Should Statements">Should / Must Statements</option>
+            <option value="Emotional Reasoning">Emotional Reasoning ("Feelings are not facts")</option>
+            <option value="Urge / Craving Wave">Urge / Craving Wave (90-Second Somatic Reset)</option>
+            <option value="Overwhelmed">General Overwhelm / Stress</option>
+          </select>
+        </div>
+        <div>
+          <label for="thoughtInput">Trigger Thought or Sensation</label>
+          <input type="text" id="thoughtInput" placeholder="e.g., Jaw tight, racing mind before interview..." />
+        </div>
+      </div>
+    </section>
+
+    <!-- Compass + Pacer Orb Box (Non-clickable display) -->
+    <section class="panel compass-wrap" id="orbBox" aria-label="Elemental Compass and Breath Pacer">
+      <div class="compass" aria-hidden="true">
+        <div class="el-btn el-air" data-el="air">
+          <div class="symbol-mark"></div>
+          <div class="el-label">AIR</div><span>YAM • G</span>
+        </div>
+        <div class="el-btn el-water" data-el="water">
+          <div class="symbol-mark"></div>
+          <div class="el-label">WATER</div><span>VAM • D</span>
+        </div>
+        <div class="el-btn el-spirit" data-el="spirit">
+          <div class="symbol-mark"></div>
+          <div class="el-label">SPIRIT</div><span>HAM • A</span>
+        </div>
+        <div class="el-btn el-fire" data-el="fire">
+          <div class="symbol-mark"></div>
+          <div class="el-label">FIRE</div><span>RAM • E</span>
+        </div>
+        <div class="el-btn el-earth selected" data-el="earth">
+          <div class="symbol-mark"></div>
+          <div class="el-label">EARTH</div><span>LAM • C</span>
+        </div>
+      </div>
+
+      <div class="pacer-box">
+        <div id="orb" class="orb">
+          <div class="symbol-mark" id="orbSymbol"></div>
+          <span id="orbText" class="orb-text">Ready</span>
+        </div>
+        <div id="stageBadge" class="stage-badge"></div>
+        <div id="phaseLabel" class="phase-label">Earth (Prithvi)</div>
+
+        <div class="guide-strip">
+          <div class="guide-pill"><span>Mudra:</span><strong id="guideMudra">Prithvi Mudra</strong></div>
+          <div class="guide-pill"><span>Mantra:</span><strong id="guideMantra">LAM ("Luhm")</strong></div>
+          <div class="guide-pill"><span>Ratio:</span><strong id="guideRatio">4 • 4 • 8 (1:1:2)</strong></div>
+          <div class="guide-pill"><span>Drone:</span><strong id="guideNote">C3 (130.81 Hz)</strong></div>
+        </div>
+
+        <p class="guide-focus" id="guideFocus">Focus: Grounding, slowing racing thoughts, and anchoring attention into the lower body.</p>
+        <div id="cueText" class="cue-text">Prithvi Mudra, ring finger to thumb on both hands. Draw breath down into your belly, hips, and feet.</div>
+      </div>
+
+      <div class="btn-row" style="width: 100%; max-width: 340px;">
+        <button type="button" id="startBtn" class="action btn-start">Start Session</button>
+        <button type="button" id="stopBtn" class="action btn-stop">Stop</button>
       </div>
     </section>
 

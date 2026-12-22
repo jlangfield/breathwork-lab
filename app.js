@@ -268,22 +268,8 @@ function selectPreset(presetKey) {
   if (presetKey === "interview") methodSelect.value = "C";
   renderActiveElement(preset.stages[0].el);
   orbText.textContent = "Ready";
+  checkHighCharge();
 }
-
-document.querySelectorAll(".el-btn").forEach(btn => {
-  btn.addEventListener("click", () => {
-    const elKey = btn.getAttribute("data-el");
-    if (running) stopSession(false);
-    clearTimeout(previewTimer);
-    try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (e) {}
-    currentPresetKey = elKey;
-    if (stateSelect.querySelector(`option[value="${elKey}"]`)) {
-      stateSelect.value = elKey;
-    }
-    renderActiveElement(elKey);
-    orbText.textContent = "Ready";
-  });
-});
 
 stateSelect.addEventListener("change", () => selectPreset(stateSelect.value));
 ratioSelect.addEventListener("change", () => updateFieldGuide(currentElKey));
@@ -715,7 +701,8 @@ document.getElementById("exportCsvBtn").addEventListener("click", () => {
   const esc = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
   const header = ["Date", "Practice / Element", "Style", "Method", "Ratio", "Before (0-10)", "After (0-10)", "Distortion", "Thought"];
   const rows = logs.map(l => [l.date, l.element, l.mode || "", l.method || "", l.ratio || "", l.before, l.after, l.distortion || "", l.thought || ""].map(esc).join(","));
-  const csv = [header.join(","), ...rows].join("\n");
+  const csv = [header.join(","), ...rows].join("
+");
   const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
