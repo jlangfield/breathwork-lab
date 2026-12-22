@@ -425,12 +425,13 @@ document.getElementById("testVoiceBtn").addEventListener("click", () => {
   } catch (e) {}
 });
 
-function speak(text, onDone = null) {
+function speak(text, onDone = null, interrupt = false) {
   try {
     if (!document.getElementById("voiceToggle").checked || !("speechSynthesis" in window)) {
       if (onDone) onDone();
       return;
     }
+    if (interrupt) window.speechSynthesis.cancel();
     window.speechSynthesis.resume();
     const u = new SpeechSynthesisUtterance(text);
     const chosen = availableVoices.find(v => v.name === voiceSelect.value);
@@ -670,24 +671,24 @@ function startSession() {
 
         if (p.type === "inhale") {
           if (method === "C") {
-            speak(count === 1 ? `Inhale, ${el.spokenMantra}` : el.spokenMantra);
+            speak(count === 1 ? `Inhale, ${el.spokenMantra}` : el.spokenMantra, null, true);
           } else {
-            speak(count === 1 ? "Inhale" : (NUMBER_WORDS[count] || String(count)));
+            speak(count === 1 ? "Inhale" : (NUMBER_WORDS[count] || String(count)), null, true);
           }
         } else if (p.type === "hold") {
           if (method === "A") {
-            speak(count === 1 ? "Hold" : (NUMBER_WORDS[count] || String(count)));
+            speak(count === 1 ? "Hold" : (NUMBER_WORDS[count] || String(count)), null, true);
           } else {
-            speak(count === 1 ? "Hold" : el.spokenMantra);
+            speak(count === 1 ? "Hold" : el.spokenMantra, null, true);
           }
         } else if (p.type === "exhale") {
           if (method === "A") {
-            speak(count === 1 ? `Exhale, ${el.spokenMantra}` : el.spokenMantra);
+            speak(count === 1 ? `Exhale, ${el.spokenMantra}` : el.spokenMantra, null, true);
           } else {
-            speak(count === 1 ? "Exhale" : (NUMBER_WORDS[count] || String(count)));
+            speak(count === 1 ? "Exhale" : (NUMBER_WORDS[count] || String(count)), null, true);
           }
         } else if (p.type === "rest") {
-          speak(count === 1 ? "Rest" : (NUMBER_WORDS[count] || String(count)));
+          speak(count === 1 ? "Rest" : (NUMBER_WORDS[count] || String(count)), null, true);
         }
 
         if (count >= p.sec) {
