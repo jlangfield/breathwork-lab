@@ -344,3 +344,12 @@ footer {
   margin-top: 22px;
   line-height: 1.5;
 }
+
+.orb-text.is-mantra {
+  font-size: 1.02rem;
+  letter-spacing: 1px;
+}
+.orb.mantra-pulse {
+  filter: brightness(1.18);
+  box-shadow: 0 0 38px var(--active-color), 0 0 12px rgba(255, 255, 255, 0.35);
+}

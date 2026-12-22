@@ -488,6 +488,24 @@ function playPhaseChime(type) {
   } catch (e) {}
 }
 
+function playMantraChime() {
+  try {
+    if (!document.getElementById("chimeToggle").checked || !audioCtx) return;
+    const freq = getElementFreq(currentElKey) * 2; // exactly 1 octave above drone
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc.type = "sine";
+    osc.frequency.value = Math.min(freq, 1400);
+    const now = audioCtx.currentTime;
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.exponentialRampToValueAtTime(0.14, now + 0.025);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.55);
+    osc.connect(g).connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.6);
+  } catch (e) {}
+}
+
 function startDrone(freq) {
   try {
     if (!document.getElementById("droneToggle").checked && !document.getElementById("chimeToggle").checked) return;
@@ -582,6 +600,8 @@ function stopSession(completed = false) {
   } catch (e) {}
   orb.style.transform = "scale(1)";
   orbText.textContent = completed ? "Done" : "Ready";
+  orbText.classList.remove("is-mantra");
+  orb.classList.remove("mantra-pulse");
   updateEtaBadge();
   if (completed) {
     phaseLabel.textContent = "Session Complete";
@@ -650,7 +670,23 @@ function startSession() {
 
       function tick() {
         if (!running) return;
-        orbText.textContent = count;
+        const isMantraBeat =
+          (p.type === "inhale" && method === "C") ||
+          (p.type === "hold" && (method === "B" || method === "C")) ||
+          (p.type === "exhale" && method === "A");
+
+        if (isMantraBeat) {
+          orbText.textContent = el.phoneticDisplay.toUpperCase();
+          orbText.classList.add("is-mantra");
+          orb.classList.add("mantra-pulse");
+          setTimeout(() => orb.classList.remove("mantra-pulse"), Math.min(360, beatMs * 0.45));
+          playMantraChime();
+        } else {
+          orbText.textContent = count;
+          orbText.classList.remove("is-mantra");
+          orb.classList.remove("mantra-pulse");
+        }
+
         sessionElapsedSec += beatMs / 1000;
         updateEtaBadge(sessionTotalSec - sessionElapsedSec);
 
