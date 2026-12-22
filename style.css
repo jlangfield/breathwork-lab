@@ -182,14 +182,24 @@ body.style-solid .symbol-mark { display: none; }
   margin-top: 4px;
 }
 .guide-pill {
-  background: color-mix(in srgb, var(--active-color) 14%, #12151e);
-  border: 1px solid color-mix(in srgb, var(--active-color) 55%, #2a3142);
+  background: #12151e;
+  border: 1px solid #2a3142;
   border-radius: 999px;
   padding: 5px 12px;
   font-size: 0.78rem;
   color: var(--text);
   white-space: nowrap;
-  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+.guide-pill span { color: var(--muted); margin-right: 4px; font-weight: 500; }
+.guide-pill.element-pill {
+  background: var(--active-color);
+  border-color: transparent;
+  color: var(--active-text);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+.guide-pill.element-pill span {
+  color: inherit;
+  opacity: 0.85;
 }
 .guide-pill span { color: var(--muted); margin-right: 4px; font-weight: 500; }
 
@@ -259,7 +269,7 @@ body.style-solid .symbol-mark { display: none; }
   cursor: pointer;
   transition: background 0.2s ease, color 0.2s ease;
 }
-.mode-btn.active { background: var(--active-color); color: var(--active-text); }
+.mode-btn.active { background: #2c3548; color: #eef1f6; }
 
 /* Controls */
 .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -305,7 +315,7 @@ button.action {
   font-size: 0.95rem;
   cursor: pointer;
 }
-.btn-start { background: var(--active-color); color: var(--active-text); }
+.btn-start { background: #3b4761; color: #ffffff; }
 .btn-stop { background: #2c3344; color: var(--text); }
 .btn-small {
   background: #2c3344;
