@@ -128,11 +128,16 @@ let droneGain = null;
 let droneFilter = null;
 let availableVoices = [];
 let previewTimer = null;
+let wakeLockSentinel = null;
+let sessionTotalSec = 0;
+let sessionElapsedSec = 0;
 
 const orb = document.getElementById("orb");
 const orbText = document.getElementById("orbText");
 const orbSymbol = document.getElementById("orbSymbol");
 const stageBadge = document.getElementById("stageBadge");
+const etaBadge = document.getElementById("etaBadge");
+const lastDeltaPill = document.getElementById("lastDeltaPill");
 const phaseLabel = document.getElementById("phaseLabel");
 const cueText = document.getElementById("cueText");
 const stateSelect = document.getElementById("stateSelect");
@@ -141,6 +146,7 @@ const methodSelect = document.getElementById("methodSelect");
 const cyclesSelect = document.getElementById("cyclesSelect");
 const octaveSelect = document.getElementById("octaveSelect");
 const orbStyleSelect = document.getElementById("orbStyleSelect");
+const wakeLockToggle = document.getElementById("wakeLockToggle");
 const voiceSelect = document.getElementById("voiceSelect");
 const rateSlider = document.getElementById("rateSlider");
 const rateVal = document.getElementById("rateVal");
@@ -161,6 +167,58 @@ const chargeAlert = document.getElementById("chargeAlert");
 const logList = document.getElementById("logList");
 const modeQuickBtn = document.getElementById("modeQuickBtn");
 const modeMindfulBtn = document.getElementById("modeMindfulBtn");
+
+function formatClock(sec) {
+  const s = Math.max(0, Math.round(sec));
+  const m = Math.floor(s / 60);
+  const rem = s % 60;
+  return `${m}:${String(rem).padStart(2, "0")}`;
+}
+
+function getBeatSec() {
+  const rate = Number(rateSlider.value);
+  return 1 / Math.min(rate, 0.95);
+}
+
+function computeEstimatedTotalSec() {
+  const preset = PRESETS[currentPresetKey] || { stages: [{ el: currentElKey }] };
+  const ratio = RATIOS[ratioSelect.value];
+  const defaultCycles = Number(cyclesSelect.value);
+  const cycleSec = (ratio.inhale + ratio.hold + ratio.exhale + ratio.rest) * getBeatSec();
+  const totalCycles = preset.stages.reduce((sum, st) => sum + (st.cycles || defaultCycles), 0);
+  const introSec = practiceMode === "mindful" ? 18 : 6;
+  return Math.round(introSec + totalCycles * cycleSec);
+}
+
+function updateEtaBadge(remainingSec = null) {
+  if (running && remainingSec !== null) {
+    etaBadge.textContent = `${formatClock(remainingSec)} left`;
+  } else {
+    etaBadge.textContent = `Est. ${formatClock(computeEstimatedTotalSec())}`;
+  }
+}
+
+async function requestWakeLock() {
+  try {
+    if (!wakeLockToggle.checked || !("wakeLock" in navigator) || document.hidden) return;
+    wakeLockSentinel = await navigator.wakeLock.request("screen");
+  } catch (e) {}
+}
+
+async function releaseWakeLock() {
+  try {
+    if (wakeLockSentinel) {
+      await wakeLockSentinel.release();
+      wakeLockSentinel = null;
+    }
+  } catch (e) {}
+}
+
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && running && wakeLockToggle.checked && !wakeLockSentinel) {
+    requestWakeLock();
+  }
+});
 
 function loadVoices() {
   if (!("speechSynthesis" in window)) return;
@@ -269,10 +327,17 @@ function selectPreset(presetKey) {
   renderActiveElement(preset.stages[0].el);
   orbText.textContent = "Ready";
   checkHighCharge();
+  updateEtaBadge();
 }
 
 stateSelect.addEventListener("change", () => selectPreset(stateSelect.value));
-ratioSelect.addEventListener("change", () => updateFieldGuide(currentElKey));
+ratioSelect.addEventListener("change", () => {
+  updateFieldGuide(currentElKey);
+  if (!running) updateEtaBadge();
+});
+cyclesSelect.addEventListener("change", () => {
+  if (!running) updateEtaBadge();
+});
 orbStyleSelect.addEventListener("change", applyOrbVisuals);
 octaveSelect.addEventListener("change", () => {
   updateFieldGuide(currentElKey);
@@ -284,6 +349,7 @@ modeQuickBtn.addEventListener("click", () => {
   modeQuickBtn.classList.add("active");
   modeMindfulBtn.classList.remove("active");
   cueText.textContent = ELEMENTS[currentElKey].cueDisplay;
+  if (!running) updateEtaBadge();
 });
 
 modeMindfulBtn.addEventListener("click", () => {
@@ -292,9 +358,13 @@ modeMindfulBtn.addEventListener("click", () => {
   modeQuickBtn.classList.remove("active");
   const el = ELEMENTS[currentElKey];
   cueText.textContent = `${el.cueDisplay} ${el.mindfulDisplay}`;
+  if (!running) updateEtaBadge();
 });
 
-rateSlider.addEventListener("input", () => rateVal.textContent = `${Number(rateSlider.value).toFixed(2)}×`);
+rateSlider.addEventListener("input", () => {
+  rateVal.textContent = `${Number(rateSlider.value).toFixed(2)}×`;
+  if (!running) updateEtaBadge();
+});
 pitchSlider.addEventListener("input", () => pitchVal.textContent = Number(pitchSlider.value).toFixed(2));
 pauseSlider.addEventListener("input", () => pauseVal.textContent = `${Number(pauseSlider.value).toFixed(1)}s`);
 droneVolSlider.addEventListener("input", () => {
@@ -505,11 +575,13 @@ function stopSession(completed = false) {
   clearTimeout(timer);
   clearTimeout(previewTimer);
   stopDrone();
+  releaseWakeLock();
   try {
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
   } catch (e) {}
   orb.style.transform = "scale(1)";
   orbText.textContent = completed ? "Done" : "Ready";
+  updateEtaBadge();
   if (completed) {
     phaseLabel.textContent = "Session Complete";
     const closing = practiceMode === "mindful"
@@ -533,13 +605,16 @@ function startSession() {
   const defaultCycles = Number(cyclesSelect.value);
 
   running = true;
+  sessionTotalSec = computeEstimatedTotalSec();
+  sessionElapsedSec = 0;
+  updateEtaBadge(sessionTotalSec);
+  requestWakeLock();
   startDrone(getElementFreq(stages[0].el));
 
   let stageIdx = 0;
 
   function getBeatMs() {
-    const rate = Number(rateSlider.value);
-    return Math.round(1000 / Math.min(rate, 0.95));
+    return Math.round(getBeatSec() * 1000);
   }
 
   function runStage() {
@@ -575,6 +650,8 @@ function startSession() {
       function tick() {
         if (!running) return;
         orbText.textContent = count;
+        sessionElapsedSec += beatMs / 1000;
+        updateEtaBadge(sessionTotalSec - sessionElapsedSec);
 
         const minScale = 0.85;
         const maxScale = 1.32;
@@ -651,8 +728,21 @@ function startSession() {
 document.getElementById("startBtn").addEventListener("click", startSession);
 document.getElementById("stopBtn").addEventListener("click", () => stopSession(false));
 
+function updateLastDeltaPill(logs) {
+  if (!logs.length) {
+    lastDeltaPill.style.display = "none";
+    return;
+  }
+  const latest = logs[0];
+  const diff = Number(latest.before) - Number(latest.after);
+  const sign = diff > 0 ? `-${diff}` : diff < 0 ? `+${Math.abs(diff)}` : "0";
+  lastDeltaPill.textContent = `Last shift: ${latest.before} → ${latest.after} (${sign})`;
+  lastDeltaPill.style.display = "inline-block";
+}
+
 function renderLogs() {
   const logs = JSON.parse(localStorage.getItem("bm_lab_logs") || "[]");
+  updateLastDeltaPill(logs);
   if (!logs.length) {
     logList.innerHTML = `<li class="muted">No sessions logged yet. Run a practice to record your first N=1 check-in.</li>`;
     return;
@@ -662,6 +752,9 @@ function renderLogs() {
     const noteLine = item.thought || meta
       ? `<div class="log-note">${meta ? `<strong>${meta}</strong>` : ""}${meta && item.thought ? " — " : ""}${item.thought ? `"${item.thought}"` : ""}</div>`
       : "";
+    const reframeLine = item.reframe
+      ? `<div class="log-reframe">Reframe: "${item.reframe}"</div>`
+      : "";
     return `
       <li class="log-item">
         <div class="log-top">
@@ -669,6 +762,7 @@ function renderLogs() {
           <span>${item.before} → <strong>${item.after}</strong> / 10</span>
         </div>
         ${noteLine}
+        ${reframeLine}
       </li>
     `;
   }).join("");
@@ -685,6 +779,7 @@ document.getElementById("saveLogBtn").addEventListener("click", () => {
     ratio: RATIOS[ratioSelect.value].label,
     distortion: document.getElementById("distortionSelect").value,
     thought: document.getElementById("thoughtInput").value.trim(),
+    reframe: document.getElementById("reframeInput").value.trim(),
     before: beforeSlider.value,
     after: afterSlider.value
   });
@@ -692,6 +787,7 @@ document.getElementById("saveLogBtn").addEventListener("click", () => {
   afterPanel.style.display = "none";
   document.getElementById("distortionSelect").value = "";
   document.getElementById("thoughtInput").value = "";
+  document.getElementById("reframeInput").value = "";
   renderLogs();
 });
 
@@ -699,8 +795,8 @@ document.getElementById("exportCsvBtn").addEventListener("click", () => {
   const logs = JSON.parse(localStorage.getItem("bm_lab_logs") || "[]");
   if (!logs.length) return;
   const esc = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
-  const header = ["Date", "Practice / Element", "Style", "Method", "Ratio", "Before (0-10)", "After (0-10)", "Distortion", "Thought"];
-  const rows = logs.map(l => [l.date, l.element, l.mode || "", l.method || "", l.ratio || "", l.before, l.after, l.distortion || "", l.thought || ""].map(esc).join(","));
+  const header = ["Date", "Practice / Element", "Style", "Method", "Ratio", "Before (0-10)", "After (0-10)", "Distortion", "Thought", "Reframe"];
+  const rows = logs.map(l => [l.date, l.element, l.mode || "", l.method || "", l.ratio || "", l.before, l.after, l.distortion || "", l.thought || "", l.reframe || ""].map(esc).join(","));
   const csv = [header.join(","), ...rows].join("
 ");
   const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });

@@ -39,6 +39,25 @@ header p { color: var(--muted); font-size: 0.92rem; }
   padding: 18px;
 }
 
+.box-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+
+.delta-pill {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #cfe9d9;
+  background: rgba(46, 139, 87, 0.22);
+  border: 1px solid rgba(46, 139, 87, 0.5);
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
 /* 5-Element Compass (Non-clickable live indicator) */
 .compass-wrap {
   display: flex;
@@ -133,8 +152,14 @@ body.style-solid .symbol-mark { display: none; }
 }
 .orb-text { position: relative; z-index: 2; }
 
-.stage-badge {
-  display: none;
+.meta-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.stage-badge, .eta-badge {
   font-size: 0.76rem;
   font-weight: 600;
   color: #dce4f5;
@@ -144,6 +169,7 @@ body.style-solid .symbol-mark { display: none; }
   padding: 4px 12px;
   letter-spacing: 0.2px;
 }
+.stage-badge { display: none; }
 
 .phase-label { font-size: 1.18rem; font-weight: 600; margin-top: 2px; text-align: center; }
 
@@ -307,6 +333,7 @@ button.action {
 }
 .log-top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
 .log-note { color: var(--muted); font-size: 0.82rem; }
+.log-reframe { color: #b9d8c6; font-size: 0.82rem; }
 .muted { color: var(--muted); }
 
 footer {
