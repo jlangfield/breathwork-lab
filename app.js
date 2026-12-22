@@ -505,9 +505,35 @@ function playMantraChime() {
   } catch (e) {}
 }
 
+function playDrumPulse() {
+  try {
+    if (!document.getElementById("drumToggle").checked || !audioCtx) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const filter = audioCtx.createBiquadFilter();
+    const g = audioCtx.createGain();
+
+    // Soft, low-passed frame-drum thump (pitch drops from ~115 Hz to ~48 Hz)
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(115, now);
+    osc.frequency.exponentialRampToValueAtTime(48, now + 0.18);
+
+    filter.type = "lowpass";
+    filter.frequency.value = 180;
+
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.exponentialRampToValueAtTime(0.28, now + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.34);
+
+    osc.connect(filter).connect(g).connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.36);
+  } catch (e) {}
+}
+
 function startDrone(freq) {
   try {
-    if (!document.getElementById("droneToggle").checked && !document.getElementById("chimeToggle").checked) return;
+    if (!document.getElementById("droneToggle").checked && !document.getElementById("chimeToggle").checked && !document.getElementById("drumToggle").checked) return;
     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
     if (!AudioContextClass) return;
 
@@ -666,6 +692,7 @@ function startSession() {
       orb.style.transition = `transform ${beatMs}ms ease-in-out, background-color 0.4s ease, box-shadow 0.4s ease, color 0.3s ease`;
       phaseLabel.textContent = `${p.label} — Cycle ${cycle}/${totalCycles}`;
       playPhaseChime(p.type);
+      playDrumPulse();
 
       function tick() {
         if (!running) return;
