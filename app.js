@@ -284,6 +284,8 @@ function updateFieldGuide(elKey) {
   const el = ELEMENTS[elKey];
   const oct = Number(octaveSelect.value);
   const ratio = RATIOS[ratioSelect.value];
+  const elPill = document.getElementById("guideElement");
+  if (elPill) elPill.textContent = el.name;
   document.getElementById("guideMudra").textContent = el.mudra;
   document.getElementById("guideMantra").textContent = `${el.mantra} ("${el.phoneticDisplay}")`;
   document.getElementById("guideRatio").textContent = ratio.label;

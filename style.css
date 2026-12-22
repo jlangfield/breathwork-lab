@@ -182,13 +182,14 @@ body.style-solid .symbol-mark { display: none; }
   margin-top: 4px;
 }
 .guide-pill {
-  background: #12151e;
-  border: 1px solid #2a3142;
+  background: color-mix(in srgb, var(--active-color) 14%, #12151e);
+  border: 1px solid color-mix(in srgb, var(--active-color) 55%, #2a3142);
   border-radius: 999px;
   padding: 5px 12px;
   font-size: 0.78rem;
   color: var(--text);
   white-space: nowrap;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 .guide-pill span { color: var(--muted); margin-right: 4px; font-weight: 500; }
 
