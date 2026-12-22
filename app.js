@@ -670,8 +670,7 @@ function startSession() {
 
         if (p.type === "inhale") {
           if (method === "C") {
-            if (count === 1) speak(`Inhale, ${el.spokenMantra}`);
-            else if (count === 3) speak(el.spokenMantra);
+            speak(count === 1 ? `Inhale, ${el.spokenMantra}` : el.spokenMantra);
           } else {
             speak(count === 1 ? "Inhale" : (NUMBER_WORDS[count] || String(count)));
           }
@@ -683,7 +682,7 @@ function startSession() {
           }
         } else if (p.type === "exhale") {
           if (method === "A") {
-            if (count === 1) speak(`Exhale, ${el.spokenMantra}`);
+            speak(count === 1 ? `Exhale, ${el.spokenMantra}` : el.spokenMantra);
           } else {
             speak(count === 1 ? "Exhale" : (NUMBER_WORDS[count] || String(count)));
           }
