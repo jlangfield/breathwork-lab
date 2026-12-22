@@ -353,3 +353,30 @@ footer {
   filter: brightness(1.18);
   box-shadow: 0 0 38px var(--active-color), 0 0 12px rgba(255, 255, 255, 0.35);
 }
+
+.audio-details {
+  padding: 14px 18px;
+}
+.audio-summary {
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--text);
+  user-select: none;
+}
+.audio-summary::-webkit-details-marker {
+  display: none;
+}
+.audio-summary::after {
+  content: "+";
+  font-size: 1.1rem;
+  color: var(--muted);
+  margin-left: 10px;
+}
+.audio-details[open] .audio-summary::after {
+  content: "−";
+}

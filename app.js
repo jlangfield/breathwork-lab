@@ -513,10 +513,13 @@ function playDrumPulse() {
     const filter = audioCtx.createBiquadFilter();
     const g = audioCtx.createGain();
 
-    // Soft, low-passed frame-drum thump (pitch drops from ~115 Hz to ~48 Hz)
+    // Root-tracked sub-drum thump (sweeps from active element's Octave 3 root down 2 octaves to Octave 1)
     osc.type = "sine";
-    osc.frequency.setValueAtTime(115, now);
-    osc.frequency.exponentialRampToValueAtTime(48, now + 0.18);
+    const elRootOct3 = ELEMENTS[currentElKey].freqs[3] || 130.81;
+    const startFreq = elRootOct3;
+    const endFreq = elRootOct3 / 4;
+    osc.frequency.setValueAtTime(startFreq, now);
+    osc.frequency.exponentialRampToValueAtTime(endFreq, now + 0.18);
 
     filter.type = "lowpass";
     filter.frequency.value = 180;
