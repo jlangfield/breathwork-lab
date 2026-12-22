@@ -752,6 +752,9 @@ function renderLogs() {
     const noteLine = item.thought || meta
       ? `<div class="log-note">${meta ? `<strong>${meta}</strong>` : ""}${meta && item.thought ? " — " : ""}${item.thought ? `"${item.thought}"` : ""}</div>`
       : "";
+    const intentLine = item.intent
+      ? `<div class="log-note"><strong>Intent:</strong> "${item.intent}"</div>`
+      : "";
     const reframeLine = item.reframe
       ? `<div class="log-reframe">Reframe: "${item.reframe}"</div>`
       : "";
@@ -762,6 +765,7 @@ function renderLogs() {
           <span>${item.before} → <strong>${item.after}</strong> / 10</span>
         </div>
         ${noteLine}
+        ${intentLine}
         ${reframeLine}
       </li>
     `;
@@ -779,6 +783,7 @@ document.getElementById("saveLogBtn").addEventListener("click", () => {
     ratio: RATIOS[ratioSelect.value].label,
     distortion: document.getElementById("distortionSelect").value,
     thought: document.getElementById("thoughtInput").value.trim(),
+    intent: document.getElementById("intentInput").value.trim(),
     reframe: document.getElementById("reframeInput").value.trim(),
     before: beforeSlider.value,
     after: afterSlider.value
@@ -787,6 +792,7 @@ document.getElementById("saveLogBtn").addEventListener("click", () => {
   afterPanel.style.display = "none";
   document.getElementById("distortionSelect").value = "";
   document.getElementById("thoughtInput").value = "";
+  document.getElementById("intentInput").value = "";
   document.getElementById("reframeInput").value = "";
   renderLogs();
 });
@@ -795,8 +801,8 @@ document.getElementById("exportCsvBtn").addEventListener("click", () => {
   const logs = JSON.parse(localStorage.getItem("bm_lab_logs") || "[]");
   if (!logs.length) return;
   const esc = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
-  const header = ["Date", "Practice / Element", "Style", "Method", "Ratio", "Before (0-10)", "After (0-10)", "Distortion", "Thought", "Reframe"];
-  const rows = logs.map(l => [l.date, l.element, l.mode || "", l.method || "", l.ratio || "", l.before, l.after, l.distortion || "", l.thought || "", l.reframe || ""].map(esc).join(","));
+  const header = ["Date", "Practice / Element", "Style", "Method", "Ratio", "Before (0-10)", "After (0-10)", "Distortion", "Thought", "Intent", "Reframe"];
+  const rows = logs.map(l => [l.date, l.element, l.mode || "", l.method || "", l.ratio || "", l.before, l.after, l.distortion || "", l.thought || "", l.intent || "", l.reframe || ""].map(esc).join(","));
   const csv = [header.join(","), ...rows].join("\n");
   const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
   const url = URL.createObjectURL(blob);
