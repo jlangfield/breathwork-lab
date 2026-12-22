@@ -472,12 +472,11 @@ function speakSentences(text, onAllDone = null) {
 function playPhaseChime(type) {
   try {
     if (!document.getElementById("chimeToggle").checked || !audioCtx) return;
-    const base = getElementFreq(currentElKey) * 2;
-    const mult = type === "inhale" ? 1.0 : type === "hold" ? 1.25 : type === "exhale" ? 0.75 : 0.66;
+    const freq = getElementFreq(currentElKey) * 4; // same note, 2 octaves above drone
     const osc = audioCtx.createOscillator();
     const g = audioCtx.createGain();
     osc.type = "sine";
-    osc.frequency.value = Math.min(base * mult, 1200);
+    osc.frequency.value = Math.min(freq, 2000);
     const now = audioCtx.currentTime;
     g.gain.setValueAtTime(0.0001, now);
     g.gain.exponentialRampToValueAtTime(0.11, now + 0.04);
