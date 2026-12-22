@@ -1,0 +1,328 @@
+:root {
+  --bg: #0f1117;
+  --card: #181c26;
+  --text: #eef1f6;
+  --muted: #9aa3b2;
+  --border: #262c3a;
+  --active-color: #2e8b57;
+  --active-text: #ffffff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 16px 56px;
+}
+
+header { text-align: center; max-width: 640px; margin-bottom: 20px; }
+header h1 { font-size: 1.55rem; margin-bottom: 6px; letter-spacing: 0.3px; }
+header p { color: var(--muted); font-size: 0.92rem; }
+
+.container {
+  width: 100%;
+  max-width: 740px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+}
+
+/* 5-Element Compass */
+.compass-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.compass {
+  position: relative;
+  width: 280px;
+  height: 280px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-rows: 1fr 1fr 1fr;
+  gap: 8px;
+  align-items: center;
+  justify-items: center;
+}
+
+.el-btn {
+  position: relative;
+  overflow: hidden;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.84rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.3s ease, color 0.3s ease;
+}
+.el-btn .el-label, .el-btn span { position: relative; z-index: 2; }
+.el-btn span { font-size: 0.68rem; font-weight: 500; opacity: 0.92; margin-top: 2px; }
+.el-btn:hover { transform: scale(1.06); }
+.el-btn.selected { border-color: #fff; box-shadow: 0 0 22px var(--active-color); }
+
+.el-air    { grid-column: 2; grid-row: 1; }
+.el-water  { grid-column: 1; grid-row: 2; }
+.el-spirit { grid-column: 2; grid-row: 2; width: 92px; height: 92px; }
+.el-fire   { grid-column: 3; grid-row: 2; }
+.el-earth  { grid-column: 2; grid-row: 3; }
+
+/* Elemental Symbol Watermark (Western Alchemical / Eastern Tattva) */
+.symbol-mark {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.28;
+}
+body.style-solid .symbol-mark { display: none; }
+
+/* Breathing Pacer Orb */
+.pacer-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  min-height: 215px;
+  padding-top: 20px;
+  justify-content: center;
+  width: 100%;
+}
+
+.orb {
+  position: relative;
+  overflow: hidden;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background-color: var(--active-color);
+  color: var(--active-text);
+  box-shadow: 0 0 28px var(--active-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 24px;
+  transition: transform 0.95s ease-in-out, background-color 0.4s ease, box-shadow 0.4s ease, color 0.3s ease;
+}
+.orb-text { position: relative; z-index: 2; }
+
+.stage-badge {
+  display: none;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #dce4f5;
+  background: #10131b;
+  border: 1px solid #30394d;
+  border-radius: 999px;
+  padding: 4px 12px;
+  letter-spacing: 0.2px;
+}
+
+.phase-label { font-size: 1.18rem; font-weight: 600; margin-top: 2px; text-align: center; }
+
+/* Merged Field Guide Strip */
+.guide-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+.guide-pill {
+  background: #12151e;
+  border: 1px solid #2a3142;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 0.78rem;
+  color: var(--text);
+  white-space: nowrap;
+}
+.guide-pill span { color: var(--muted); margin-right: 4px; font-weight: 500; }
+
+.guide-focus {
+  color: #c8d0de;
+  font-size: 0.85rem;
+  text-align: center;
+  max-width: 540px;
+  line-height: 1.4;
+  margin-top: 2px;
+}
+
+.cue-text {
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-align: center;
+  max-width: 540px;
+  min-height: 2.4em;
+  line-height: 1.45;
+  margin-top: 4px;
+  padding-top: 8px;
+  border-top: 1px solid #232938;
+}
+
+/* High-Charge Nudge (Book Ch. 2) */
+.charge-alert {
+  display: none;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: rgba(46, 139, 87, 0.14);
+  border: 1px solid rgba(46, 139, 87, 0.45);
+  font-size: 0.84rem;
+  color: #d6f0e0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Mode Segmented Switch */
+.mode-switch {
+  display: flex;
+  background: #10131b;
+  border: 1px solid #2e3647;
+  border-radius: 10px;
+  padding: 4px;
+  gap: 4px;
+  margin-bottom: 14px;
+}
+.mode-btn {
+  flex: 1;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.mode-btn.active { background: var(--active-color); color: var(--active-text); }
+
+/* Collapsible Cards */
+details.panel { padding: 0; overflow: hidden; }
+details.panel summary {
+  padding: 14px 18px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95rem;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  user-select: none;
+}
+details.panel summary::-webkit-details-marker { display: none; }
+details.panel summary::after { content: "＋"; color: var(--muted); font-size: 1.05rem; }
+details.panel[open] summary::after { content: "－"; }
+.details-body { padding: 14px 18px 18px; border-top: 1px solid var(--border); }
+
+/* Controls */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 560px) { .grid-2 { grid-template-columns: 1fr; } }
+
+label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 5px; }
+select, input[type="range"], input[type="text"] { width: 100%; }
+select, input[type="text"] {
+  background: #10131b;
+  color: var(--text);
+  border: 1px solid #2e3647;
+  border-radius: 8px;
+  padding: 9px 10px;
+  font-size: 0.92rem;
+}
+
+.voice-row { display: flex; gap: 10px; align-items: stretch; }
+.voice-row select { flex: 1; }
+.btn-test {
+  background: #2c3344;
+  color: var(--text);
+  border: 1px solid #3d465c;
+  border-radius: 8px;
+  padding: 0 14px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn-test:hover { background: #384056; }
+
+.toggles { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 12px; font-size: 0.88rem; }
+.toggles label { display: flex; align-items: center; gap: 6px; color: var(--text); margin: 0; cursor: pointer; }
+
+.btn-row { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+button.action {
+  flex: 1;
+  min-width: 120px;
+  padding: 11px 16px;
+  border-radius: 10px;
+  border: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+.btn-start { background: var(--active-color); color: var(--active-text); }
+.btn-stop { background: #2c3344; color: var(--text); }
+.btn-small {
+  background: #2c3344;
+  color: var(--text);
+  padding: 5px 11px;
+  border-radius: 6px;
+  border: 1px solid #3d465c;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-small:hover { background: #384056; }
+
+.slider-row { display: flex; align-items: center; gap: 10px; }
+.badge { font-weight: 700; min-width: 54px; text-align: center; }
+
+.log-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-top: 10px; font-size: 0.86rem; }
+.log-item {
+  background: #12151e;
+  border: 1px solid #232938;
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.log-top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+.log-note { color: var(--muted); font-size: 0.82rem; }
+.muted { color: var(--muted); }
+
+footer {
+  max-width: 740px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.76rem;
+  margin-top: 22px;
+  line-height: 1.5;
+}
