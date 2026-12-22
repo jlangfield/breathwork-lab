@@ -797,7 +797,7 @@ document.getElementById("exportCsvBtn").addEventListener("click", () => {
   const esc = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
   const header = ["Date", "Practice / Element", "Style", "Method", "Ratio", "Before (0-10)", "After (0-10)", "Distortion", "Thought", "Reframe"];
   const rows = logs.map(l => [l.date, l.element, l.mode || "", l.method || "", l.ratio || "", l.before, l.after, l.distortion || "", l.thought || "", l.reframe || ""].map(esc).join(","));
-  const csv = [header.join(","), ...rows].join("
+  const csv = [header.join(","), ...rows].join('\n');
 ");
   const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
   const url = URL.createObjectURL(blob);
