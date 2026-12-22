@@ -147,50 +147,46 @@
         </div>
       </div>
 
-      <div class="grid-2" style="margin-top: 14px;">
-        <div>
-          <label for="warmthSlider">Pad Warmth (Filter): <span id="warmthVal" class="badge">520 Hz</span></label>
-          <div class="slider-row">
-            <span class="muted">Dark</span>
-            <input type="range" id="warmthSlider" min="220" max="1100" step="20" value="520" />
-            <span class="muted">Bright</span>
-          </div>
-        </div>
-        <div>
-          <label for="beforeSlider">Before Intensity Check (0–10): <span id="beforeVal" class="badge">5</span></label>
-          <div class="slider-row">
-            <span class="muted">0</span>
-            <input type="range" id="beforeSlider" min="0" max="10" value="5" />
-            <span class="muted">10</span>
-          </div>
+      <div style="margin-top: 14px;">
+        <label for="warmthSlider">Pad Warmth (Filter): <span id="warmthVal" class="badge">520 Hz</span></label>
+        <div class="slider-row">
+          <span class="muted">Dark</span>
+          <input type="range" id="warmthSlider" min="220" max="1100" step="20" value="520" />
+          <span class="muted">Bright</span>
         </div>
       </div>
 
+    </section>
+
+    <!-- Before Check-In Box (matches After Check-In Box) -->
+    <section class="panel" id="beforePanel">
+      <label for="beforeSlider">Before — How do you feel right now? (0–10): <span id="beforeVal" class="badge">5</span></label>
+      <div class="slider-row">
+        <span class="muted">0</span>
+        <input type="range" id="beforeSlider" min="0" max="10" value="5" />
+        <span class="muted">10</span>
+      </div>
       <div id="chargeAlert" class="charge-alert">
         <span><strong>High Charge (7–10):</strong> Book Ch. 2 recommends grounding in Earth (1:1:2) first until intensity drops below 6.</span>
         <button type="button" id="switchEarthBtn" class="btn-small">Switch to Earth</button>
       </div>
-
-      <!-- Merged Thought Distortion, Trigger & Balanced Reframe Fields -->
-      <div class="cbt-inline">
-        <div class="grid-2">
-          <div>
-            <label for="distortionSelect">Thought Distortion</label>
-            <select id="distortionSelect">
-              <option value="">— None / Skip —</option>
-              <option value="Catastrophizing">Catastrophizing (worst-case spiral)</option>
-              <option value="All-or-Nothing">All-or-Nothing Thinking</option>
-              <option value="Mind Reading">Mind Reading (assuming what others think)</option>
-              <option value="Should Statements">Should / Must Statements</option>
-              <option value="Emotional Reasoning">Emotional Reasoning ("Feelings are not facts")</option>
-              <option value="Urge / Craving Wave">Urge / Craving Wave (90-Second Somatic Reset)</option>
-              <option value="Overwhelmed">General Overwhelm / Stress</option>
-            </select>
-          </div>
-          <div>
-            <label for="thoughtInput">Trigger Thought or Sensation</label>
-            <input type="text" id="thoughtInput" placeholder="e.g., Jaw tight, racing mind before interview..." />
-          </div>
+      <div class="grid-2" style="margin-top: 12px;">
+        <div>
+          <label for="distortionSelect">Thought Distortion</label>
+          <select id="distortionSelect">
+            <option value="">— None / Skip —</option>
+            <option value="Catastrophizing">Catastrophizing (worst-case spiral)</option>
+            <option value="All-or-Nothing">All-or-Nothing Thinking</option>
+            <option value="Mind Reading">Mind Reading (assuming what others think)</option>
+            <option value="Should Statements">Should / Must Statements</option>
+            <option value="Emotional Reasoning">Emotional Reasoning ("Feelings are not facts")</option>
+            <option value="Urge / Craving Wave">Urge / Craving Wave (90-Second Somatic Reset)</option>
+            <option value="Overwhelmed">General Overwhelm / Stress</option>
+          </select>
+        </div>
+        <div>
+          <label for="thoughtInput">Trigger Thought or Sensation</label>
+          <input type="text" id="thoughtInput" placeholder="e.g., Jaw tight, racing mind before interview..." />
         </div>
       </div>
     </section>
