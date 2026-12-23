@@ -148,6 +148,8 @@ const orb = document.getElementById("orb");
 const orbText = document.getElementById("orbText");
 const orbSymbol = document.getElementById("orbSymbol");
 const startBtn = document.getElementById("startBtn");
+const restartScriptBtn = document.getElementById("restartScriptBtn");
+const phaseLabel = document.getElementById("phaseLabel");
 const stageBadge = document.getElementById("stageBadge");
 const etaBadge = document.getElementById("etaBadge");
 const lastDeltaPill = document.getElementById("lastDeltaPill");
@@ -339,6 +341,8 @@ function selectPreset(presetKey) {
   pendingStageIdx = 0;
   activeStageIdx = 0;
   startBtn.textContent = "Start Session";
+  if (restartScriptBtn) restartScriptBtn.style.display = "none";
+  if (phaseLabel) phaseLabel.textContent = "";
   renderActiveElement(preset.stages[0].el);
   orbText.textContent = "Ready";
   checkHighCharge();
@@ -628,14 +632,19 @@ function stopSession(completed = false) {
       pendingStageIdx = activeStageIdx;
       const elName = ELEMENTS[preset.stages[activeStageIdx].el].name.split(" ")[0];
       startBtn.textContent = `Restart ${elName}`;
+      if (restartScriptBtn) restartScriptBtn.style.display = preset.stages.length > 1 ? "inline-block" : "none";
     } else {
       pendingStageIdx = 0;
       startBtn.textContent = "Start Session";
+      if (restartScriptBtn) restartScriptBtn.style.display = "none";
     }
+    if (phaseLabel) phaseLabel.textContent = "";
   } else {
     activeStageIdx = 0;
     pendingStageIdx = 0;
     startBtn.textContent = "Start Session";
+    if (restartScriptBtn) restartScriptBtn.style.display = "none";
+    if (phaseLabel) phaseLabel.textContent = "Session Complete";
   }
 
   updateEtaBadge();
@@ -666,6 +675,7 @@ function startSession() {
   activeStageIdx = stageIdx;
   pendingStageIdx = 0;
   startBtn.textContent = "Start Session";
+  if (restartScriptBtn) restartScriptBtn.style.display = stages.length > 1 ? "inline-block" : "none";
 
   running = true;
   sessionTotalSec = computeEstimatedTotalSec();
@@ -706,6 +716,7 @@ function startSession() {
       let count = 1;
       const beatMs = getBeatMs();
       orb.style.transition = `transform ${beatMs}ms ease-in-out, background-color 0.4s ease, box-shadow 0.4s ease, color 0.3s ease`;
+      if (phaseLabel) phaseLabel.textContent = `${p.label} — Cycle ${cycle}/${totalCycles}`;
       playPhaseChime(p.type);
       playDrumPulse();
 
@@ -791,6 +802,8 @@ function startSession() {
                   orbText.textContent = "Ready";
                   orbText.classList.remove("is-mantra");
                   orb.classList.remove("mantra-pulse");
+                  if (phaseLabel) phaseLabel.textContent = "";
+                  if (restartScriptBtn) restartScriptBtn.style.display = "inline-block";
                   renderActiveElement(
                     nextStage.el,
                     `Stage ${stageIdx + 1}/${stages.length} Ready — ${nextEl.name}`
@@ -823,6 +836,20 @@ function startSession() {
 
 startBtn.addEventListener("click", startSession);
 document.getElementById("stopBtn").addEventListener("click", () => stopSession(false));
+
+if (restartScriptBtn) {
+  restartScriptBtn.addEventListener("click", () => {
+    stopSession(false);
+    pendingStageIdx = 0;
+    activeStageIdx = 0;
+    const preset = PRESETS[currentPresetKey] || { stages: [{ el: currentElKey }] };
+    renderActiveElement(preset.stages[0].el);
+    startBtn.textContent = "Start Session";
+    restartScriptBtn.style.display = "none";
+    if (phaseLabel) phaseLabel.textContent = "";
+    orbText.textContent = "Ready";
+  });
+}
 
 function updateLastDeltaPill(logs) {
   if (!logs.length) {

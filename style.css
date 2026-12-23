@@ -408,3 +408,13 @@ footer {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+.phase-label {
+  min-height: 1.4em;
+  margin-top: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: color-mix(in srgb, var(--active-color) 70%, #ffffff);
+  text-align: center;
+  transition: color 0.3s ease;
+}
