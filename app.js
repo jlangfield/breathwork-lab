@@ -136,7 +136,6 @@ let running = false;
 let audioCtx = null;
 let droneVoiceNodes = [];
 let droneGain = null;
-let droneFilter = null;
 let availableVoices = [];
 let previewTimer = null;
 let wakeLockSentinel = null;
@@ -152,7 +151,6 @@ const startBtn = document.getElementById("startBtn");
 const stageBadge = document.getElementById("stageBadge");
 const etaBadge = document.getElementById("etaBadge");
 const lastDeltaPill = document.getElementById("lastDeltaPill");
-const phaseLabel = document.getElementById("phaseLabel");
 const cueText = document.getElementById("cueText");
 const stateSelect = document.getElementById("stateSelect");
 const ratioSelect = document.getElementById("ratioSelect");
@@ -297,14 +295,12 @@ function applyOrbVisuals() {
 
 function updateFieldGuide(elKey) {
   const el = ELEMENTS[elKey];
-  const oct = Number(octaveSelect.value);
   const ratio = RATIOS[ratioSelect.value];
   const elPill = document.getElementById("guideElement");
   if (elPill) elPill.textContent = el.name;
   document.getElementById("guideMudra").textContent = el.mudra;
   document.getElementById("guideMantra").textContent = `${el.mantra} ("${el.phoneticDisplay}")`;
   document.getElementById("guideRatio").textContent = ratio.label;
-  document.getElementById("guideNote").textContent = `${el.noteBase}${oct} (${el.freqs[oct].toFixed(2)} Hz)`;
   document.getElementById("guideFocus").textContent = el.focus;
 }
 
@@ -326,7 +322,6 @@ function renderActiveElement(elKey, stageInfo = "") {
       stageBadge.style.display = "none";
     }
   }
-  phaseLabel.textContent = el.name;
   cueText.textContent = practiceMode === "mindful" ? `${el.cueDisplay} ${el.mindfulDisplay}` : el.cueDisplay;
   applyOrbVisuals();
   updateFieldGuide(elKey);
@@ -342,6 +337,7 @@ function selectPreset(presetKey) {
   ratioSelect.value = preset.ratio;
   if (presetKey === "interview") methodSelect.value = "C";
   pendingStageIdx = 0;
+  activeStageIdx = 0;
   startBtn.textContent = "Start Session";
   renderActiveElement(preset.stages[0].el);
   orbText.textContent = "Ready";
@@ -555,20 +551,6 @@ function startDrone(freq) {
     droneGain = audioCtx.createGain();
     droneVoiceNodes = [];
 
-    droneFilter = audioCtx.createBiquadFilter();
-    droneFilter.type = "lowpass";
-    droneFilter.frequency.value = 520;
-    droneFilter.Q.value = 0.7;
-
-    const lfo = audioCtx.createOscillator();
-    const lfoGain = audioCtx.createGain();
-    lfo.type = "sine";
-    lfo.frequency.value = 0.08;
-    lfoGain.gain.value = 120;
-    lfo.connect(lfoGain).connect(droneFilter.frequency);
-    lfo.start();
-    droneVoiceNodes.push({ osc: lfo, mult: null });
-
     const layers = [
       { type: "sine", mult: 1.0, detune: 0, vol: 0.50 },
       { type: "triangle", mult: 1.0, detune: 6, vol: 0.22 },
@@ -583,14 +565,14 @@ function startDrone(freq) {
       osc.frequency.value = freq * layer.mult;
       osc.detune.value = layer.detune;
       g.gain.value = layer.vol;
-      osc.connect(g).connect(droneFilter);
+      osc.connect(g).connect(droneGain);
       osc.start();
       droneVoiceNodes.push({ osc, mult: layer.mult });
     });
 
     droneGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
     droneGain.gain.exponentialRampToValueAtTime(getTargetGain(), audioCtx.currentTime + 2.0);
-    droneFilter.connect(droneGain).connect(audioCtx.destination);
+    droneGain.connect(audioCtx.destination);
   } catch (e) {}
 }
 
@@ -616,7 +598,6 @@ function stopDrone() {
       const ctx = audioCtx;
       droneVoiceNodes = [];
       droneGain = null;
-      droneFilter = null;
       audioCtx = null;
       setTimeout(() => {
         nodes.forEach(n => { try { n.osc.stop(); } catch (e) {} });
@@ -627,6 +608,7 @@ function stopDrone() {
 }
 
 function stopSession(completed = false) {
+  const wasRunning = running;
   running = false;
   clearTimeout(timer);
   clearTimeout(previewTimer);
@@ -639,9 +621,10 @@ function stopSession(completed = false) {
   orbText.textContent = completed ? "Done" : "Ready";
   orbText.classList.remove("is-mantra");
   orb.classList.remove("mantra-pulse");
+
   if (!completed) {
     const preset = PRESETS[currentPresetKey] || { stages: [{ el: currentElKey }] };
-    if (running || activeStageIdx > 0) {
+    if (wasRunning || activeStageIdx > 0) {
       pendingStageIdx = activeStageIdx;
       const elName = ELEMENTS[preset.stages[activeStageIdx].el].name.split(" ")[0];
       startBtn.textContent = `Restart ${elName}`;
@@ -649,10 +632,14 @@ function stopSession(completed = false) {
       pendingStageIdx = 0;
       startBtn.textContent = "Start Session";
     }
+  } else {
+    activeStageIdx = 0;
+    pendingStageIdx = 0;
+    startBtn.textContent = "Start Session";
   }
+
   updateEtaBadge();
   if (completed) {
-    phaseLabel.textContent = "Session Complete";
     const closing = practiceMode === "mindful"
       ? "Session complete. Release your moo-drah, let your breathing return to its natural unforced flow, and notice the stillness that remains."
       : "Session complete. Let your breathing return to its natural rhythm, and notice how your body feels right now.";
@@ -665,6 +652,7 @@ function stopSession(completed = false) {
 
 function startSession() {
   const isResumingNextStage = pendingStageIdx > 0;
+  const resumeIdx = pendingStageIdx;
   stopSession(false);
   afterPanel.style.display = "none";
 
@@ -674,7 +662,8 @@ function startSession() {
   const method = methodSelect.value;
   const defaultCycles = Number(cyclesSelect.value);
 
-  let stageIdx = isResumingNextStage && pendingStageIdx < stages.length ? pendingStageIdx : 0;
+  let stageIdx = isResumingNextStage && resumeIdx < stages.length ? resumeIdx : 0;
+  activeStageIdx = stageIdx;
   pendingStageIdx = 0;
   startBtn.textContent = "Start Session";
 
@@ -717,7 +706,6 @@ function startSession() {
       let count = 1;
       const beatMs = getBeatMs();
       orb.style.transition = `transform ${beatMs}ms ease-in-out, background-color 0.4s ease, box-shadow 0.4s ease, color 0.3s ease`;
-      phaseLabel.textContent = `${p.label} — Cycle ${cycle}/${totalCycles}`;
       playPhaseChime(p.type);
       playDrumPulse();
 
@@ -794,6 +782,7 @@ function startSession() {
                   const nextStage = stages[stageIdx];
                   const nextEl = ELEMENTS[nextStage.el];
                   pendingStageIdx = stageIdx;
+                  activeStageIdx = stageIdx;
                   running = false;
                   clearTimeout(timer);
                   stopDrone();
