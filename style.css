@@ -214,7 +214,6 @@ body.style-solid .symbol-mark { display: none; }
 }
 
 .cue-text {
-.cue-text {
   color: color-mix(in srgb, var(--active-color) 65%, #eef1f6);
   font-size: 0.9rem;
   text-align: center;
