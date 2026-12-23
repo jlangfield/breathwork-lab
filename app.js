@@ -646,6 +646,7 @@ function stopSession(completed = false) {
 }
 
 function startSession() {
+  const isResumingNextStage = pendingStageIdx > 0;
   stopSession(false);
   afterPanel.style.display = "none";
 
@@ -655,14 +656,17 @@ function startSession() {
   const method = methodSelect.value;
   const defaultCycles = Number(cyclesSelect.value);
 
+  // Use pendingStageIdx when resuming, or start at 0
+  let stageIdx = isResumingNextStage && pendingStageIdx < stages.length ? pendingStageIdx : 0;
+  pendingStageIdx = 0;
+  startBtn.textContent = "Start Session";
+
   running = true;
   sessionTotalSec = computeEstimatedTotalSec();
   sessionElapsedSec = 0;
   updateEtaBadge(sessionTotalSec);
   requestWakeLock();
-  startDrone(getElementFreq(stages[0].el));
-
-  let stageIdx = 0;
+  startDrone(getElementFreq(stages[stageIdx].el));
 
   function getBeatMs() {
     return Math.round(getBeatSec() * 1000);
@@ -682,9 +686,9 @@ function startSession() {
 
     const phases = [];
     if (ratio.inhale) phases.push({ type: "inhale", label: method === "C" ? `Inhale • ${el.mantra}` : "Inhale", sec: ratio.inhale });
-    if (ratio.hold)   phases.push({ type: "hold",   label: (method === "B" || method === "C") ? `Hold • ${el.mantra}` : "Hold (Still Vessel)", sec: ratio.hold });
+    if (ratio.hold) phases.push({ type: "hold", label: (method === "B" || method === "C") ? `Hold • ${el.mantra}` : "Hold (Still Vessel)", sec: ratio.hold });
     if (ratio.exhale) phases.push({ type: "exhale", label: method === "A" ? `Exhale • Chant ${el.mantra}` : "Exhale", sec: ratio.exhale });
-    if (ratio.rest)   phases.push({ type: "rest",   label: "Rest", sec: ratio.rest });
+    if (ratio.rest) phases.push({ type: "rest", label: "Rest", sec: ratio.rest });
 
     let cycle = 1;
     let pIdx = 0;
@@ -768,7 +772,26 @@ function startSession() {
               if (stageIdx >= stages.length) {
                 timer = setTimeout(() => stopSession(true), beatMs);
               } else {
-                timer = setTimeout(runStage, beatMs);
+                // Full stop between stages so you can read the next element's instructions
+                timer = setTimeout(() => {
+                  const nextStage = stages[stageIdx];
+                  const nextEl = ELEMENTS[nextStage.el];
+                  pendingStageIdx = stageIdx;
+                  running = false;
+                  clearTimeout(timer);
+                  stopDrone();
+                  releaseWakeLock();
+                  orb.style.transform = "scale(1)";
+                  orbText.textContent = "Ready";
+                  orbText.classList.remove("is-mantra");
+                  orb.classList.remove("mantra-pulse");
+                  renderActiveElement(
+                    nextStage.el,
+                    `Stage ${stageIdx + 1}/${stages.length} Ready — ${nextEl.name}`
+                  );
+                  startBtn.textContent = `Start ${nextEl.name.split(" ")[0]}`;
+                  updateEtaBadge();
+                }, beatMs);
               }
               return;
             }

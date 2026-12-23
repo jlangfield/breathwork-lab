@@ -204,16 +204,18 @@ body.style-solid .symbol-mark { display: none; }
 .guide-pill span { color: var(--muted); margin-right: 4px; font-weight: 500; }
 
 .guide-focus {
-  color: #c8d0de;
+  color: color-mix(in srgb, var(--active-color) 70%, #ffffff);
   font-size: 0.85rem;
   text-align: center;
   max-width: 540px;
   line-height: 1.4;
   margin-top: 2px;
+  transition: color 0.3s ease;
 }
 
 .cue-text {
-  color: var(--muted);
+.cue-text {
+  color: color-mix(in srgb, var(--active-color) 65%, #eef1f6);
   font-size: 0.9rem;
   text-align: center;
   max-width: 540px;
@@ -221,7 +223,8 @@ body.style-solid .symbol-mark { display: none; }
   line-height: 1.45;
   margin-top: 4px;
   padding-top: 8px;
-  border-top: 1px solid #232938;
+  border-top: 1px solid color-mix(in srgb, var(--active-color) 35%, #232938);
+  transition: color 0.3s ease, border-color 0.3s ease;
 }
 
 /* High-Charge Nudge (Book Ch. 2) */
@@ -315,7 +318,7 @@ button.action {
   font-size: 0.95rem;
   cursor: pointer;
 }
-.btn-start { background: #3b4761; color: #ffffff; }
+.btn-start { background: var(--active-color); color: var(--active-text); }
 .btn-stop { background: #2c3344; color: var(--text); }
 .btn-small {
   background: #2c3344;
