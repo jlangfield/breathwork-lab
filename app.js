@@ -1,28 +1,39 @@
 const NUMBER_WORDS = ["", "one", "two", "three", "four", "five", "six", "seven", "eight"];
 
 const RATIOS = {
-  golden:     { label: "4 • 4 • 8 (1:1:2)", inhale: 4, hold: 4, exhale: 8, rest: 0 },
-  beginner:   { label: "3 • 3 • 6 (1:1:2)", inhale: 3, hold: 3, exhale: 6, rest: 0 },
-  box:        { label: "4 • 4 • 4 • 4 (Box)", inhale: 4, hold: 4, exhale: 4, rest: 4 },
-  coherent:   { label: "5 • 5 (Coherent)", inhale: 5, hold: 0, exhale: 5, rest: 0 },
+  golden: { label: "4 • 4 • 8 (1:1:2)", inhale: 4, hold: 4, exhale: 8, rest: 0 },
+  beginner: { label: "3 • 3 • 6 (1:1:2)", inhale: 3, hold: 3, exhale: 6, rest: 0 },
+  box: { label: "4 • 4 • 4 • 4 (Box)", inhale: 4, hold: 4, exhale: 4, rest: 4 },
+  coherent: { label: "5 • 5 (Coherent)", inhale: 5, hold: 0, exhale: 5, rest: 0 },
   energizing: { label: "4 • 2 (Energizing)", inhale: 4, hold: 0, exhale: 2, rest: 0 }
+};
+
+const THOUGHT_EXAMPLES = {
+  "": "e.g., Jaw tight, racing mind before interview...",
+  "Catastrophizing": "e.g., If I stumble on one question, I'll blow the whole thing...",
+  "All-or-Nothing": "e.g., Either I do this perfectly or it's a total failure...",
+  "Mind Reading": "e.g., They didn't smile, so they must be annoyed with me...",
+  "Should Statements": "e.g., I should be way further ahead by now...",
+  "Emotional Reasoning": "e.g., I feel anxious, so something bad must be about to happen...",
+  "Urge / Craving Wave": "e.g., Restless chest, strong urge to check my phone or snack...",
+  "Overwhelmed": "e.g., Too many tabs open in my head, tight shoulders, shallow breath..."
 };
 
 const THEMES = {
   western: {
-    earth:  {
+    earth: {
       color: "#2e8b57", textColor: "#ffffff",
       svg: `<svg width="64" height="64" viewBox="0 0 100 100"><polygon points="14,22 86,22 50,86" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linejoin="round"/><line x1="20" y1="58" x2="80" y2="58" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/></svg>`
     },
-    water:  {
+    water: {
       color: "#2b82c9", textColor: "#ffffff",
       svg: `<svg width="64" height="64" viewBox="0 0 100 100"><polygon points="14,22 86,22 50,86" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linejoin="round"/></svg>`
     },
-    fire:   {
+    fire: {
       color: "#d94e3b", textColor: "#ffffff",
       svg: `<svg width="64" height="64" viewBox="0 0 100 100"><polygon points="50,14 86,78 14,78" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linejoin="round"/></svg>`
     },
-    air:    {
+    air: {
       color: "#e6c229", textColor: "#111111",
       svg: `<svg width="64" height="64" viewBox="0 0 100 100"><polygon points="50,14 86,78 14,78" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linejoin="round"/><line x1="20" y1="42" x2="80" y2="42" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/></svg>`
     },
@@ -32,19 +43,19 @@ const THEMES = {
     }
   },
   tattva: {
-    earth:  {
+    earth: {
       color: "#e6c229", textColor: "#111111",
       svg: `<svg width="60" height="60" viewBox="0 0 100 100"><rect x="18" y="18" width="64" height="64" fill="none" stroke="currentColor" stroke-width="7"/></svg>`
     },
-    water:  {
+    water: {
       color: "#b9c6d4", textColor: "#111111",
       svg: `<svg width="60" height="60" viewBox="0 0 100 100"><path d="M64 18 A34 34 0 1 0 64 82 A25 25 0 1 1 64 18 Z" fill="currentColor"/></svg>`
     },
-    fire:   {
+    fire: {
       color: "#d94e3b", textColor: "#ffffff",
       svg: `<svg width="62" height="62" viewBox="0 0 100 100"><polygon points="50,14 86,78 14,78" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/></svg>`
     },
-    air:    {
+    air: {
       color: "#2b82c9", textColor: "#ffffff",
       svg: `<svg width="60" height="60" viewBox="0 0 100 100"><circle cx="50" cy="50" r="35" fill="none" stroke="currentColor" stroke-width="7"/></svg>`
     },
@@ -104,17 +115,17 @@ const ELEMENTS = {
 };
 
 const PRESETS = {
-  earth:      { label: "Anxiety & Racing Thoughts", ratio: "golden",     stages: [{ el: "earth" }] },
-  depression: { label: "Depression & Low Drive",    ratio: "energizing", stages: [{ el: "fire" }, { el: "air" }] },
-  anger:      { label: "Anger & Heat",              ratio: "golden",     stages: [{ el: "water" }, { el: "spirit" }] },
-  pain:       { label: "Physical Pain & Tension",   ratio: "golden",     stages: [{ el: "water" }, { el: "earth" }] },
-  spirit:     { label: "Stress & Overwhelm",        ratio: "box",        stages: [{ el: "spirit" }] },
-  morning:    { label: "Full 5-Element Sweep",      ratio: "golden",     stages: [{ el: "earth" }, { el: "water" }, { el: "fire" }, { el: "air" }, { el: "spirit" }] },
-  sleep:      { label: "Sleep & Nighttime Rest",    ratio: "beginner",   stages: [{ el: "earth" }, { el: "water" }] },
-  interview:  { label: "5-Min Pre-Interview Protocol", ratio: "golden",  stages: [{ el: "earth", cycles: 3 }, { el: "fire", cycles: 4 }, { el: "spirit", cycles: 4 }] },
-  air:        { label: "Brain Fog / Air Reset",     ratio: "energizing", stages: [{ el: "air" }] },
-  water:      { label: "Water Reset (Left Flank)",  ratio: "golden",     stages: [{ el: "water" }] },
-  fire:       { label: "Fire Reset (Right Flank)",  ratio: "energizing", stages: [{ el: "fire" }] }
+  earth: { label: "Anxiety & Racing Thoughts", ratio: "golden", stages: [{ el: "earth" }] },
+  depression: { label: "Depression & Low Drive", ratio: "energizing", stages: [{ el: "fire" }, { el: "air" }] },
+  anger: { label: "Anger & Heat", ratio: "golden", stages: [{ el: "water" }, { el: "spirit" }] },
+  pain: { label: "Physical Pain & Tension", ratio: "golden", stages: [{ el: "water" }, { el: "earth" }] },
+  spirit: { label: "Stress & Overwhelm", ratio: "box", stages: [{ el: "spirit" }] },
+  morning: { label: "Full 5-Element Sweep", ratio: "golden", stages: [{ el: "earth" }, { el: "water" }, { el: "fire" }, { el: "air" }, { el: "spirit" }] },
+  sleep: { label: "Sleep & Nighttime Rest", ratio: "beginner", stages: [{ el: "earth" }, { el: "water" }] },
+  interview: { label: "5-Min Pre-Interview Protocol", ratio: "golden", stages: [{ el: "earth", cycles: 3 }, { el: "fire", cycles: 4 }, { el: "spirit", cycles: 4 }] },
+  air: { label: "Brain Fog / Air Reset", ratio: "energizing", stages: [{ el: "air" }] },
+  water: { label: "Water Reset (Left Flank)", ratio: "golden", stages: [{ el: "water" }] },
+  fire: { label: "Fire Reset (Right Flank)", ratio: "energizing", stages: [{ el: "fire" }] }
 };
 
 let currentPresetKey = "earth";
@@ -131,10 +142,12 @@ let previewTimer = null;
 let wakeLockSentinel = null;
 let sessionTotalSec = 0;
 let sessionElapsedSec = 0;
+let pendingStageIdx = 0;
 
 const orb = document.getElementById("orb");
 const orbText = document.getElementById("orbText");
 const orbSymbol = document.getElementById("orbSymbol");
+const startBtn = document.getElementById("startBtn");
 const stageBadge = document.getElementById("stageBadge");
 const etaBadge = document.getElementById("etaBadge");
 const lastDeltaPill = document.getElementById("lastDeltaPill");
@@ -146,18 +159,13 @@ const methodSelect = document.getElementById("methodSelect");
 const cyclesSelect = document.getElementById("cyclesSelect");
 const octaveSelect = document.getElementById("octaveSelect");
 const orbStyleSelect = document.getElementById("orbStyleSelect");
-const wakeLockToggle = document.getElementById("wakeLockToggle");
 const voiceSelect = document.getElementById("voiceSelect");
 const rateSlider = document.getElementById("rateSlider");
 const rateVal = document.getElementById("rateVal");
-const pitchSlider = document.getElementById("pitchSlider");
-const pitchVal = document.getElementById("pitchVal");
 const pauseSlider = document.getElementById("pauseSlider");
 const pauseVal = document.getElementById("pauseVal");
 const droneVolSlider = document.getElementById("droneVolSlider");
 const droneVolVal = document.getElementById("droneVolVal");
-const warmthSlider = document.getElementById("warmthSlider");
-const warmthVal = document.getElementById("warmthVal");
 const beforeSlider = document.getElementById("beforeSlider");
 const afterSlider = document.getElementById("afterSlider");
 const beforeVal = document.getElementById("beforeVal");
@@ -167,6 +175,12 @@ const chargeAlert = document.getElementById("chargeAlert");
 const logList = document.getElementById("logList");
 const modeQuickBtn = document.getElementById("modeQuickBtn");
 const modeMindfulBtn = document.getElementById("modeMindfulBtn");
+const distortionSelect = document.getElementById("distortionSelect");
+const thoughtInput = document.getElementById("thoughtInput");
+
+distortionSelect.addEventListener("change", () => {
+  thoughtInput.placeholder = THOUGHT_EXAMPLES[distortionSelect.value] || THOUGHT_EXAMPLES[""];
+});
 
 function formatClock(sec) {
   const s = Math.max(0, Math.round(sec));
@@ -200,7 +214,7 @@ function updateEtaBadge(remainingSec = null) {
 
 async function requestWakeLock() {
   try {
-    if (!wakeLockToggle.checked || !("wakeLock" in navigator) || document.hidden) return;
+    if (!("wakeLock" in navigator) || document.hidden) return;
     wakeLockSentinel = await navigator.wakeLock.request("screen");
   } catch (e) {}
 }
@@ -215,7 +229,7 @@ async function releaseWakeLock() {
 }
 
 document.addEventListener("visibilitychange", () => {
-  if (!document.hidden && running && wakeLockToggle.checked && !wakeLockSentinel) {
+  if (!document.hidden && running && !wakeLockSentinel) {
     requestWakeLock();
   }
 });
@@ -326,6 +340,8 @@ function selectPreset(presetKey) {
   const preset = PRESETS[presetKey];
   ratioSelect.value = preset.ratio;
   if (presetKey === "interview") methodSelect.value = "C";
+  pendingStageIdx = 0;
+  startBtn.textContent = "Start Session";
   renderActiveElement(preset.stages[0].el);
   orbText.textContent = "Ready";
   checkHighCharge();
@@ -367,18 +383,11 @@ rateSlider.addEventListener("input", () => {
   rateVal.textContent = `${Number(rateSlider.value).toFixed(2)}×`;
   if (!running) updateEtaBadge();
 });
-pitchSlider.addEventListener("input", () => pitchVal.textContent = Number(pitchSlider.value).toFixed(2));
 pauseSlider.addEventListener("input", () => pauseVal.textContent = `${Number(pauseSlider.value).toFixed(1)}s`);
 droneVolSlider.addEventListener("input", () => {
   droneVolVal.textContent = `${droneVolSlider.value}%`;
   if (droneGain && audioCtx) {
     droneGain.gain.setTargetAtTime(getTargetGain(), audioCtx.currentTime, 0.08);
-  }
-});
-warmthSlider.addEventListener("input", () => {
-  warmthVal.textContent = `${warmthSlider.value} Hz`;
-  if (droneFilter && audioCtx) {
-    droneFilter.frequency.setTargetAtTime(Number(warmthSlider.value), audioCtx.currentTime, 0.12);
   }
 });
 
@@ -415,7 +424,7 @@ document.getElementById("testVoiceBtn").addEventListener("click", () => {
       const chosen = availableVoices.find(v => v.name === voiceSelect.value);
       if (chosen) u.voice = chosen;
       u.rate = Number(rateSlider.value);
-      u.pitch = Number(pitchSlider.value);
+      u.pitch = 0.92;
       u.onend = () => {
         if (idx < sentences.length) {
           previewTimer = setTimeout(nextPreview, pauseMs);
@@ -439,7 +448,7 @@ function speak(text, onDone = null, interrupt = false) {
     const chosen = availableVoices.find(v => v.name === voiceSelect.value);
     if (chosen) u.voice = chosen;
     u.rate = Number(rateSlider.value);
-    u.pitch = Number(pitchSlider.value);
+    u.pitch = 0.92;
     if (onDone) u.onend = onDone;
     window.speechSynthesis.speak(u);
   } catch (e) {
@@ -471,10 +480,10 @@ function speakSentences(text, onAllDone = null) {
   nextSentence();
 }
 
-function playPhaseChime(type) {
+function playPhaseChime() {
   try {
     if (!document.getElementById("chimeToggle").checked || !audioCtx) return;
-    const freq = getElementFreq(currentElKey) * 4; // same note, 2 octaves above drone
+    const freq = getElementFreq(currentElKey) * 4;
     const osc = audioCtx.createOscillator();
     const g = audioCtx.createGain();
     osc.type = "sine";
@@ -492,7 +501,7 @@ function playPhaseChime(type) {
 function playMantraChime() {
   try {
     if (!document.getElementById("chimeToggle").checked || !audioCtx) return;
-    const freq = getElementFreq(currentElKey) * 2; // exactly 1 octave above drone
+    const freq = getElementFreq(currentElKey) * 2;
     const osc = audioCtx.createOscillator();
     const g = audioCtx.createGain();
     osc.type = "sine";
@@ -515,13 +524,10 @@ function playDrumPulse() {
     const filter = audioCtx.createBiquadFilter();
     const g = audioCtx.createGain();
 
-    // Root-tracked sub-drum thump (sweeps from active element's Octave 3 root down 2 octaves to Octave 1)
     osc.type = "sine";
     const elRootOct3 = ELEMENTS[currentElKey].freqs[3] || 130.81;
-    const startFreq = elRootOct3;
-    const endFreq = elRootOct3 / 4;
-    osc.frequency.setValueAtTime(startFreq, now);
-    osc.frequency.exponentialRampToValueAtTime(endFreq, now + 0.18);
+    osc.frequency.setValueAtTime(elRootOct3, now);
+    osc.frequency.exponentialRampToValueAtTime(elRootOct3 / 4, now + 0.18);
 
     filter.type = "lowpass";
     filter.frequency.value = 180;
@@ -550,7 +556,7 @@ function startDrone(freq) {
 
     droneFilter = audioCtx.createBiquadFilter();
     droneFilter.type = "lowpass";
-    droneFilter.frequency.value = Number(warmthSlider.value);
+    droneFilter.frequency.value = 520;
     droneFilter.Q.value = 0.7;
 
     const lfo = audioCtx.createOscillator();
@@ -563,10 +569,10 @@ function startDrone(freq) {
     droneVoiceNodes.push({ osc: lfo, mult: null });
 
     const layers = [
-      { type: "sine",     mult: 1.0, detune: 0,  vol: 0.50 },
-      { type: "triangle", mult: 1.0, detune: 6,  vol: 0.22 },
-      { type: "sine",     mult: 1.5, detune: -3, vol: 0.18 },
-      { type: "sine",     mult: 0.5, detune: 0,  vol: 0.26 }
+      { type: "sine", mult: 1.0, detune: 0, vol: 0.50 },
+      { type: "triangle", mult: 1.0, detune: 6, vol: 0.22 },
+      { type: "sine", mult: 1.5, detune: -3, vol: 0.18 },
+      { type: "sine", mult: 0.5, detune: 0, vol: 0.26 }
     ];
 
     layers.forEach(layer => {
@@ -632,6 +638,10 @@ function stopSession(completed = false) {
   orbText.textContent = completed ? "Done" : "Ready";
   orbText.classList.remove("is-mantra");
   orb.classList.remove("mantra-pulse");
+  if (!completed) {
+    pendingStageIdx = 0;
+    startBtn.textContent = "Start Session";
+  }
   updateEtaBadge();
   if (completed) {
     phaseLabel.textContent = "Session Complete";
@@ -656,7 +666,6 @@ function startSession() {
   const method = methodSelect.value;
   const defaultCycles = Number(cyclesSelect.value);
 
-  // Use pendingStageIdx when resuming, or start at 0
   let stageIdx = isResumingNextStage && pendingStageIdx < stages.length ? pendingStageIdx : 0;
   pendingStageIdx = 0;
   startBtn.textContent = "Start Session";
@@ -772,7 +781,6 @@ function startSession() {
               if (stageIdx >= stages.length) {
                 timer = setTimeout(() => stopSession(true), beatMs);
               } else {
-                // Full stop between stages so you can read the next element's instructions
                 timer = setTimeout(() => {
                   const nextStage = stages[stageIdx];
                   const nextEl = ELEMENTS[nextStage.el];
@@ -815,7 +823,7 @@ function startSession() {
   runStage();
 }
 
-document.getElementById("startBtn").addEventListener("click", startSession);
+startBtn.addEventListener("click", startSession);
 document.getElementById("stopBtn").addEventListener("click", () => stopSession(false));
 
 function updateLastDeltaPill(logs) {
@@ -871,8 +879,8 @@ document.getElementById("saveLogBtn").addEventListener("click", () => {
     mode: practiceMode === "mindful" ? "Mindfulness" : "Quick Breathwork",
     method: methodSelect.value,
     ratio: RATIOS[ratioSelect.value].label,
-    distortion: document.getElementById("distortionSelect").value,
-    thought: document.getElementById("thoughtInput").value.trim(),
+    distortion: distortionSelect.value,
+    thought: thoughtInput.value.trim(),
     intent: document.getElementById("intentInput").value.trim(),
     reframe: document.getElementById("reframeInput").value.trim(),
     before: beforeSlider.value,
@@ -880,8 +888,9 @@ document.getElementById("saveLogBtn").addEventListener("click", () => {
   });
   localStorage.setItem("bm_lab_logs", JSON.stringify(logs));
   afterPanel.style.display = "none";
-  document.getElementById("distortionSelect").value = "";
-  document.getElementById("thoughtInput").value = "";
+  distortionSelect.value = "";
+  thoughtInput.value = "";
+  thoughtInput.placeholder = THOUGHT_EXAMPLES[""];
   document.getElementById("intentInput").value = "";
   document.getElementById("reframeInput").value = "";
   renderLogs();

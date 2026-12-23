@@ -99,11 +99,10 @@
       </div>
 
       <div class="toggles">
-        <label><input type="checkbox" id="droneToggle" checked /> Layered Synth Pad</label>
+        <label><input type="checkbox" id="droneToggle" checked /> Pentatonic Drone</label>
         <label><input type="checkbox" id="chimeToggle" checked /> Phase Chime Bell</label>
         <label><input type="checkbox" id="drumToggle" /> Low Drum Pulse</label>
         <label><input type="checkbox" id="voiceToggle" /> Spoken Guidance</label>
-        <label><input type="checkbox" id="wakeLockToggle" checked /> Keep Screen Awake</label>
       </div>
 
       <div style="margin-top: 14px;">
@@ -126,17 +125,6 @@
           </div>
         </div>
         <div>
-          <label for="pitchSlider">Voice Pitch: <span id="pitchVal" class="badge">0.92</span></label>
-          <div class="slider-row">
-            <span class="muted">0.6</span>
-            <input type="range" id="pitchSlider" min="0.6" max="1.4" step="0.02" value="0.92" />
-            <span class="muted">1.4</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="grid-2" style="margin-top: 14px;">
-        <div>
           <label for="pauseSlider">Pause After Each Sentence: <span id="pauseVal" class="badge">1.0s</span></label>
           <div class="slider-row">
             <span class="muted">0s</span>
@@ -144,13 +132,14 @@
             <span class="muted">4s</span>
           </div>
         </div>
-        <div>
-          <label for="droneVolSlider">Drone Volume: <span id="droneVolVal" class="badge">50%</span></label>
-          <div class="slider-row">
-            <span class="muted">0%</span>
-            <input type="range" id="droneVolSlider" min="0" max="100" step="5" value="50" />
-            <span class="muted">100%</span>
-          </div>
+      </div>
+
+      <div style="margin-top: 14px;">
+        <label for="droneVolSlider">Drone Volume: <span id="droneVolVal" class="badge">50%</span></label>
+        <div class="slider-row">
+          <span class="muted">0%</span>
+          <input type="range" id="droneVolSlider" min="0" max="100" step="5" value="50" />
+          <span class="muted">100%</span>
         </div>
       </div>
 
@@ -166,7 +155,7 @@
 
     <!-- Before Check-In Box (matches After Check-In Box) -->
     <section class="panel" id="beforePanel">
-      <label for="beforeSlider">Before — How do you feel right now? (0–10): <span id="beforeVal" class="badge">5</span></label>
+      <label for="beforeSlider">Before — Distress / Intensity (0 = calm, 10 = overwhelmed): <span id="beforeVal" class="badge">5</span></label>
       <div class="slider-row">
         <span class="muted">0</span>
         <input type="range" id="beforeSlider" min="0" max="10" value="5" />
@@ -257,7 +246,7 @@
 
     <!-- After Check -->
     <section class="panel" id="afterPanel" style="display: none;">
-      <label for="afterSlider">Session Complete! Rate how you feel now (0–10): <span id="afterVal" class="badge">3</span></label>
+      <label for="afterSlider">Session Complete! Distress / Intensity now (0 = calm, 10 = overwhelmed): <span id="afterVal" class="badge">3</span></label>
       <div class="slider-row">
         <span class="muted">0</span>
         <input type="range" id="afterSlider" min="0" max="10" value="3" />
