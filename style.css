@@ -418,3 +418,20 @@ footer {
   text-align: center;
   transition: color 0.3s ease;
 }
+
+.btn-secondary {
+  background: #232938;
+  color: #cbd5e1;
+  border: 1px solid #353f54;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.btn-secondary:hover {
+  background: #2c3548;
+  border-color: #4b5770;
+  color: #f8fafc;
+}
