@@ -143,6 +143,7 @@ let wakeLockSentinel = null;
 let sessionTotalSec = 0;
 let sessionElapsedSec = 0;
 let pendingStageIdx = 0;
+let activeStageIdx = 0;
 
 const orb = document.getElementById("orb");
 const orbText = document.getElementById("orbText");
@@ -639,8 +640,15 @@ function stopSession(completed = false) {
   orbText.classList.remove("is-mantra");
   orb.classList.remove("mantra-pulse");
   if (!completed) {
-    pendingStageIdx = 0;
-    startBtn.textContent = "Start Session";
+    const preset = PRESETS[currentPresetKey] || { stages: [{ el: currentElKey }] };
+    if (running || activeStageIdx > 0) {
+      pendingStageIdx = activeStageIdx;
+      const elName = ELEMENTS[preset.stages[activeStageIdx].el].name.split(" ")[0];
+      startBtn.textContent = `Restart ${elName}`;
+    } else {
+      pendingStageIdx = 0;
+      startBtn.textContent = "Start Session";
+    }
   }
   updateEtaBadge();
   if (completed) {
@@ -683,6 +691,7 @@ function startSession() {
 
   function runStage() {
     if (!running) return;
+    activeStageIdx = stageIdx;
     const stage = stages[stageIdx];
     const el = ELEMENTS[stage.el];
     const totalCycles = stage.cycles || defaultCycles;
