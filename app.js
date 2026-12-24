@@ -105,6 +105,28 @@ const THEMES = {
       color: "#311f66", textColor: "#ffffff",
       svg: `<svg width="62" height="62" viewBox="0 0 100 100"><ellipse cx="50" cy="50" rx="26" ry="37" fill="none" stroke="currentColor" stroke-width="7"/></svg>`
     }
+  },
+  tarot: {
+    earth: {
+      color: "#2e8b57", textColor: "#ffffff",
+      svg: `<svg width="64" height="64" viewBox="0 0 100 100"><circle cx="50" cy="50" r="36" fill="none" stroke="currentColor" stroke-width="5.5"/><polygon points="50,15 71,80 16,40 84,40 29,80" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/></svg>`
+    },
+    water: {
+      color: "#2b82c9", textColor: "#ffffff",
+      svg: `<svg width="64" height="64" viewBox="0 0 100 100"><path d="M24 22 H76 L72 48 A22 22 0 0 1 28 48 Z" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linejoin="round"/><line x1="50" y1="70" x2="50" y2="85" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><line x1="34" y1="85" x2="66" y2="85" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>`
+    },
+    fire: {
+      color: "#d94e3b", textColor: "#ffffff",
+      svg: `<svg width="64" height="64" viewBox="0 0 100 100"><line x1="30" y1="82" x2="70" y2="18" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/><circle cx="72" cy="16" r="5" fill="currentColor"/><line x1="42" y1="62" x2="36" y2="54" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><line x1="56" y1="42" x2="64" y2="44" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/></svg>`
+    },
+    air: {
+      color: "#e6c229", textColor: "#111111",
+      svg: `<svg width="64" height="64" viewBox="0 0 100 100"><polygon points="50,12 57,26 55,64 45,64 43,26" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><line x1="30" y1="64" x2="70" y2="64" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="64" x2="50" y2="84" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="86" r="4" fill="currentColor"/></svg>`
+    },
+    spirit: {
+      color: "#6c5ce7", textColor: "#ffffff",
+      svg: `<svg width="66" height="66" viewBox="0 0 100 100"><path d="M46 50 A4 4 0 0 1 54 50 A8 8 0 0 1 38 50 A12 12 0 0 1 62 50 A16 16 0 0 1 30 50 A20 20 0 0 1 70 50 A24 24 0 0 1 22 50 A28 28 0 0 1 78 50" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/></svg>`
+    }
   }
 };
 
@@ -314,7 +336,9 @@ function getTargetGain() {
 }
 
 function getActivePalette() {
-  return orbStyleSelect.value === "tattva" ? THEMES.tattva : THEMES.western;
+  if (orbStyleSelect.value === "tattva") return THEMES.tattva;
+  if (orbStyleSelect.value === "tarot") return THEMES.tarot;
+  return THEMES.western;
 }
 
 function applyOrbVisuals() {
