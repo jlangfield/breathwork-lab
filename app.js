@@ -15,7 +15,9 @@ const METHOD_LABELS = {
 const PRACTICE_LABELS = {
   quick: "Quick Breathwork",
   mindful: "Mindfulness",
-  tattva: "Tattva Mood"
+  tattva: "Tattva Mood",
+  witchcraft: "Witchcraft Mood",
+  tarot: "Tarot Mood"
 };
 
 const THOUGHT_EXAMPLES = {
@@ -138,6 +140,8 @@ const ELEMENTS = {
     cueDisplay: "Prithvi Mudra, ring finger to thumb on both hands. Draw breath down into your belly, hips, and feet.",
     mindfulDisplay: "Visualize standing at the base of a timeless granite mountain, feet rooted deep into rich soil. Let your shoulders drop and your belly soften. When a thought pulls you away, notice it without judgment and return to the steady bedrock beneath you.",
     tattvaDisplay: "Tattva mood: Hold the yellow square of Prithvi in mind. Notice heaviness, steadiness, solidity, and grounding support settling through your lower body."
+    witchcraftDisplay: "Witchcraft mood: Hold the barred downward triangle of Earth. Sense the altar beneath you, salt and stone, rooted protection, and quiet stability.",
+    tarotDisplay: "Tarot mood: Suit of Pentacles. Visualize a grounded pentacle—tangible stability, body awareness, steady craft, and practical abundance."
   },
   water: {
     name: "Water (Varuna)", noteBase: "D", freqs: { 2: 73.42, 3: 146.83, 4: 293.66 },
@@ -146,6 +150,8 @@ const ELEMENTS = {
     cueDisplay: "Varun Mudra, pinky to thumb on your left hand. Soften and expand into your left ribcage and flank.",
     mindfulDisplay: "Unclench your jaw and let your tongue rest softly. Sense floating weightlessly in a calm, moonlit ocean pool. Let a cool tide rinse away internal rigidity, leaving your left side fluid, receptive, and calm.",
     tattvaDisplay: "Tattva mood: Hold the silver crescent of Apas/Varuna in mind. Notice coolness, fluidity, contraction giving way to ease, and smooth emotional tides."
+    witchcraftDisplay: "Witchcraft mood: Hold the downward triangle of Water. Sense a charged chalice or cool tide washing away tension, restoring intuition and flow.",
+    tarotDisplay: "Tarot mood: Suit of Cups. Visualize a calm, brimming cup—emotional clarity, receptivity, compassion, and quiet intuition."
   },
   fire: {
     name: "Fire (Agni)", noteBase: "E", freqs: { 2: 82.41, 3: 164.81, 4: 329.63 },
@@ -154,6 +160,8 @@ const ELEMENTS = {
     cueDisplay: "Agni Mudra, ring finger folded under thumb on your right hand. Draw warm breath into your solar plexus and right flank.",
     mindfulDisplay: "Sit tall with an open chest. Envision standing beside a golden campfire at twilight, feeling clean warmth radiating against your core. Let a bright spark of courage and calm vitality awaken in your solar plexus.",
     tattvaDisplay: "Tattva mood: Hold the red upward triangle of Tejas/Agni in mind. Notice crisp warmth, radiant expansion, clarity of will, and quiet vitality in your core."
+    witchcraftDisplay: "Witchcraft mood: Hold the upward triangle of Fire. Sense a steady candle flame in your solar plexus—focused will, warmth, and protective courage.",
+    tarotDisplay: "Tarot mood: Suit of Wands. Visualize a glowing wand—creative spark, quiet authority, courage, and purposeful momentum."
   },
   air: {
     name: "Air (Vayu)", noteBase: "G", freqs: { 2: 98.00, 3: 196.00, 4: 392.00 },
@@ -162,6 +170,8 @@ const ELEMENTS = {
     cueDisplay: "Vayu Mudra, index finger folded under thumb on both hands. Lift breath smoothly upward through your throat and crown.",
     mindfulDisplay: "Imagine standing on a high windswept cliff beneath an endless sky. Feel mental clutter drift outward like passing clouds. Whenever a distraction arises, acknowledge it lightly and return to open, luminous air.",
     tattvaDisplay: "Tattva mood: Hold the blue circle of Vayu in mind. Notice lightness, spacious movement, open perspective, and clean airflow around your chest and mind."
+    witchcraftDisplay: "Witchcraft mood: Hold the barred upward triangle of Air. Sense rising incense smoke clearing stale energy, bringing sharp focus and open space.",
+    tarotDisplay: "Tarot mood: Suit of Swords. Visualize a crisp, balanced sword—clear intellect, honest discernment, and cutting through mental fog."
   },
   spirit: {
     name: "Spirit Wheel (Akasha)", noteBase: "A", freqs: { 2: 110.00, 3: 220.00, 4: 440.00 },
@@ -170,6 +180,8 @@ const ELEMENTS = {
     cueDisplay: "Akasha Mudra, middle finger to thumb on both hands. Gather breath evenly from all directions into the center of your chest.",
     mindfulDisplay: "Imagine resting at the center of a luminous, vast cosmic void where all directional winds sink into quiet. Drop beneath surface mental chatter into the calm, still depths of your chest center.",
     tattvaDisplay: "Tattva mood: Hold the indigo egg/vesica of Akasha in mind. Notice vast stillness, neutral witness awareness, and quiet equilibrium at your center."
+    witchcraftDisplay: "Witchcraft mood: Hold the spiral of Spirit at your center. Sense the circle cast around you—all four quarters balanced in calm, sovereign presence.",
+    tarotDisplay: "Tarot mood: Major Arcana / The Star. Visualize the spiral hub linking all four suits—perspective, wholeness, and still witness awareness."
   }
 };
 
@@ -243,6 +255,10 @@ function updateCueDisplay(el) {
     cueText.textContent = `${el.cueDisplay} ${el.mindfulDisplay}`;
   } else if (practiceMode === "tattva") {
     cueText.textContent = `${el.cueDisplay} ${el.tattvaDisplay}`;
+  } else if (practiceMode === "witchcraft") {
+    cueText.textContent = `${el.cueDisplay} ${el.witchcraftDisplay}`;
+  } else if (practiceMode === "tarot") {
+    cueText.textContent = `${el.cueDisplay} ${el.tarotDisplay}`;
   } else {
     cueText.textContent = el.cueDisplay;
   }

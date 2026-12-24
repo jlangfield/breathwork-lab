@@ -126,8 +126,14 @@ header p { color: var(--muted); font-size: 0.92rem; }
   justify-content: center;
   z-index: 1;
   pointer-events: none;
-  opacity: 0.28;
+  opacity: 0.34;
 }
+
+.symbol-mark svg {
+  width: 84%;
+  height: 84%;
+}
+
 body.style-solid .symbol-mark { display: none; }
 
 /* Breathing Pacer Orb */
