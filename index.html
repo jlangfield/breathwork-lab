@@ -86,7 +86,7 @@
     <!-- Collapsible Audio & Voice Settings Box -->
     <details class="panel audio-details" id="audioPanel">
       <summary class="audio-summary">
-        <span>Audio &amp; Voice Settings</span>
+        <span>Audio Settings</span>
         <span class="muted" style="font-size: 0.78rem; font-weight: 500;">Tap to expand / adjust</span>
       </summary>
       <div style="margin-top: 14px;">
@@ -102,36 +102,6 @@
         <label><input type="checkbox" id="droneToggle" checked /> Pentatonic Drone</label>
         <label><input type="checkbox" id="chimeToggle" checked /> Phase Chime Bell</label>
         <label><input type="checkbox" id="drumToggle" /> Low Drum Pulse</label>
-        <label><input type="checkbox" id="voiceToggle" /> Spoken Guidance</label>
-      </div>
-
-      <div style="margin-top: 14px;">
-        <label for="voiceSelect">Voice (System Voices on Your Device)</label>
-        <div class="voice-row">
-          <select id="voiceSelect">
-            <option value="">Loading voices...</option>
-          </select>
-          <button type="button" id="testVoiceBtn" class="btn-test">Test Voice</button>
-        </div>
-      </div>
-
-      <div class="grid-2" style="margin-top: 14px;">
-        <div>
-          <label for="rateSlider">Voice Speed: <span id="rateVal" class="badge">0.85×</span></label>
-          <div class="slider-row">
-            <span class="muted">0.6</span>
-            <input type="range" id="rateSlider" min="0.6" max="1.1" step="0.05" value="0.85" />
-            <span class="muted">1.1</span>
-          </div>
-        </div>
-        <div>
-          <label for="pauseSlider">Pause After Each Sentence: <span id="pauseVal" class="badge">1.0s</span></label>
-          <div class="slider-row">
-            <span class="muted">0s</span>
-            <input type="range" id="pauseSlider" min="0" max="4" step="0.5" value="1" />
-            <span class="muted">4s</span>
-          </div>
-        </div>
       </div>
 
       <div style="margin-top: 14px;">

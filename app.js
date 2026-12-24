@@ -1,5 +1,3 @@
-const NUMBER_WORDS = ["", "one", "two", "three", "four", "five", "six", "seven", "eight"];
-
 const RATIOS = {
   golden: { label: "4 • 4 • 8 (1:1:2)", inhale: 4, hold: 4, exhale: 8, rest: 0 },
   beginner: { label: "3 • 3 • 6 (1:1:2)", inhale: 3, hold: 3, exhale: 6, rest: 0 },
@@ -15,39 +13,39 @@ const THOUGHT_EXAMPLES = {
     reframe: "e.g., A fast heartbeat is just energy—I can take one breath and answer clearly."
   },
   "Catastrophizing": {
-    thought: "If I stumble on one question, I'll blow the whole thing.",
-    intent: "Stay anchored in the present question rather than jumping to the end.",
-    reframe: "One imperfect moment doesn't erase my preparation; people recover from small stumbles all the time."
+    thought: "e.g., If I stumble on one question, I'll blow the whole thing.",
+    intent: "e.g., Stay anchored in the present question rather than jumping to the end.",
+    reframe: "e.g., One imperfect moment doesn't erase my preparation; people recover from small stumbles all the time."
   },
   "All-or-Nothing": {
-    thought: "Either I do this perfectly or it's a total failure.",
-    intent: "Aim for steady, honest progress instead of perfection.",
-    reframe: "There is a lot of middle ground between perfect and failure—good enough right now still moves me forward."
+    thought: "e.g., Either I do this perfectly or it's a total failure.",
+    intent: "e.g., Aim for steady, honest progress instead of perfection.",
+    reframe: "e.g., There is a lot of middle ground between perfect and failure—good enough right now still moves me forward."
   },
   "Mind Reading": {
-    thought: "They didn't smile, so they must be annoyed with me.",
-    intent: "Let go of guessing and bring my focus back to my own breath.",
-    reframe: "A neutral expression could mean they're tired or distracted—I don't actually know what they're thinking."
+    thought: "e.g., They didn't smile, so they must be annoyed with me.",
+    intent: "e.g., Let go of guessing and bring my focus back to my own breath.",
+    reframe: "e.g., A neutral expression could mean they're tired or distracted—I don't actually know what they're thinking."
   },
   "Should Statements": {
-    thought: "I should be way further ahead by now.",
-    intent: "Drop the harsh timeline and meet myself where I actually am tonight.",
-    reframe: "I'm working with the energy and circumstances I have today, and steady steps still count."
+    thought: "e.g., I should be way further ahead by now.",
+    intent: "e.g., Drop the harsh timeline and meet myself where I actually am tonight.",
+    reframe: "e.g., I'm working with the energy and circumstances I have today, and steady steps still count."
   },
   "Emotional Reasoning": {
-    thought: "I feel anxious, so something bad must be about to happen.",
-    intent: "Treat anxiety as a passing body sensation, not a prediction.",
-    reframe: "A strong feeling is uncomfortable, not proof of danger—my body can settle without the worst happening."
+    thought: "e.g., I feel anxious, so something bad must be about to happen.",
+    intent: "e.g., Treat anxiety as a passing body sensation, not a prediction.",
+    reframe: "e.g., A strong feeling is uncomfortable, not proof of danger—my body can settle without the worst happening."
   },
   "Urge / Craving Wave": {
-    thought: "Restless chest, strong urge to check my phone or snack right now.",
-    intent: "Surf the urge for a few breaths without acting on it immediately.",
-    reframe: "Urges peak and fade like waves; I can sit with this discomfort for two minutes and choose calmly."
+    thought: "e.g., Restless chest, strong urge to check my phone or snack right now.",
+    intent: "e.g., Surf the urge for a few breaths without acting on it immediately.",
+    reframe: "e.g., Urges peak and fade like waves; I can sit with this discomfort for two minutes and choose calmly."
   },
   "Overwhelmed": {
-    thought: "Too many tabs open in my head, tight shoulders, shallow breath.",
-    intent: "Slow the tempo down and focus on just the very next step.",
-    reframe: "I don't have to solve everything tonight—clearing one small thing after a breath is enough."
+    thought: "e.g., Too many tabs open in my head, tight shoulders, shallow breath.",
+    intent: "e.g., Slow the tempo down and focus on just the very next step.",
+    reframe: "e.g., I don't have to solve everything tonight—clearing one small thing after a breath is enough."
   }
 };
 
@@ -101,48 +99,38 @@ const THEMES = {
 const ELEMENTS = {
   earth: {
     name: "Earth (Prithvi)", noteBase: "C", freqs: { 2: 65.41, 3: 130.81, 4: 261.63 },
-    mudra: "Prithvi Mudra", mantra: "LAM", phoneticDisplay: "Luhm", spokenMantra: "Lum",
+    mudra: "Prithvi Mudra", mantra: "LAM", phoneticDisplay: "Luhm",
     focus: "Focus: Grounding, slowing racing thoughts, and anchoring attention into the lower body.",
     cueDisplay: "Prithvi Mudra, ring finger to thumb on both hands. Draw breath down into your belly, hips, and feet.",
-    cueSpoken: "Prith-vee Moo-drah, ring finger to thumb on both hands. Draw breath down into your belly, hips, and feet.",
-    mindfulDisplay: "Visualize standing at the base of a timeless granite mountain, feet rooted deep into rich soil. Let your shoulders drop and your belly soften. When a thought pulls you away, notice it without judgment and return to the steady bedrock beneath you.",
-    mindfulSpoken: "Visualize standing at the base of a timeless granite mountain, feet rooted deep into rich soil. Let your shoulders drop and your belly soften. When a thought pulls you away, notice it without judgment and return to the steady bedrock beneath you."
+    mindfulDisplay: "Visualize standing at the base of a timeless granite mountain, feet rooted deep into rich soil. Let your shoulders drop and your belly soften. When a thought pulls you away, notice it without judgment and return to the steady bedrock beneath you."
   },
   water: {
     name: "Water (Varuna)", noteBase: "D", freqs: { 2: 73.42, 3: 146.83, 4: 293.66 },
-    mudra: "Varun Mudra (Left)", mantra: "VAM", phoneticDisplay: "Vuhm", spokenMantra: "Vum",
+    mudra: "Varun Mudra (Left)", mantra: "VAM", phoneticDisplay: "Vuhm",
     focus: "Focus: Cooling irritability, emotional flow, and softening tension in the left ribcage and jaw.",
     cueDisplay: "Varun Mudra, pinky to thumb on your left hand. Soften and expand into your left ribcage and flank.",
-    cueSpoken: "Vah-roon Moo-drah, pinky to thumb on your left hand. Soften and expand into your left ribcage and flank.",
-    mindfulDisplay: "Unclench your jaw and let your tongue rest softly. Sense floating weightlessly in a calm, moonlit ocean pool. Let a cool tide rinse away internal rigidity, leaving your left side fluid, receptive, and calm.",
-    mindfulSpoken: "Unclench your jaw and let your tongue rest softly. Sense floating weightlessly in a calm, moonlit ocean pool. Let a cool tide rinse away internal rigidity, leaving your left side fluid, receptive, and calm."
+    mindfulDisplay: "Unclench your jaw and let your tongue rest softly. Sense floating weightlessly in a calm, moonlit ocean pool. Let a cool tide rinse away internal rigidity, leaving your left side fluid, receptive, and calm."
   },
   fire: {
     name: "Fire (Agni)", noteBase: "E", freqs: { 2: 82.41, 3: 164.81, 4: 329.63 },
-    mudra: "Agni Mudra (Right)", mantra: "RAM", phoneticDisplay: "Rahm", spokenMantra: "Rahm",
+    mudra: "Agni Mudra (Right)", mantra: "RAM", phoneticDisplay: "Rahm",
     focus: "Focus: Building warmth, quiet authority, willpower, and forward momentum.",
     cueDisplay: "Agni Mudra, ring finger folded under thumb on your right hand. Draw warm breath into your solar plexus and right flank.",
-    cueSpoken: "Uhg-nee Moo-drah, ring finger folded under thumb on your right hand. Draw warm breath into your solar plexus and right flank.",
-    mindfulDisplay: "Sit tall with an open chest. Envision standing beside a golden campfire at twilight, feeling clean warmth radiating against your core. Let a bright spark of courage and calm vitality awaken in your solar plexus.",
-    mindfulSpoken: "Sit tall with an open chest. Envision standing beside a golden campfire at twilight, feeling clean warmth radiating against your core. Let a bright spark of courage and calm vitality awaken in your solar plexus."
+    mindfulDisplay: "Sit tall with an open chest. Envision standing beside a golden campfire at twilight, feeling clean warmth radiating against your core. Let a bright spark of courage and calm vitality awaken in your solar plexus."
   },
   air: {
     name: "Air (Vayu)", noteBase: "G", freqs: { 2: 98.00, 3: 196.00, 4: 392.00 },
-    mudra: "Vayu Mudra", mantra: "YAM", phoneticDisplay: "Yahm", spokenMantra: "Yahm",
+    mudra: "Vayu Mudra", mantra: "YAM", phoneticDisplay: "Yahm",
     focus: "Focus: Clearing brain fog, lifting heaviness, and sharpening wide mental perspective.",
     cueDisplay: "Vayu Mudra, index finger folded under thumb on both hands. Lift breath smoothly upward through your throat and crown.",
-    cueSpoken: "Vah-yoo Moo-drah, index finger folded under thumb on both hands. Lift breath smoothly upward through your throat and crown.",
-    mindfulDisplay: "Imagine standing on a high windswept cliff beneath an endless sky. Feel mental clutter drift outward like passing clouds. Whenever a distraction arises, acknowledge it lightly and return to open, luminous air.",
-    mindfulSpoken: "Imagine standing on a high windswept cliff beneath an endless sky. Feel mental clutter drift outward like passing clouds. Whenever a distraction arises, acknowledge it lightly and return to open, luminous air."
+    mindfulDisplay: "Imagine standing on a high windswept cliff beneath an endless sky. Feel mental clutter drift outward like passing clouds. Whenever a distraction arises, acknowledge it lightly and return to open, luminous air."
   },
   spirit: {
     name: "Spirit Wheel (Akasha)", noteBase: "A", freqs: { 2: 110.00, 3: 220.00, 4: 440.00 },
-    mudra: "Akasha Mudra", mantra: "HAM", phoneticDisplay: "Hahm", spokenMantra: "Hahm",
+    mudra: "Akasha Mudra", mantra: "HAM", phoneticDisplay: "Hahm",
     focus: "Focus: Zero-point stillness, balanced composure, and gathering all four directions into the heart hub.",
     cueDisplay: "Akasha Mudra, middle finger to thumb on both hands. Gather breath evenly from all directions into the center of your chest.",
-    cueSpoken: "Ah-kah-shah Moo-drah, middle finger to thumb on both hands. Gather breath evenly from all directions into the center of your chest.",
-    mindfulDisplay: "Imagine resting at the center of a luminous, vast cosmic void where all directional winds sink into quiet. Drop beneath surface mental chatter into the calm, still depths of your chest center.",
-    mindfulSpoken: "Imagine resting at the center of a luminous, vast cosmic void where all directional winds sink into quiet. Drop beneath surface mental chatter into the calm, still depths of your chest center."
+    mindfulDisplay: "Imagine resting at the center of a luminous, vast cosmic void where all directional winds sink into quiet. Drop beneath surface mental chatter into the calm, still depths of your chest center."
   }
 };
 
@@ -168,8 +156,6 @@ let running = false;
 let audioCtx = null;
 let droneVoiceNodes = [];
 let droneGain = null;
-let availableVoices = [];
-let previewTimer = null;
 let wakeLockSentinel = null;
 let sessionTotalSec = 0;
 let sessionElapsedSec = 0;
@@ -192,11 +178,6 @@ const methodSelect = document.getElementById("methodSelect");
 const cyclesSelect = document.getElementById("cyclesSelect");
 const octaveSelect = document.getElementById("octaveSelect");
 const orbStyleSelect = document.getElementById("orbStyleSelect");
-const voiceSelect = document.getElementById("voiceSelect");
-const rateSlider = document.getElementById("rateSlider");
-const rateVal = document.getElementById("rateVal");
-const pauseSlider = document.getElementById("pauseSlider");
-const pauseVal = document.getElementById("pauseVal");
 const droneVolSlider = document.getElementById("droneVolSlider");
 const droneVolVal = document.getElementById("droneVolVal");
 const beforeSlider = document.getElementById("beforeSlider");
@@ -210,7 +191,6 @@ const modeQuickBtn = document.getElementById("modeQuickBtn");
 const modeMindfulBtn = document.getElementById("modeMindfulBtn");
 const distortionSelect = document.getElementById("distortionSelect");
 const thoughtInput = document.getElementById("thoughtInput");
-
 const intentInput = document.getElementById("intentInput");
 const reframeInput = document.getElementById("reframeInput");
 const fillExampleBtn = document.getElementById("fillExampleBtn");
@@ -241,8 +221,7 @@ function formatClock(sec) {
 }
 
 function getBeatSec() {
-  const rate = Number(rateSlider.value);
-  return 1 / Math.min(rate, 0.95);
+  return 1; // 1 second per count
 }
 
 function computeEstimatedTotalSec() {
@@ -251,8 +230,7 @@ function computeEstimatedTotalSec() {
   const defaultCycles = Number(cyclesSelect.value);
   const cycleSec = (ratio.inhale + ratio.hold + ratio.exhale + ratio.rest) * getBeatSec();
   const totalCycles = preset.stages.reduce((sum, st) => sum + (st.cycles || defaultCycles), 0);
-  const introSec = practiceMode === "mindful" ? 18 : 6;
-  return Math.round(introSec + totalCycles * cycleSec);
+  return Math.round(totalCycles * cycleSec);
 }
 
 function updateEtaBadge(remainingSec = null) {
@@ -284,30 +262,6 @@ document.addEventListener("visibilitychange", () => {
     requestWakeLock();
   }
 });
-
-function loadVoices() {
-  if (!("speechSynthesis" in window)) return;
-  availableVoices = window.speechSynthesis.getVoices();
-  const englishVoices = availableVoices.filter(v => v.lang && v.lang.toLowerCase().startsWith("en"));
-  const list = englishVoices.length ? englishVoices : availableVoices;
-  if (!list.length) return;
-
-  const prevSelected = voiceSelect.value;
-  voiceSelect.innerHTML = list.map(v => `<option value="${v.name}">${v.name} (${v.lang})</option>`).join("");
-
-  if (prevSelected && list.some(v => v.name === prevSelected)) {
-    voiceSelect.value = prevSelected;
-  } else {
-    const tessa =
-      list.find(v => v.name.toLowerCase().includes("tessa") && /enhanced|premium/i.test(v.name)) ||
-      list.find(v => v.name.toLowerCase().includes("tessa"));
-    if (tessa) voiceSelect.value = tessa.name;
-  }
-}
-loadVoices();
-if ("speechSynthesis" in window && window.speechSynthesis.onvoiceschanged !== undefined) {
-  window.speechSynthesis.onvoiceschanged = loadVoices;
-}
 
 function getElementFreq(elKey) {
   const oct = Number(octaveSelect.value);
@@ -382,8 +336,6 @@ function renderActiveElement(elKey, stageInfo = "") {
 function selectPreset(presetKey) {
   if (!PRESETS[presetKey]) return;
   if (running) stopSession(false);
-  clearTimeout(previewTimer);
-  try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (e) {}
   currentPresetKey = presetKey;
   const preset = PRESETS[presetKey];
   ratioSelect.value = preset.ratio;
@@ -430,11 +382,6 @@ modeMindfulBtn.addEventListener("click", () => {
   if (!running) updateEtaBadge();
 });
 
-rateSlider.addEventListener("input", () => {
-  rateVal.textContent = `${Number(rateSlider.value).toFixed(2)}×`;
-  if (!running) updateEtaBadge();
-});
-pauseSlider.addEventListener("input", () => pauseVal.textContent = `${Number(pauseSlider.value).toFixed(1)}s`);
 droneVolSlider.addEventListener("input", () => {
   droneVolVal.textContent = `${droneVolSlider.value}%`;
   if (droneGain && audioCtx) {
@@ -455,81 +402,6 @@ document.getElementById("switchEarthBtn").addEventListener("click", () => {
   selectPreset("earth");
   chargeAlert.style.display = "none";
 });
-
-document.getElementById("testVoiceBtn").addEventListener("click", () => {
-  try {
-    if (!("speechSynthesis" in window)) return;
-    clearTimeout(previewTimer);
-    window.speechSynthesis.cancel();
-    window.speechSynthesis.resume();
-
-    const el = ELEMENTS[currentElKey];
-    const text = practiceMode === "mindful" ? `${el.cueSpoken} ${el.mindfulSpoken}` : el.cueSpoken;
-    const pauseMs = Number(pauseSlider.value) * 1000;
-    const sentences = text.match(/[^.!?]+[.!?]*/g)?.map(s => s.trim()).filter(Boolean) || [text];
-    let idx = 0;
-
-    function nextPreview() {
-      if (idx >= sentences.length) return;
-      const u = new SpeechSynthesisUtterance(sentences[idx++]);
-      const chosen = availableVoices.find(v => v.name === voiceSelect.value);
-      if (chosen) u.voice = chosen;
-      u.rate = Number(rateSlider.value);
-      u.pitch = 0.92;
-      u.onend = () => {
-        if (idx < sentences.length) {
-          previewTimer = setTimeout(nextPreview, pauseMs);
-        }
-      };
-      window.speechSynthesis.speak(u);
-    }
-    nextPreview();
-  } catch (e) {}
-});
-
-function speak(text, onDone = null, interrupt = false) {
-  try {
-    if (!document.getElementById("voiceToggle").checked || !("speechSynthesis" in window)) {
-      if (onDone) onDone();
-      return;
-    }
-    if (interrupt) window.speechSynthesis.cancel();
-    window.speechSynthesis.resume();
-    const u = new SpeechSynthesisUtterance(text);
-    const chosen = availableVoices.find(v => v.name === voiceSelect.value);
-    if (chosen) u.voice = chosen;
-    u.rate = Number(rateSlider.value);
-    u.pitch = 0.92;
-    if (onDone) u.onend = onDone;
-    window.speechSynthesis.speak(u);
-  } catch (e) {
-    if (onDone) onDone();
-  }
-}
-
-function speakSentences(text, onAllDone = null) {
-  const pauseMs = Number(pauseSlider.value) * 1000;
-  const sentences = text.match(/[^.!?]+[.!?]*/g)?.map(s => s.trim()).filter(Boolean) || [text];
-  let idx = 0;
-
-  function nextSentence() {
-    if (!running && idx > 0) return;
-    if (idx >= sentences.length) {
-      if (onAllDone) onAllDone();
-      return;
-    }
-    const current = sentences[idx++];
-    speak(current, () => {
-      if (!running && idx < sentences.length) return;
-      if (pauseMs > 0 && (idx < sentences.length || onAllDone)) {
-        timer = setTimeout(nextSentence, pauseMs);
-      } else {
-        nextSentence();
-      }
-    });
-  }
-  nextSentence();
-}
 
 function playPhaseChime() {
   try {
@@ -665,12 +537,8 @@ function stopSession(completed = false) {
   const wasRunning = running;
   running = false;
   clearTimeout(timer);
-  clearTimeout(previewTimer);
   stopDrone();
   releaseWakeLock();
-  try {
-    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-  } catch (e) {}
   orb.style.transform = "scale(1)";
   orbText.textContent = completed ? "Done" : "Ready";
   orbText.classList.remove("is-mantra");
@@ -682,7 +550,9 @@ function stopSession(completed = false) {
       pendingStageIdx = activeStageIdx;
       const elName = ELEMENTS[preset.stages[activeStageIdx].el].name.split(" ")[0];
       startBtn.textContent = `Restart ${elName}`;
-      if (restartScriptBtn) restartScriptBtn.style.display = preset.stages.length > 1 ? "inline-block" : "none";
+      if (restartScriptBtn) {
+        restartScriptBtn.style.display = (preset.stages.length > 1 && activeStageIdx > 0) ? "inline-block" : "none";
+      }
     } else {
       pendingStageIdx = 0;
       startBtn.textContent = "Start Session";
@@ -699,10 +569,6 @@ function stopSession(completed = false) {
 
   updateEtaBadge();
   if (completed) {
-    const closing = practiceMode === "mindful"
-      ? "Session complete. Release your moo-drah, let your breathing return to its natural unforced flow, and notice the stillness that remains."
-      : "Session complete. Let your breathing return to its natural rhythm, and notice how your body feels right now.";
-    speakSentences(closing);
     afterSlider.value = Math.max(0, Number(beforeSlider.value) - 2);
     afterVal.textContent = afterSlider.value;
     afterPanel.style.display = "block";
@@ -725,7 +591,9 @@ function startSession() {
   activeStageIdx = stageIdx;
   pendingStageIdx = 0;
   startBtn.textContent = "Start Session";
-  if (restartScriptBtn) restartScriptBtn.style.display = stages.length > 1 ? "inline-block" : "none";
+  if (restartScriptBtn) {
+    restartScriptBtn.style.display = (stages.length > 1 && stageIdx > 0) ? "inline-block" : "none";
+  }
 
   running = true;
   sessionTotalSec = computeEstimatedTotalSec();
@@ -807,28 +675,6 @@ function startSession() {
           orb.style.transform = `scale(${minScale})`;
         }
 
-        if (p.type === "inhale") {
-          if (method === "C") {
-            speak(count === 1 ? `Inhale, ${el.spokenMantra}` : el.spokenMantra, null, true);
-          } else {
-            speak(count === 1 ? "Inhale" : (NUMBER_WORDS[count] || String(count)), null, true);
-          }
-        } else if (p.type === "hold") {
-          if (method === "A") {
-            speak(count === 1 ? "Hold" : (NUMBER_WORDS[count] || String(count)), null, true);
-          } else {
-            speak(count === 1 ? "Hold" : el.spokenMantra, null, true);
-          }
-        } else if (p.type === "exhale") {
-          if (method === "A") {
-            speak(count === 1 ? `Exhale, ${el.spokenMantra}` : el.spokenMantra, null, true);
-          } else {
-            speak(count === 1 ? "Exhale" : (NUMBER_WORDS[count] || String(count)), null, true);
-          }
-        } else if (p.type === "rest") {
-          speak(count === 1 ? "Rest" : (NUMBER_WORDS[count] || String(count)), null, true);
-        }
-
         if (count >= p.sec) {
           pIdx++;
           if (pIdx >= phases.length) {
@@ -874,11 +720,7 @@ function startSession() {
       tick();
     }
 
-    const introSpoken = practiceMode === "mindful" ? `${el.cueSpoken} ${el.mindfulSpoken}` : el.cueSpoken;
-    speakSentences(introSpoken, () => {
-      if (!running) return;
-      runPhase();
-    });
+    runPhase();
   }
 
   runStage();
@@ -956,8 +798,8 @@ document.getElementById("saveLogBtn").addEventListener("click", () => {
     ratio: RATIOS[ratioSelect.value].label,
     distortion: distortionSelect.value,
     thought: thoughtInput.value.trim(),
-    intent: document.getElementById("intentInput").value.trim(),
-    reframe: document.getElementById("reframeInput").value.trim(),
+    intent: intentInput.value.trim(),
+    reframe: reframeInput.value.trim(),
     before: beforeSlider.value,
     after: afterSlider.value
   });
@@ -965,9 +807,9 @@ document.getElementById("saveLogBtn").addEventListener("click", () => {
   afterPanel.style.display = "none";
   distortionSelect.value = "";
   thoughtInput.value = "";
-  updateThoughtPlaceholders();
   intentInput.value = "";
   reframeInput.value = "";
+  updateThoughtPlaceholders();
   renderLogs();
 });
 
