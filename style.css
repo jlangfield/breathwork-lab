@@ -323,8 +323,48 @@ button.action {
   font-size: 0.95rem;
   cursor: pointer;
 }
-.btn-start { background: var(--active-color); color: var(--active-text); }
-.btn-stop { background: #2c3344; color: var(--text); }
+.btn-start,
+.btn-stop,
+.btn-secondary {
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, filter 0.2s ease;
+}
+
+.btn-start {
+  background: var(--active-color);
+  color: var(--active-text);
+}
+
+.btn-start:hover {
+  filter: brightness(1.08);
+}
+
+.btn-stop {
+  background: #2c3344;
+  color: var(--text);
+  border-color: #3f4a63;
+}
+
+.btn-stop:hover {
+  background: #363f54;
+}
+
+.btn-secondary {
+  background: #232938;
+  color: #cbd5e1;
+  border-color: #353f54;
+}
+
+.btn-secondary:hover {
+  background: #2c3548;
+  border-color: #4b5770;
+  color: #f8fafc;
+}
 .btn-small {
   background: #2c3344;
   color: var(--text);
@@ -423,21 +463,4 @@ footer {
   color: color-mix(in srgb, var(--active-color) 70%, #ffffff);
   text-align: center;
   transition: color 0.3s ease;
-}
-
-.btn-secondary {
-  background: #232938;
-  color: #cbd5e1;
-  border: 1px solid #353f54;
-  border-radius: 10px;
-  padding: 10px 16px;
-  font-size: 0.92rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-}
-.btn-secondary:hover {
-  background: #2c3548;
-  border-color: #4b5770;
-  color: #f8fafc;
 }
