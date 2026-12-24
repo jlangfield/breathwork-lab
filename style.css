@@ -191,16 +191,7 @@ body.style-solid .symbol-mark { display: none; }
   white-space: nowrap;
 }
 .guide-pill span { color: var(--muted); margin-right: 4px; font-weight: 500; }
-.guide-pill.element-pill.mudra-pill.mantra-pill{
-  background: var(--active-color);
-  border-color: var(--border);
-  color: inherit;
-  transition: background-color 0.3s ease, color 0.3s ease;
-}
-.guide-pill.element-pill.mudra-pill.mantra-pill span {
-  color: inherit;
-  opacity: 0.85;
-}
+
 .guide-pill span { color: var(--muted); margin-right: 4px; font-weight: 500; }
 
 .guide-focus {
