@@ -9,14 +9,46 @@ const RATIOS = {
 };
 
 const THOUGHT_EXAMPLES = {
-  "": "e.g., Jaw tight, racing mind before interview...",
-  "Catastrophizing": "e.g., If I stumble on one question, I'll blow the whole thing...",
-  "All-or-Nothing": "e.g., Either I do this perfectly or it's a total failure...",
-  "Mind Reading": "e.g., They didn't smile, so they must be annoyed with me...",
-  "Should Statements": "e.g., I should be way further ahead by now...",
-  "Emotional Reasoning": "e.g., I feel anxious, so something bad must be about to happen...",
-  "Urge / Craving Wave": "e.g., Restless chest, strong urge to check my phone or snack...",
-  "Overwhelmed": "e.g., Too many tabs open in my head, tight shoulders, shallow breath..."
+  "": {
+    thought: "e.g., Jaw tight, racing mind before interview...",
+    intent: "e.g., Ground into my body and speak at a calm, steady pace.",
+    reframe: "e.g., A fast heartbeat is just energy—I can take one breath and answer clearly."
+  },
+  "Catastrophizing": {
+    thought: "If I stumble on one question, I'll blow the whole thing.",
+    intent: "Stay anchored in the present question rather than jumping to the end.",
+    reframe: "One imperfect moment doesn't erase my preparation; people recover from small stumbles all the time."
+  },
+  "All-or-Nothing": {
+    thought: "Either I do this perfectly or it's a total failure.",
+    intent: "Aim for steady, honest progress instead of perfection.",
+    reframe: "There is a lot of middle ground between perfect and failure—good enough right now still moves me forward."
+  },
+  "Mind Reading": {
+    thought: "They didn't smile, so they must be annoyed with me.",
+    intent: "Let go of guessing and bring my focus back to my own breath.",
+    reframe: "A neutral expression could mean they're tired or distracted—I don't actually know what they're thinking."
+  },
+  "Should Statements": {
+    thought: "I should be way further ahead by now.",
+    intent: "Drop the harsh timeline and meet myself where I actually am tonight.",
+    reframe: "I'm working with the energy and circumstances I have today, and steady steps still count."
+  },
+  "Emotional Reasoning": {
+    thought: "I feel anxious, so something bad must be about to happen.",
+    intent: "Treat anxiety as a passing body sensation, not a prediction.",
+    reframe: "A strong feeling is uncomfortable, not proof of danger—my body can settle without the worst happening."
+  },
+  "Urge / Craving Wave": {
+    thought: "Restless chest, strong urge to check my phone or snack right now.",
+    intent: "Surf the urge for a few breaths without acting on it immediately.",
+    reframe: "Urges peak and fade like waves; I can sit with this discomfort for two minutes and choose calmly."
+  },
+  "Overwhelmed": {
+    thought: "Too many tabs open in my head, tight shoulders, shallow breath.",
+    intent: "Slow the tempo down and focus on just the very next step.",
+    reframe: "I don't have to solve everything tonight—clearing one small thing after a breath is enough."
+  }
 };
 
 const THEMES = {
@@ -179,9 +211,27 @@ const modeMindfulBtn = document.getElementById("modeMindfulBtn");
 const distortionSelect = document.getElementById("distortionSelect");
 const thoughtInput = document.getElementById("thoughtInput");
 
-distortionSelect.addEventListener("change", () => {
-  thoughtInput.placeholder = THOUGHT_EXAMPLES[distortionSelect.value] || THOUGHT_EXAMPLES[""];
-});
+const intentInput = document.getElementById("intentInput");
+const reframeInput = document.getElementById("reframeInput");
+const fillExampleBtn = document.getElementById("fillExampleBtn");
+
+function updateThoughtPlaceholders() {
+  const ex = THOUGHT_EXAMPLES[distortionSelect.value] || THOUGHT_EXAMPLES[""];
+  thoughtInput.placeholder = ex.thought;
+  intentInput.placeholder = ex.intent;
+  reframeInput.placeholder = ex.reframe;
+}
+
+distortionSelect.addEventListener("change", updateThoughtPlaceholders);
+
+if (fillExampleBtn) {
+  fillExampleBtn.addEventListener("click", () => {
+    const ex = THOUGHT_EXAMPLES[distortionSelect.value] || THOUGHT_EXAMPLES[""];
+    thoughtInput.value = ex.thought;
+    intentInput.value = ex.intent;
+    reframeInput.value = ex.reframe;
+  });
+}
 
 function formatClock(sec) {
   const s = Math.max(0, Math.round(sec));
@@ -915,9 +965,9 @@ document.getElementById("saveLogBtn").addEventListener("click", () => {
   afterPanel.style.display = "none";
   distortionSelect.value = "";
   thoughtInput.value = "";
-  thoughtInput.placeholder = THOUGHT_EXAMPLES[""];
-  document.getElementById("intentInput").value = "";
-  document.getElementById("reframeInput").value = "";
+  updateThoughtPlaceholders();
+  intentInput.value = "";
+  reframeInput.value = "";
   renderLogs();
 });
 
