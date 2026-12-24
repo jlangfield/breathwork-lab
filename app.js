@@ -6,6 +6,12 @@ const RATIOS = {
   energizing: { label: "4 • 2 (Energizing)", inhale: 4, hold: 0, exhale: 2, rest: 0 }
 };
 
+const METHOD_LABELS = {
+  A: "A • Audible Chant",
+  B: "B • Silent Hold",
+  C: "C • Continuous Current"
+};
+
 const THOUGHT_EXAMPLES = {
   "": {
     thought: "e.g., Jaw tight, racing mind before interview...",
@@ -166,6 +172,7 @@ const orb = document.getElementById("orb");
 const orbText = document.getElementById("orbText");
 const orbSymbol = document.getElementById("orbSymbol");
 const startBtn = document.getElementById("startBtn");
+const stopBtn = document.getElementById("stopBtn");
 const restartScriptBtn = document.getElementById("restartScriptBtn");
 const phaseLabel = document.getElementById("phaseLabel");
 const stageBadge = document.getElementById("stageBadge");
@@ -195,6 +202,10 @@ const intentInput = document.getElementById("intentInput");
 const reframeInput = document.getElementById("reframeInput");
 const fillExampleBtn = document.getElementById("fillExampleBtn");
 
+function getShortElName(elKey) {
+  return ELEMENTS[elKey].name.split(" ")[0];
+}
+
 function updateThoughtPlaceholders() {
   const ex = THOUGHT_EXAMPLES[distortionSelect.value] || THOUGHT_EXAMPLES[""];
   thoughtInput.placeholder = ex.thought;
@@ -221,7 +232,7 @@ function formatClock(sec) {
 }
 
 function getBeatSec() {
-  return 1; // 1 second per count
+  return 1;
 }
 
 function computeEstimatedTotalSec() {
@@ -307,6 +318,8 @@ function updateFieldGuide(elKey) {
   document.getElementById("guideMudra").textContent = el.mudra;
   document.getElementById("guideMantra").textContent = `${el.mantra} ("${el.phoneticDisplay}")`;
   document.getElementById("guideRatio").textContent = ratio.label;
+  const methodPill = document.getElementById("guideMethod");
+  if (methodPill) methodPill.textContent = METHOD_LABELS[methodSelect.value] || methodSelect.value;
   document.getElementById("guideFocus").textContent = el.focus;
 }
 
@@ -322,7 +335,7 @@ function renderActiveElement(elKey, stageInfo = "") {
   } else {
     const preset = PRESETS[currentPresetKey];
     if (preset && preset.stages.length > 1) {
-      stageBadge.textContent = "Sequence: " + preset.stages.map(s => ELEMENTS[s.el].name.split(" ")[0]).join(" → ");
+      stageBadge.textContent = "Sequence: " + preset.stages.map(s => getShortElName(s.el)).join(" → ");
       stageBadge.style.display = "inline-block";
     } else {
       stageBadge.style.display = "none";
@@ -343,10 +356,12 @@ function selectPreset(presetKey) {
   pendingStageIdx = 0;
   activeStageIdx = 0;
   startBtn.textContent = "Start Session";
+  startBtn.disabled = false;
+  if (stopBtn) stopBtn.style.display = "none";
   if (restartScriptBtn) restartScriptBtn.style.display = "none";
   if (phaseLabel) phaseLabel.textContent = "";
   renderActiveElement(preset.stages[0].el);
-  orbText.textContent = "Ready";
+  orbText.textContent = getShortElName(preset.stages[0].el);
   checkHighCharge();
   updateEtaBadge();
 }
@@ -355,6 +370,9 @@ stateSelect.addEventListener("change", () => selectPreset(stateSelect.value));
 ratioSelect.addEventListener("change", () => {
   updateFieldGuide(currentElKey);
   if (!running) updateEtaBadge();
+});
+methodSelect.addEventListener("change", () => {
+  updateFieldGuide(currentElKey);
 });
 cyclesSelect.addEventListener("change", () => {
   if (!running) updateEtaBadge();
@@ -540,15 +558,18 @@ function stopSession(completed = false) {
   stopDrone();
   releaseWakeLock();
   orb.style.transform = "scale(1)";
-  orbText.textContent = completed ? "Done" : "Ready";
+  orbText.textContent = completed ? "Done" : getShortElName(currentElKey);
   orbText.classList.remove("is-mantra");
   orb.classList.remove("mantra-pulse");
+
+  startBtn.disabled = false;
+  if (stopBtn) stopBtn.style.display = "none";
 
   if (!completed) {
     const preset = PRESETS[currentPresetKey] || { stages: [{ el: currentElKey }] };
     if (wasRunning || activeStageIdx > 0) {
       pendingStageIdx = activeStageIdx;
-      const elName = ELEMENTS[preset.stages[activeStageIdx].el].name.split(" ")[0];
+      const elName = getShortElName(preset.stages[activeStageIdx].el);
       startBtn.textContent = `Restart ${elName}`;
       if (restartScriptBtn) {
         restartScriptBtn.style.display = (preset.stages.length > 1 && activeStageIdx > 0) ? "inline-block" : "none";
@@ -576,9 +597,9 @@ function stopSession(completed = false) {
 }
 
 function startSession() {
+  if (running) return;
   const isResumingNextStage = pendingStageIdx > 0;
   const resumeIdx = pendingStageIdx;
-  stopSession(false);
   afterPanel.style.display = "none";
 
   const preset = PRESETS[currentPresetKey] || { label: ELEMENTS[currentElKey].name, stages: [{ el: currentElKey }] };
@@ -590,7 +611,9 @@ function startSession() {
   let stageIdx = isResumingNextStage && resumeIdx < stages.length ? resumeIdx : 0;
   activeStageIdx = stageIdx;
   pendingStageIdx = 0;
-  startBtn.textContent = "Start Session";
+  startBtn.textContent = "Session Running...";
+  startBtn.disabled = true;
+  if (stopBtn) stopBtn.style.display = "inline-block";
   if (restartScriptBtn) {
     restartScriptBtn.style.display = (stages.length > 1 && stageIdx > 0) ? "inline-block" : "none";
   }
@@ -619,10 +642,29 @@ function startSession() {
     renderActiveElement(stage.el, stageLabel);
     if (stageIdx > 0) retuneDrone(getElementFreq(stage.el));
 
+    const note = el.noteBase;
     const phases = [];
-    if (ratio.inhale) phases.push({ type: "inhale", label: method === "C" ? `Inhale • ${el.mantra}` : "Inhale", sec: ratio.inhale });
-    if (ratio.hold) phases.push({ type: "hold", label: (method === "B" || method === "C") ? `Hold • ${el.mantra}` : "Hold (Still Vessel)", sec: ratio.hold });
-    if (ratio.exhale) phases.push({ type: "exhale", label: method === "A" ? `Exhale • Chant ${el.mantra}` : "Exhale", sec: ratio.exhale });
+    if (ratio.inhale) {
+      phases.push({
+        type: "inhale",
+        label: method === "C" ? `Inhale • Chant ${el.mantra} Silently on ${note}` : "Inhale",
+        sec: ratio.inhale
+      });
+    }
+    if (ratio.hold) {
+      phases.push({
+        type: "hold",
+        label: (method === "B" || method === "C") ? `Hold • Chant ${el.mantra} Silently on ${note}` : "Hold (Still Vessel)",
+        sec: ratio.hold
+      });
+    }
+    if (ratio.exhale) {
+      phases.push({
+        type: "exhale",
+        label: method === "A" ? `Exhale • Chant ${el.mantra} on ${note}` : "Exhale",
+        sec: ratio.exhale
+      });
+    }
     if (ratio.rest) phases.push({ type: "rest", label: "Rest", sec: ratio.rest });
 
     let cycle = 1;
@@ -636,7 +678,6 @@ function startSession() {
       orb.style.transition = `transform ${beatMs}ms ease-in-out, background-color 0.4s ease, box-shadow 0.4s ease, color 0.3s ease`;
       if (phaseLabel) phaseLabel.textContent = `${p.label} — Cycle ${cycle}/${totalCycles}`;
       playPhaseChime(p.type);
-      playDrumPulse();
 
       function tick() {
         if (!running) return;
@@ -644,6 +685,8 @@ function startSession() {
           (p.type === "inhale" && method === "C") ||
           (p.type === "hold" && (method === "B" || method === "C")) ||
           (p.type === "exhale" && method === "A");
+
+        playDrumPulse();
 
         if (isMantraBeat) {
           orbText.textContent = el.phoneticDisplay.toUpperCase();
@@ -695,16 +738,18 @@ function startSession() {
                   stopDrone();
                   releaseWakeLock();
                   orb.style.transform = "scale(1)";
-                  orbText.textContent = "Ready";
+                  orbText.textContent = getShortElName(nextStage.el);
                   orbText.classList.remove("is-mantra");
                   orb.classList.remove("mantra-pulse");
                   if (phaseLabel) phaseLabel.textContent = "";
+                  startBtn.disabled = false;
+                  if (stopBtn) stopBtn.style.display = "none";
                   if (restartScriptBtn) restartScriptBtn.style.display = "inline-block";
                   renderActiveElement(
                     nextStage.el,
                     `Stage ${stageIdx + 1}/${stages.length} Ready — ${nextEl.name}`
                   );
-                  startBtn.textContent = `Start ${nextEl.name.split(" ")[0]}`;
+                  startBtn.textContent = `Start ${getShortElName(nextStage.el)}`;
                   updateEtaBadge();
                 }, beatMs);
               }
@@ -727,7 +772,7 @@ function startSession() {
 }
 
 startBtn.addEventListener("click", startSession);
-document.getElementById("stopBtn").addEventListener("click", () => stopSession(false));
+stopBtn.addEventListener("click", () => stopSession(false));
 
 if (restartScriptBtn) {
   restartScriptBtn.addEventListener("click", () => {
@@ -737,9 +782,11 @@ if (restartScriptBtn) {
     const preset = PRESETS[currentPresetKey] || { stages: [{ el: currentElKey }] };
     renderActiveElement(preset.stages[0].el);
     startBtn.textContent = "Start Session";
+    startBtn.disabled = false;
+    if (stopBtn) stopBtn.style.display = "none";
     restartScriptBtn.style.display = "none";
     if (phaseLabel) phaseLabel.textContent = "";
-    orbText.textContent = "Ready";
+    orbText.textContent = getShortElName(preset.stages[0].el);
   });
 }
 

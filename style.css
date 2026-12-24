@@ -193,8 +193,8 @@ body.style-solid .symbol-mark { display: none; }
 .guide-pill span { color: var(--muted); margin-right: 4px; font-weight: 500; }
 .guide-pill.element-pill {
   background: var(--active-color);
-  border-color: transparent;
-  color: var(--active-text);
+  border-color: var(--border);
+  color: inherit;
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 .guide-pill.element-pill span {
@@ -342,6 +342,12 @@ button.action {
 
 .btn-start:hover {
   filter: brightness(1.08);
+}
+
+.btn-start:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  filter: none;
 }
 
 .btn-stop {
