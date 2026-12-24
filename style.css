@@ -54,7 +54,7 @@ header p { color: var(--muted); font-size: 0.92rem; }
   justify-content: space-between;
   align-items: center;
   gap: 8px;
-  margin-bottom: 6px;
+  margin-bottom: 10px;
   flex-wrap: wrap;
 }
 
@@ -117,7 +117,7 @@ header p { color: var(--muted); font-size: 0.92rem; }
 .el-fire   { grid-column: 3; grid-row: 2; }
 .el-earth  { grid-column: 2; grid-row: 3; }
 
-/* Elemental Symbol Watermark (Western / Witchcraft or Eastern Tattva) */
+/* Elemental Symbol Watermark (Western / Witchcraft, Tarot, or Eastern Tattva) */
 .symbol-mark {
   position: absolute;
   inset: 0;
@@ -128,12 +128,10 @@ header p { color: var(--muted); font-size: 0.92rem; }
   pointer-events: none;
   opacity: 0.34;
 }
-
 .symbol-mark svg {
-  width: 84%;
-  height: 84%;
+  width: 78%;
+  height: 78%;
 }
-
 body.style-solid .symbol-mark { display: none; }
 
 /* Breathing Pacer Orb */
