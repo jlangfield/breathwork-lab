@@ -9,6 +9,7 @@
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
+
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   background: var(--bg);
@@ -37,6 +38,15 @@ header p { color: var(--muted); font-size: 0.92rem; }
   border: 1px solid var(--border);
   border-radius: 14px;
   padding: 18px;
+}
+
+.card-title {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 12px;
+  align-self: flex-start;
+  width: 100%;
 }
 
 .box-top-row {
@@ -107,7 +117,7 @@ header p { color: var(--muted); font-size: 0.92rem; }
 .el-fire   { grid-column: 3; grid-row: 2; }
 .el-earth  { grid-column: 2; grid-row: 3; }
 
-/* Elemental Symbol Watermark (Western Alchemical / Eastern Tattva) */
+/* Elemental Symbol Watermark (Western / Witchcraft or Eastern Tattva) */
 .symbol-mark {
   position: absolute;
   inset: 0;
@@ -127,7 +137,7 @@ body.style-solid .symbol-mark { display: none; }
   align-items: center;
   gap: 10px;
   min-height: 215px;
-  padding-top: 20px;
+  padding-top: 12px;
   justify-content: center;
   width: 100%;
 }
@@ -144,13 +154,22 @@ body.style-solid .symbol-mark { display: none; }
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.4rem;
+  font-size: 1.15rem;
   font-weight: 700;
   margin-bottom: 24px;
   user-select: none;
   transition: transform 0.95s ease-in-out, background-color 0.4s ease, box-shadow 0.4s ease, color 0.3s ease;
 }
 .orb-text { position: relative; z-index: 2; }
+
+.orb-text.is-mantra {
+  font-size: 1.02rem;
+  letter-spacing: 1px;
+}
+.orb.mantra-pulse {
+  filter: brightness(1.18);
+  box-shadow: 0 0 38px var(--active-color), 0 0 12px rgba(255, 255, 255, 0.35);
+}
 
 .meta-badges {
   display: flex;
@@ -171,7 +190,16 @@ body.style-solid .symbol-mark { display: none; }
 }
 .stage-badge { display: none; }
 
-.phase-label { font-size: 1.18rem; font-weight: 600; margin-top: 2px; text-align: center; }
+.phase-label {
+  min-height: 1.4em;
+  margin-top: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: color-mix(in srgb, var(--active-color) 70%, #ffffff);
+  text-align: center;
+  transition: color 0.3s ease;
+}
 
 /* Merged Field Guide Strip */
 .guide-strip {
@@ -192,7 +220,10 @@ body.style-solid .symbol-mark { display: none; }
 }
 .guide-pill span { color: var(--muted); margin-right: 4px; font-weight: 500; }
 
-.guide-pill span { color: var(--muted); margin-right: 4px; font-weight: 500; }
+.element-pill {
+  border-color: #2a3142;
+  color: var(--text);
+}
 
 .guide-focus {
   color: color-mix(in srgb, var(--active-color) 70%, #ffffff);
@@ -233,37 +264,6 @@ body.style-solid .symbol-mark { display: none; }
   flex-wrap: wrap;
 }
 
-/* Merged CBT Check-In Row at Bottom of Practice Box */
-.cbt-inline {
-  margin-top: 14px;
-  padding-top: 14px;
-  border-top: 1px solid var(--border);
-}
-
-/* Mode Segmented Switch */
-.mode-switch {
-  display: flex;
-  background: #10131b;
-  border: 1px solid #2e3647;
-  border-radius: 10px;
-  padding: 4px;
-  gap: 4px;
-  margin-bottom: 14px;
-}
-.mode-btn {
-  flex: 1;
-  padding: 8px 12px;
-  border: none;
-  border-radius: 7px;
-  background: transparent;
-  color: var(--muted);
-  font-size: 0.88rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease;
-}
-.mode-btn.active { background: #2c3548; color: #eef1f6; }
-
 /* Controls */
 .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 @media (max-width: 560px) { .grid-2 { grid-template-columns: 1fr; } }
@@ -279,21 +279,6 @@ select, input[type="text"] {
   font-size: 0.92rem;
 }
 
-.voice-row { display: flex; gap: 10px; align-items: stretch; }
-.voice-row select { flex: 1; }
-.btn-test {
-  background: #2c3344;
-  color: var(--text);
-  border: 1px solid #3d465c;
-  border-radius: 8px;
-  padding: 0 14px;
-  font-size: 0.88rem;
-  font-weight: 600;
-  cursor: pointer;
-  white-space: nowrap;
-}
-.btn-test:hover { background: #384056; }
-
 .toggles { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 12px; font-size: 0.88rem; }
 .toggles label { display: flex; align-items: center; gap: 6px; color: var(--text); margin: 0; cursor: pointer; }
 
@@ -304,6 +289,7 @@ select, input[type="text"] {
   align-items: center;
   gap: 10px;
 }
+
 button.action {
   flex: 1;
   min-width: 120px;
@@ -314,6 +300,7 @@ button.action {
   font-size: 0.95rem;
   cursor: pointer;
 }
+
 .btn-start,
 .btn-stop,
 .btn-secondary {
@@ -362,6 +349,7 @@ button.action {
   border-color: #4b5770;
   color: #f8fafc;
 }
+
 .btn-small {
   background: #2c3344;
   color: var(--text);
@@ -392,24 +380,7 @@ button.action {
 .log-reframe { color: #b9d8c6; font-size: 0.82rem; }
 .muted { color: var(--muted); }
 
-footer {
-  max-width: 740px;
-  text-align: center;
-  color: var(--muted);
-  font-size: 0.76rem;
-  margin-top: 22px;
-  line-height: 1.5;
-}
-
-.orb-text.is-mantra {
-  font-size: 1.02rem;
-  letter-spacing: 1px;
-}
-.orb.mantra-pulse {
-  filter: brightness(1.18);
-  box-shadow: 0 0 38px var(--active-color), 0 0 12px rgba(255, 255, 255, 0.35);
-}
-
+/* Audio Collapsible Panel */
 .audio-details {
   padding: 14px 18px;
 }
@@ -437,27 +408,17 @@ footer {
   content: "−";
 }
 
-.status-pills-row {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
-  margin-top: 8px;
+footer {
+  max-width: 740px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.76rem;
+  margin-top: 22px;
+  line-height: 1.5;
 }
 
 .footer-note a {
   color: color-mix(in srgb, var(--active-color) 70%, #ffffff);
   text-decoration: underline;
   text-underline-offset: 3px;
-}
-.phase-label {
-  min-height: 1.4em;
-  margin-top: 8px;
-  font-size: 1rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  color: color-mix(in srgb, var(--active-color) 70%, #ffffff);
-  text-align: center;
-  transition: color 0.3s ease;
 }

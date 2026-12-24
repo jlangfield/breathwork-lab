@@ -7,15 +7,16 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23181c26' stroke='%236c5ce7' stroke-width='6'/%3E%3Cpath d='M50 50 m-5 0 a5 5 0 1 0 10 0 a10 10 0 1 1 -20 0 a15 15 0 1 0 30 0 a20 20 0 1 1 -40 0 a25 25 0 1 0 50 0' fill='none' stroke='%238b7cf6' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="style.css" />
 </head>
-<body class="style-solid">
+<body>
   <header>
     <h1>Breathwork Magick Lab</h1>
     <p>Choose your practice, adjust audio if needed, check in, and click Start Session.</p>
   </header>
 
   <main class="container">
-        <!-- 5-Element Compass Box -->
-    <section class="compass-wrap" id="compassBox" aria-label="Elemental Compass">
+    <!-- 5-Element Compass Box -->
+    <section class="panel compass-wrap" id="compassBox" aria-label="Elemental Compass">
+      <h2 class="card-title">Elemental Compass</h2>
       <div class="compass" aria-hidden="true">
         <div class="el-btn el-air" data-el="air">
           <div class="symbol-mark"></div>
@@ -43,25 +44,35 @@
     <!-- Practice Controls & Settings -->
     <section class="panel" id="practiceBox">
       <div class="box-top-row">
-        <label style="margin: 0;">Practice Style</label>
+        <h2 class="card-title" style="margin: 0; width: auto;">Practice Settings</h2>
         <span id="lastDeltaPill" class="delta-pill" style="display: none;"></span>
       </div>
 
-      <div>
-        <label for="stateSelect">Targeted Elemental Script (Field Guide)</label>
-        <select id="stateSelect">
-          <option value="earth" selected>Script 1: Anxiety &amp; Racing Thoughts (Earth • 1:1:2)</option>
-          <option value="depression">Script 2: Depression &amp; Low Drive (Fire → Air • 4-2)</option>
-          <option value="anger">Script 3: Anger &amp; Heat (Water → Spirit • 1:1:2)</option>
-          <option value="pain">Script 4: Physical Pain &amp; Tension (Water → Earth • 1:1:2)</option>
-          <option value="spirit">Script 5: Stress &amp; Overwhelm (Spirit • 4-4-4-4 Box)</option>
-          <option value="morning">Script 6: Morning / Full 5-Element Sweep (C→D→E→G→A)</option>
-          <option value="sleep">Script 7: Sleep &amp; Nighttime Rest (Earth → Water • 3-3-6)</option>
-          <option value="interview">Ch. 9: 5-Min Pre-Interview Protocol (Earth → Fire → Spirit)</option>
-          <option value="air">Quick Reset: Brain Fog / Deficient Air (Air • 4-2)</option>
-          <option value="water">Quick Reset: Deficient Water / Left Flank (Water • 1:1:2)</option>
-          <option value="fire">Quick Reset: Deficient Fire / Right Flank (Fire • 4-2)</option>
-        </select>
+      <div class="grid-2" style="margin-top: 10px;">
+        <div>
+          <label for="stateSelect">Targeted Elemental Script (Field Guide)</label>
+          <select id="stateSelect">
+            <option value="earth" selected>Script 1: Anxiety &amp; Racing Thoughts (Earth • 1:1:2)</option>
+            <option value="depression">Script 2: Depression &amp; Low Drive (Fire → Air • 4-2)</option>
+            <option value="anger">Script 3: Anger &amp; Heat (Water → Spirit • 1:1:2)</option>
+            <option value="pain">Script 4: Physical Pain &amp; Tension (Water → Earth • 1:1:2)</option>
+            <option value="spirit">Script 5: Stress &amp; Overwhelm (Spirit • 4-4-4-4 Box)</option>
+            <option value="morning">Script 6: Morning / Full 5-Element Sweep (C→D→E→G→A)</option>
+            <option value="sleep">Script 7: Sleep &amp; Nighttime Rest (Earth → Water • 3-3-6)</option>
+            <option value="interview">Ch. 9: 5-Min Pre-Interview Protocol (Earth → Fire → Spirit)</option>
+            <option value="air">Quick Reset: Brain Fog / Deficient Air (Air • 4-2)</option>
+            <option value="water">Quick Reset: Deficient Water / Left Flank (Water • 1:1:2)</option>
+            <option value="fire">Quick Reset: Deficient Fire / Right Flank (Fire • 4-2)</option>
+          </select>
+        </div>
+        <div>
+          <label for="practiceStyleSelect">Practice Style</label>
+          <select id="practiceStyleSelect">
+            <option value="quick" selected>Quick Breathwork</option>
+            <option value="mindful">Mindfulness</option>
+            <option value="tattva">Tattva Mood</option>
+          </select>
+        </div>
       </div>
 
       <div class="grid-2" style="margin-top: 12px;">
@@ -79,11 +90,12 @@
             <option value="3">Quick Reset (3 cycles)</option>
             <option value="5" selected>Standard Practice (5 cycles)</option>
             <option value="8">Deep Calibration (8 cycles)</option>
+            <option value="continuous">Continuous (Loop until Stopped)</option>
           </select>
         </div>
       </div>
 
-      <div class="grid-2">
+      <div class="grid-2" style="margin-top: 12px;">
         <div>
           <label for="ratioSelect">Breath Ratio (Ch. 5 &amp; Field Guide)</label>
           <select id="ratioSelect">
@@ -98,20 +110,19 @@
         <div>
           <label for="orbStyleSelect">Orb Visual Style</label>
           <select id="orbStyleSelect">
-            <option value="solid" selected>Solid Colors Only (Minimal)</option>
-            <option value="western">Western / Occult (Triangles &amp; Spiral)</option>
+            <option value="western" selected>Western / Witchcraft (Triangles &amp; Spiral)</option>
             <option value="tattva">Eastern Tattva (Traditional Colors &amp; Shapes)</option>
+            <option value="solid">Solid Colors Only (Minimal)</option>
           </select>
         </div>
       </div>
-
     </section>
 
-    <!-- Collapsible Audio & Voice Settings Box -->
-    <details class="panel audio-details" id="audioPanel">
+    <!-- Audio Settings Box (Expanded by default) -->
+    <details class="panel audio-details" id="audioPanel" open>
       <summary class="audio-summary">
         <span>Audio Settings</span>
-        <span class="muted" style="font-size: 0.78rem; font-weight: 500;">Tap to expand / adjust</span>
+        <span class="muted" style="font-size: 0.78rem; font-weight: 500;">Tap to collapse / expand</span>
       </summary>
       <div style="margin-top: 14px;">
         <label for="octaveSelect">Pentatonic Drone Octave (A440)</label>
@@ -136,12 +147,12 @@
           <span class="muted">100%</span>
         </div>
       </div>
-
     </details>
 
-    <!-- Before Check-In Box (matches After Check-In Box) -->
+    <!-- Before Check-In Box -->
     <section class="panel" id="beforePanel">
-      <label for="beforeSlider">Before — Distress / Intensity (0 = calm, 10 = overwhelmed): <span id="beforeVal" class="badge">5</span></label>
+      <h2 class="card-title">Before Check-In</h2>
+      <label for="beforeSlider">Distress / Intensity (0 = calm, 10 = overwhelmed): <span id="beforeVal" class="badge">5</span></label>
       <div class="slider-row">
         <span class="muted">0</span>
         <input type="range" id="beforeSlider" min="0" max="10" value="5" />
@@ -179,12 +190,13 @@
       </div>
     </section>
 
-    <!-- Pacer Orb Box (Dedicated focus box) -->
+    <!-- Pacer Orb Box -->
     <section class="panel compass-wrap" id="orbBox" aria-label="Breath Pacer">
+      <h2 class="card-title">Breath Pacer</h2>
       <div class="pacer-box">
         <div id="orb" class="orb">
           <div class="symbol-mark" id="orbSymbol"></div>
-          <span id="orbText" class="orb-text">Ready</span>
+          <span id="orbText" class="orb-text">Earth</span>
         </div>
         <div class="meta-badges">
           <span id="stageBadge" class="stage-badge"></span>
@@ -199,11 +211,6 @@
           <div class="guide-pill"><span>Method:</span><strong id="guideMethod">B • Silent Hold</strong></div>
         </div>
 
-      <div class="mode-switch">
-        <button type="button" id="modeQuickBtn" class="mode-btn active">Quick Breathwork</button>
-        <button type="button" id="modeMindfulBtn" class="mode-btn">Mindfulness &amp; Tattva Mood</button>
-      </div>
-
         <p class="guide-focus" id="guideFocus">Focus: Grounding, slowing racing thoughts, and anchoring attention into the lower body.</p>
         <div id="cueText" class="cue-text">Prithvi Mudra, ring finger to thumb on both hands. Draw breath down into your belly, hips, and feet.</div>
       </div>
@@ -217,6 +224,7 @@
 
     <!-- After Check -->
     <section class="panel" id="afterPanel" style="display: none;">
+      <h2 class="card-title">After Check-In</h2>
       <label for="afterSlider">Session Complete! Distress / Intensity now (0 = calm, 10 = overwhelmed): <span id="afterVal" class="badge">3</span></label>
       <div class="slider-row">
         <span class="muted">0</span>
@@ -227,7 +235,7 @@
         <label for="reframeInput">Balanced Reframe (optional)</label>
         <input type="text" id="reframeInput" placeholder="e.g., A feeling is data, not a verdict; I can prepare one step at a time." />
       </div>
-      <div class="btn-row">
+      <div class="btn-row" style="margin-top: 14px;">
         <button type="button" id="saveLogBtn" class="action btn-start">Save to N=1 Lab Log</button>
       </div>
     </section>
@@ -235,7 +243,7 @@
     <!-- Local N=1 Lab Log -->
     <section class="panel">
       <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
-        <h2 style="font-size: 1rem;">Personal N=1 Lab Log (Local Browser)</h2>
+        <h2 class="card-title" style="margin: 0; width: auto;">Personal N=1 Lab Log (Local Browser)</h2>
         <div style="display: flex; gap: 8px;">
           <button type="button" id="exportCsvBtn" class="btn-small">Export CSV</button>
           <button type="button" id="clearLogBtn" class="btn-small">Clear</button>
@@ -247,7 +255,7 @@
 
   <footer>
     <p class="footer-note">
-    Companion app for the <a href="https://docs.google.com/document/d/1pO_g3FvlqGFHFnxeY7UccT7sPs9Tl9zoP5uBuU6C0RA/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Breathwork Magick book manuscript</a>.
+      Companion app for the <a href="https://docs.google.com/document/d/1pO_g3FvlqGFHFnxeY7UccT7sPs9Tl9zoP5uBuU6C0RA/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Breathwork Magick book manuscript</a>.
     </p>
   </footer>
 

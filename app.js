@@ -12,6 +12,12 @@ const METHOD_LABELS = {
   C: "C • Continuous Current"
 };
 
+const PRACTICE_LABELS = {
+  quick: "Quick Breathwork",
+  mindful: "Mindfulness",
+  tattva: "Tattva Mood"
+};
+
 const THOUGHT_EXAMPLES = {
   "": {
     thought: "e.g., Jaw tight, racing mind before interview...",
@@ -108,35 +114,40 @@ const ELEMENTS = {
     mudra: "Prithvi Mudra", mantra: "LAM", phoneticDisplay: "Luhm",
     focus: "Focus: Grounding, slowing racing thoughts, and anchoring attention into the lower body.",
     cueDisplay: "Prithvi Mudra, ring finger to thumb on both hands. Draw breath down into your belly, hips, and feet.",
-    mindfulDisplay: "Visualize standing at the base of a timeless granite mountain, feet rooted deep into rich soil. Let your shoulders drop and your belly soften. When a thought pulls you away, notice it without judgment and return to the steady bedrock beneath you."
+    mindfulDisplay: "Visualize standing at the base of a timeless granite mountain, feet rooted deep into rich soil. Let your shoulders drop and your belly soften. When a thought pulls you away, notice it without judgment and return to the steady bedrock beneath you.",
+    tattvaDisplay: "Tattva mood: Hold the yellow square of Prithvi in mind. Notice heaviness, steadiness, solidity, and grounding support settling through your lower body."
   },
   water: {
     name: "Water (Varuna)", noteBase: "D", freqs: { 2: 73.42, 3: 146.83, 4: 293.66 },
     mudra: "Varun Mudra (Left)", mantra: "VAM", phoneticDisplay: "Vuhm",
     focus: "Focus: Cooling irritability, emotional flow, and softening tension in the left ribcage and jaw.",
     cueDisplay: "Varun Mudra, pinky to thumb on your left hand. Soften and expand into your left ribcage and flank.",
-    mindfulDisplay: "Unclench your jaw and let your tongue rest softly. Sense floating weightlessly in a calm, moonlit ocean pool. Let a cool tide rinse away internal rigidity, leaving your left side fluid, receptive, and calm."
+    mindfulDisplay: "Unclench your jaw and let your tongue rest softly. Sense floating weightlessly in a calm, moonlit ocean pool. Let a cool tide rinse away internal rigidity, leaving your left side fluid, receptive, and calm.",
+    tattvaDisplay: "Tattva mood: Hold the silver crescent of Apas/Varuna in mind. Notice coolness, fluidity, contraction giving way to ease, and smooth emotional tides."
   },
   fire: {
     name: "Fire (Agni)", noteBase: "E", freqs: { 2: 82.41, 3: 164.81, 4: 329.63 },
     mudra: "Agni Mudra (Right)", mantra: "RAM", phoneticDisplay: "Rahm",
     focus: "Focus: Building warmth, quiet authority, willpower, and forward momentum.",
     cueDisplay: "Agni Mudra, ring finger folded under thumb on your right hand. Draw warm breath into your solar plexus and right flank.",
-    mindfulDisplay: "Sit tall with an open chest. Envision standing beside a golden campfire at twilight, feeling clean warmth radiating against your core. Let a bright spark of courage and calm vitality awaken in your solar plexus."
+    mindfulDisplay: "Sit tall with an open chest. Envision standing beside a golden campfire at twilight, feeling clean warmth radiating against your core. Let a bright spark of courage and calm vitality awaken in your solar plexus.",
+    tattvaDisplay: "Tattva mood: Hold the red upward triangle of Tejas/Agni in mind. Notice crisp warmth, radiant expansion, clarity of will, and quiet vitality in your core."
   },
   air: {
     name: "Air (Vayu)", noteBase: "G", freqs: { 2: 98.00, 3: 196.00, 4: 392.00 },
     mudra: "Vayu Mudra", mantra: "YAM", phoneticDisplay: "Yahm",
     focus: "Focus: Clearing brain fog, lifting heaviness, and sharpening wide mental perspective.",
     cueDisplay: "Vayu Mudra, index finger folded under thumb on both hands. Lift breath smoothly upward through your throat and crown.",
-    mindfulDisplay: "Imagine standing on a high windswept cliff beneath an endless sky. Feel mental clutter drift outward like passing clouds. Whenever a distraction arises, acknowledge it lightly and return to open, luminous air."
+    mindfulDisplay: "Imagine standing on a high windswept cliff beneath an endless sky. Feel mental clutter drift outward like passing clouds. Whenever a distraction arises, acknowledge it lightly and return to open, luminous air.",
+    tattvaDisplay: "Tattva mood: Hold the blue circle of Vayu in mind. Notice lightness, spacious movement, open perspective, and clean airflow around your chest and mind."
   },
   spirit: {
     name: "Spirit Wheel (Akasha)", noteBase: "A", freqs: { 2: 110.00, 3: 220.00, 4: 440.00 },
     mudra: "Akasha Mudra", mantra: "HAM", phoneticDisplay: "Hahm",
     focus: "Focus: Zero-point stillness, balanced composure, and gathering all four directions into the heart hub.",
     cueDisplay: "Akasha Mudra, middle finger to thumb on both hands. Gather breath evenly from all directions into the center of your chest.",
-    mindfulDisplay: "Imagine resting at the center of a luminous, vast cosmic void where all directional winds sink into quiet. Drop beneath surface mental chatter into the calm, still depths of your chest center."
+    mindfulDisplay: "Imagine resting at the center of a luminous, vast cosmic void where all directional winds sink into quiet. Drop beneath surface mental chatter into the calm, still depths of your chest center.",
+    tattvaDisplay: "Tattva mood: Hold the indigo egg/vesica of Akasha in mind. Notice vast stillness, neutral witness awareness, and quiet equilibrium at your center."
   }
 };
 
@@ -180,6 +191,7 @@ const etaBadge = document.getElementById("etaBadge");
 const lastDeltaPill = document.getElementById("lastDeltaPill");
 const cueText = document.getElementById("cueText");
 const stateSelect = document.getElementById("stateSelect");
+const practiceStyleSelect = document.getElementById("practiceStyleSelect");
 const ratioSelect = document.getElementById("ratioSelect");
 const methodSelect = document.getElementById("methodSelect");
 const cyclesSelect = document.getElementById("cyclesSelect");
@@ -194,8 +206,6 @@ const afterVal = document.getElementById("afterVal");
 const afterPanel = document.getElementById("afterPanel");
 const chargeAlert = document.getElementById("chargeAlert");
 const logList = document.getElementById("logList");
-const modeQuickBtn = document.getElementById("modeQuickBtn");
-const modeMindfulBtn = document.getElementById("modeMindfulBtn");
 const distortionSelect = document.getElementById("distortionSelect");
 const thoughtInput = document.getElementById("thoughtInput");
 const intentInput = document.getElementById("intentInput");
@@ -204,6 +214,16 @@ const fillExampleBtn = document.getElementById("fillExampleBtn");
 
 function getShortElName(elKey) {
   return ELEMENTS[elKey].name.split(" ")[0];
+}
+
+function updateCueDisplay(el) {
+  if (practiceMode === "mindful") {
+    cueText.textContent = `${el.cueDisplay} ${el.mindfulDisplay}`;
+  } else if (practiceMode === "tattva") {
+    cueText.textContent = `${el.cueDisplay} ${el.tattvaDisplay}`;
+  } else {
+    cueText.textContent = el.cueDisplay;
+  }
 }
 
 function updateThoughtPlaceholders() {
@@ -235,7 +255,12 @@ function getBeatSec() {
   return 1;
 }
 
+function isContinuousMode() {
+  return cyclesSelect.value === "continuous";
+}
+
 function computeEstimatedTotalSec() {
+  if (isContinuousMode()) return null;
   const preset = PRESETS[currentPresetKey] || { stages: [{ el: currentElKey }] };
   const ratio = RATIOS[ratioSelect.value];
   const defaultCycles = Number(cyclesSelect.value);
@@ -245,6 +270,10 @@ function computeEstimatedTotalSec() {
 }
 
 function updateEtaBadge(remainingSec = null) {
+  if (isContinuousMode()) {
+    etaBadge.textContent = "Continuous";
+    return;
+  }
   if (running && remainingSec !== null) {
     etaBadge.textContent = `${formatClock(remainingSec)} left`;
   } else {
@@ -269,8 +298,9 @@ async function releaseWakeLock() {
 }
 
 document.addEventListener("visibilitychange", () => {
-  if (!document.hidden && running && !wakeLockSentinel) {
-    requestWakeLock();
+  if (!document.hidden && running) {
+    if (!wakeLockSentinel) requestWakeLock();
+    if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
   }
 });
 
@@ -341,7 +371,7 @@ function renderActiveElement(elKey, stageInfo = "") {
       stageBadge.style.display = "none";
     }
   }
-  cueText.textContent = practiceMode === "mindful" ? `${el.cueDisplay} ${el.mindfulDisplay}` : el.cueDisplay;
+  updateCueDisplay(el);
   applyOrbVisuals();
   updateFieldGuide(elKey);
 }
@@ -367,6 +397,13 @@ function selectPreset(presetKey) {
 }
 
 stateSelect.addEventListener("change", () => selectPreset(stateSelect.value));
+if (practiceStyleSelect) {
+  practiceStyleSelect.addEventListener("change", () => {
+    practiceMode = practiceStyleSelect.value;
+    updateCueDisplay(ELEMENTS[currentElKey]);
+    if (!running) updateEtaBadge();
+  });
+}
 ratioSelect.addEventListener("change", () => {
   updateFieldGuide(currentElKey);
   if (!running) updateEtaBadge();
@@ -381,23 +418,6 @@ orbStyleSelect.addEventListener("change", applyOrbVisuals);
 octaveSelect.addEventListener("change", () => {
   updateFieldGuide(currentElKey);
   if (running && audioCtx) retuneDrone(getElementFreq(currentElKey));
-});
-
-modeQuickBtn.addEventListener("click", () => {
-  practiceMode = "quick";
-  modeQuickBtn.classList.add("active");
-  modeMindfulBtn.classList.remove("active");
-  cueText.textContent = ELEMENTS[currentElKey].cueDisplay;
-  if (!running) updateEtaBadge();
-});
-
-modeMindfulBtn.addEventListener("click", () => {
-  practiceMode = "mindful";
-  modeMindfulBtn.classList.add("active");
-  modeQuickBtn.classList.remove("active");
-  const el = ELEMENTS[currentElKey];
-  cueText.textContent = `${el.cueDisplay} ${el.mindfulDisplay}`;
-  if (!running) updateEtaBadge();
 });
 
 droneVolSlider.addEventListener("input", () => {
@@ -421,9 +441,17 @@ document.getElementById("switchEarthBtn").addEventListener("click", () => {
   chargeAlert.style.display = "none";
 });
 
+function ensureAudioReady() {
+  if (!audioCtx) return false;
+  if (audioCtx.state === "suspended") {
+    audioCtx.resume().catch(() => {});
+  }
+  return true;
+}
+
 function playPhaseChime() {
   try {
-    if (!document.getElementById("chimeToggle").checked || !audioCtx) return;
+    if (!document.getElementById("chimeToggle").checked || !ensureAudioReady()) return;
     const freq = getElementFreq(currentElKey) * 4;
     const osc = audioCtx.createOscillator();
     const g = audioCtx.createGain();
@@ -431,17 +459,17 @@ function playPhaseChime() {
     osc.frequency.value = Math.min(freq, 2000);
     const now = audioCtx.currentTime;
     g.gain.setValueAtTime(0.0001, now);
-    g.gain.exponentialRampToValueAtTime(0.11, now + 0.04);
-    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.85);
+    g.gain.exponentialRampToValueAtTime(0.11, now + 0.03);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.78);
     osc.connect(g).connect(audioCtx.destination);
     osc.start(now);
-    osc.stop(now + 0.9);
+    osc.stop(now + 0.82);
   } catch (e) {}
 }
 
 function playMantraChime() {
   try {
-    if (!document.getElementById("chimeToggle").checked || !audioCtx) return;
+    if (!document.getElementById("chimeToggle").checked || !ensureAudioReady()) return;
     const freq = getElementFreq(currentElKey) * 2;
     const osc = audioCtx.createOscillator();
     const g = audioCtx.createGain();
@@ -449,17 +477,35 @@ function playMantraChime() {
     osc.frequency.value = Math.min(freq, 1400);
     const now = audioCtx.currentTime;
     g.gain.setValueAtTime(0.0001, now);
-    g.gain.exponentialRampToValueAtTime(0.14, now + 0.025);
-    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.55);
+    g.gain.exponentialRampToValueAtTime(0.14, now + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.52);
     osc.connect(g).connect(audioCtx.destination);
     osc.start(now);
-    osc.stop(now + 0.6);
+    osc.stop(now + 0.56);
+  } catch (e) {}
+}
+
+function playCountChime() {
+  try {
+    if (!document.getElementById("chimeToggle").checked || !ensureAudioReady()) return;
+    const freq = getElementFreq(currentElKey); // root octave (lower than mantra chime)
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc.type = "sine";
+    osc.frequency.value = Math.min(freq, 1000);
+    const now = audioCtx.currentTime;
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.exponentialRampToValueAtTime(0.10, now + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.40);
+    osc.connect(g).connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.44);
   } catch (e) {}
 }
 
 function playDrumPulse() {
   try {
-    if (!document.getElementById("drumToggle").checked || !audioCtx) return;
+    if (!document.getElementById("drumToggle").checked || !ensureAudioReady()) return;
     const now = audioCtx.currentTime;
     const osc = audioCtx.createOscillator();
     const filter = audioCtx.createBiquadFilter();
@@ -490,6 +536,7 @@ function startDrone(freq) {
     if (!AudioContextClass) return;
 
     audioCtx = new AudioContextClass();
+    if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
     if (!document.getElementById("droneToggle").checked) return;
 
     droneGain = audioCtx.createGain();
@@ -514,8 +561,9 @@ function startDrone(freq) {
       droneVoiceNodes.push({ osc, mult: layer.mult });
     });
 
+    // Instant start with a tiny 0.03s de-click ramp
     droneGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-    droneGain.gain.exponentialRampToValueAtTime(getTargetGain(), audioCtx.currentTime + 2.0);
+    droneGain.gain.linearRampToValueAtTime(getTargetGain(), audioCtx.currentTime + 0.03);
     droneGain.connect(audioCtx.destination);
   } catch (e) {}
 }
@@ -526,7 +574,7 @@ function retuneDrone(newFreq) {
     const now = audioCtx.currentTime;
     droneVoiceNodes.forEach(node => {
       if (node.mult !== null) {
-        node.osc.frequency.setTargetAtTime(newFreq * node.mult, now, 0.6);
+        node.osc.frequency.setTargetAtTime(newFreq * node.mult, now, 0.25);
       }
     });
   } catch (e) {}
@@ -536,7 +584,7 @@ function stopDrone() {
   try {
     if (audioCtx) {
       if (droneGain) {
-        droneGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.6);
+        droneGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.45);
       }
       const nodes = droneVoiceNodes;
       const ctx = audioCtx;
@@ -546,7 +594,7 @@ function stopDrone() {
       setTimeout(() => {
         nodes.forEach(n => { try { n.osc.stop(); } catch (e) {} });
         try { ctx?.close(); } catch (e) {}
-      }, 650);
+      }, 500);
     }
   } catch (e) {}
 }
@@ -606,7 +654,8 @@ function startSession() {
   const stages = preset.stages;
   const ratio = RATIOS[ratioSelect.value];
   const method = methodSelect.value;
-  const defaultCycles = Number(cyclesSelect.value);
+  const continuous = isContinuousMode();
+  const defaultCycles = continuous ? 1 : Number(cyclesSelect.value);
 
   let stageIdx = isResumingNextStage && resumeIdx < stages.length ? resumeIdx : 0;
   activeStageIdx = stageIdx;
@@ -634,7 +683,7 @@ function startSession() {
     activeStageIdx = stageIdx;
     const stage = stages[stageIdx];
     const el = ELEMENTS[stage.el];
-    const totalCycles = stage.cycles || defaultCycles;
+    const totalCycles = continuous ? Infinity : (stage.cycles || defaultCycles);
     const stageLabel = stages.length > 1
       ? `Stage ${stageIdx + 1}/${stages.length} — ${el.name}`
       : "";
@@ -676,7 +725,11 @@ function startSession() {
       let count = 1;
       const beatMs = getBeatMs();
       orb.style.transition = `transform ${beatMs}ms ease-in-out, background-color 0.4s ease, box-shadow 0.4s ease, color 0.3s ease`;
-      if (phaseLabel) phaseLabel.textContent = `${p.label} — Cycle ${cycle}/${totalCycles}`;
+      if (phaseLabel) {
+        phaseLabel.textContent = continuous
+          ? `${p.label} — Cycle ${cycle} (Continuous)`
+          : `${p.label} — Cycle ${cycle}/${totalCycles}`;
+      }
       playPhaseChime(p.type);
 
       function tick() {
@@ -698,10 +751,13 @@ function startSession() {
           orbText.textContent = count;
           orbText.classList.remove("is-mantra");
           orb.classList.remove("mantra-pulse");
+          playCountChime();
         }
 
-        sessionElapsedSec += beatMs / 1000;
-        updateEtaBadge(sessionTotalSec - sessionElapsedSec);
+        if (!continuous && sessionTotalSec !== null) {
+          sessionElapsedSec += beatMs / 1000;
+          updateEtaBadge(sessionTotalSec - sessionElapsedSec);
+        }
 
         const minScale = 0.85;
         const maxScale = 1.32;
@@ -723,7 +779,7 @@ function startSession() {
           if (pIdx >= phases.length) {
             pIdx = 0;
             cycle++;
-            if (cycle > totalCycles) {
+            if (!continuous && cycle > totalCycles) {
               stageIdx++;
               if (stageIdx >= stages.length) {
                 timer = setTimeout(() => stopSession(true), beatMs);
@@ -840,7 +896,7 @@ document.getElementById("saveLogBtn").addEventListener("click", () => {
   logs.unshift({
     date: new Date().toLocaleDateString() + " " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
     element: preset ? preset.label : ELEMENTS[currentElKey].name,
-    mode: practiceMode === "mindful" ? "Mindfulness" : "Quick Breathwork",
+    mode: PRACTICE_LABELS[practiceMode] || "Quick Breathwork",
     method: methodSelect.value,
     ratio: RATIOS[ratioSelect.value].label,
     distortion: distortionSelect.value,
