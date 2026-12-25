@@ -230,7 +230,6 @@ const ratioSelect = document.getElementById("ratioSelect");
 const methodSelect = document.getElementById("methodSelect");
 const cyclesSelect = document.getElementById("cyclesSelect");
 const octaveSelect = document.getElementById("octaveSelect");
-const orbStyleSelect = document.getElementById("orbStyleSelect");
 const droneVolSlider = document.getElementById("droneVolSlider");
 const droneVolVal = document.getElementById("droneVolVal");
 const beforeSlider = document.getElementById("beforeSlider");
@@ -352,15 +351,15 @@ function getTargetGain() {
 }
 
 function getActivePalette() {
-  if (orbStyleSelect.value === "tattva") return THEMES.tattva;
-  if (orbStyleSelect.value === "tarot") return THEMES.tarot;
+  if (practiceMode === "tattva") return THEMES.tattva;
+  if (practiceMode === "tarot") return THEMES.tarot;
   return THEMES.western;
 }
 
 function applyOrbVisuals() {
-  const style = orbStyleSelect.value;
+  const isSolid = practiceMode === "quick" || practiceMode === "mindful";
   const palette = getActivePalette();
-  document.body.classList.toggle("style-solid", style === "solid");
+  document.body.classList.toggle("style-solid", isSolid);
 
   document.querySelectorAll(".el-btn").forEach(btn => {
     const k = btn.getAttribute("data-el");
@@ -440,19 +439,7 @@ stateSelect.addEventListener("change", () => selectPreset(stateSelect.value));
 if (practiceStyleSelect) {
   practiceStyleSelect.addEventListener("change", () => {
     practiceMode = practiceStyleSelect.value;
-
-    // Auto-match Orb Visual Style to Practice Style
-    if (practiceMode === "witchcraft") {
-      orbStyleSelect.value = "western";
-    } else if (practiceMode === "tarot") {
-      orbStyleSelect.value = "tarot";
-    } else if (practiceMode === "tattva") {
-      orbStyleSelect.value = "tattva";
-    } else if (practiceMode === "mindful" || practiceMode === "quick") {
-      orbStyleSelect.value = "solid";
-    }
     applyOrbVisuals();
-
     updateCueDisplay(ELEMENTS[currentElKey]);
     if (!running) updateEtaBadge();
   });
@@ -467,7 +454,6 @@ methodSelect.addEventListener("change", () => {
 cyclesSelect.addEventListener("change", () => {
   if (!running) updateEtaBadge();
 });
-orbStyleSelect.addEventListener("change", applyOrbVisuals);
 octaveSelect.addEventListener("change", () => {
   updateFieldGuide(currentElKey);
   if (running && audioCtx) retuneDrone(getElementFreq(currentElKey));
