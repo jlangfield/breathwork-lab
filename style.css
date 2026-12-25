@@ -129,8 +129,8 @@ header p { color: var(--muted); font-size: 0.92rem; }
   opacity: 0.34;
 }
 .symbol-mark svg {
-  width: 78%;
-  height: 78%;
+  width: 84%;
+  height: 84%;
 }
 body.style-solid .symbol-mark { display: none; }
 
