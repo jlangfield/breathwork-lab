@@ -440,17 +440,19 @@ stateSelect.addEventListener("change", () => selectPreset(stateSelect.value));
 if (practiceStyleSelect) {
   practiceStyleSelect.addEventListener("change", () => {
     practiceMode = practiceStyleSelect.value;
-    // Auto-match Orb Visual Style when a symbolic Mood is selected
+
+    // Auto-match Orb Visual Style to Practice Style
     if (practiceMode === "witchcraft") {
       orbStyleSelect.value = "western";
-      applyOrbVisuals();
     } else if (practiceMode === "tarot") {
       orbStyleSelect.value = "tarot";
-      applyOrbVisuals();
     } else if (practiceMode === "tattva") {
       orbStyleSelect.value = "tattva";
-      applyOrbVisuals();
+    } else if (practiceMode === "mindful" || practiceMode === "quick") {
+      orbStyleSelect.value = "solid";
     }
+    applyOrbVisuals();
+
     updateCueDisplay(ELEMENTS[currentElKey]);
     if (!running) updateEtaBadge();
   });
