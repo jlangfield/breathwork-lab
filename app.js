@@ -201,7 +201,7 @@ const PRESETS = {
 
 let currentPresetKey = "earth";
 let currentElKey = "earth";
-let practiceMode = "quick";
+let practiceMode = "witchcraft";
 let timer = null;
 let running = false;
 let audioCtx = null;
