@@ -141,7 +141,7 @@ body.style-solid .symbol-mark { display: none; }
   align-items: center;
   gap: 10px;
   min-height: 215px;
-  padding-top: 12px;
+  padding-top: 6px;
   justify-content: center;
   width: 100%;
 }
