@@ -6,18 +6,10 @@ const RATIOS = {
   energizing: { label: "4 • 2 (Energizing)", inhale: 4, hold: 0, exhale: 2, rest: 0 }
 };
 
-const METHOD_LABELS = {
-  A: "A • Audible Chant",
-  B: "B • Silent Hold",
-  C: "C • Continuous Current"
-};
-
 const PRACTICE_LABELS = {
-  quick: "Quick Breathwork",
+  quick: "Simple Breathwork",
   mindful: "Mindfulness",
-  tattva: "Tattva Mood",
-  witchcraft: "Witchcraft Mood",
-  tarot: "Tarot Mood"
+  tattva: "Tattva Mood"
 };
 
 const THOUGHT_EXAMPLES = {
@@ -64,49 +56,12 @@ const THOUGHT_EXAMPLES = {
 };
 
 const THEMES = {
-  western: {
-    earth: {
-      color: "#2e8b57", textColor: "#ffffff",
-      svg: `<svg width="64" height="64" viewBox="0 0 100 100"><polygon points="14,22 86,22 50,86" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linejoin="round"/><line x1="20" y1="58" x2="80" y2="58" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/></svg>`
-    },
-    water: {
-      color: "#2b82c9", textColor: "#ffffff",
-      svg: `<svg width="64" height="64" viewBox="0 0 100 100"><polygon points="14,22 86,22 50,86" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linejoin="round"/></svg>`
-    },
-    fire: {
-      color: "#d94e3b", textColor: "#ffffff",
-      svg: `<svg width="64" height="64" viewBox="0 0 100 100"><polygon points="50,14 86,78 14,78" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linejoin="round"/></svg>`
-    },
-    air: {
-      color: "#e6c229", textColor: "#111111",
-      svg: `<svg width="64" height="64" viewBox="0 0 100 100"><polygon points="50,14 86,78 14,78" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linejoin="round"/><line x1="20" y1="42" x2="80" y2="42" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/></svg>`
-    },
-    spirit: {
-      color: "#6c5ce7", textColor: "#ffffff",
-      svg: `<svg width="66" height="66" viewBox="0 0 100 100"><path d="M46 50 A4 4 0 0 1 54 50 A8 8 0 0 1 38 50 A12 12 0 0 1 62 50 A16 16 0 0 1 30 50 A20 20 0 0 1 70 50 A24 24 0 0 1 22 50 A28 28 0 0 1 78 50" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/></svg>`
-    }
-  },
-  tarot: {
-    earth: {
-      color: "#2e8b57", textColor: "#ffffff",
-      svg: `<svg width="64" height="64" viewBox="0 0 100 100"><circle cx="50" cy="50" r="36" fill="none" stroke="currentColor" stroke-width="5.5"/><polygon points="50,15 71,80 16,40 84,40 29,80" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/></svg>`
-    },
-    water: {
-      color: "#2b82c9", textColor: "#ffffff",
-      svg: `<svg width="64" height="64" viewBox="0 0 100 100"><path d="M24 22 H76 L72 48 A22 22 0 0 1 28 48 Z" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linejoin="round"/><line x1="50" y1="70" x2="50" y2="85" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><line x1="34" y1="85" x2="66" y2="85" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>`
-    },
-    fire: {
-      color: "#d94e3b", textColor: "#ffffff",
-      svg: `<svg width="64" height="64" viewBox="0 0 100 100"><line x1="30" y1="82" x2="70" y2="18" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/><circle cx="72" cy="16" r="5" fill="currentColor"/><line x1="42" y1="62" x2="36" y2="54" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><line x1="56" y1="42" x2="64" y2="44" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/></svg>`
-    },
-    air: {
-      color: "#e6c229", textColor: "#111111",
-      svg: `<svg width="64" height="64" viewBox="0 0 100 100"><polygon points="50,12 57,26 55,64 45,64 43,26" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><line x1="30" y1="64" x2="70" y2="64" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="64" x2="50" y2="84" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="86" r="4" fill="currentColor"/></svg>`
-    },
-    spirit: {
-      color: "#6c5ce7", textColor: "#ffffff",
-      svg: `<svg width="66" height="66" viewBox="0 0 100 100"><path d="M46 50 A4 4 0 0 1 54 50 A8 8 0 0 1 38 50 A12 12 0 0 1 62 50 A16 16 0 0 1 30 50 A20 20 0 0 1 70 50 A24 24 0 0 1 22 50 A28 28 0 0 1 78 50" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/></svg>`
-    }
+  solid: {
+    earth: { color: "#2e8b57", textColor: "#ffffff", svg: "" },
+    water: { color: "#2b82c9", textColor: "#ffffff", svg: "" },
+    fire: { color: "#d94e3b", textColor: "#ffffff", svg: "" },
+    air: { color: "#e6c229", textColor: "#111111", svg: "" },
+    spirit: { color: "#6c5ce7", textColor: "#ffffff", svg: "" }
   },
   tattva: {
     earth: {
@@ -138,50 +93,40 @@ const ELEMENTS = {
     mudra: "Prithvi Mudra", mantra: "LAM", phoneticDisplay: "Luhm",
     focus: "Focus: Grounding, slowing racing thoughts, and anchoring attention into the lower body.",
     cueDisplay: "Prithvi Mudra, ring finger to thumb on both hands. Draw breath down into your belly, hips, and feet.",
-    mindfulDisplay: "Visualize standing at the base of a timeless granite mountain, feet rooted deep into rich soil. Let your shoulders drop and your belly soften. When a thought pulls you away, notice it without judgment and return to the steady bedrock beneath you.",
-    tattvaDisplay: "Tattva mood: Hold the yellow square of Prithvi in mind. Notice heaviness, steadiness, solidity, and grounding support settling through your lower body.",
-    witchcraftDisplay: "Witchcraft mood: Hold the barred downward triangle of Earth. Sense the altar beneath you, salt and stone, rooted protection, and quiet stability.",
-    tarotDisplay: "Tarot mood: Suit of Pentacles. Visualize a grounded pentacle—tangible stability, body awareness, steady craft, and practical abundance."
+    mindfulDisplay: "Mindfulness: Visualize standing at the base of a timeless granite mountain, feet rooted deep into rich soil. Let your shoulders drop and your belly soften. When a thought pulls you away, notice it without judgment and return to the steady bedrock beneath you.",
+    tattvaDisplay: "Tattva Mood: Hold the yellow square of Prithvi in mind. Notice heaviness, steadiness, solidity, and grounding support settling through your lower body."
   },
   water: {
     name: "Water (Varuna)", noteBase: "D", freqs: { 2: 73.42, 3: 146.83, 4: 293.66 },
     mudra: "Varun Mudra (Left)", mantra: "VAM", phoneticDisplay: "Vuhm",
     focus: "Focus: Cooling irritability, emotional flow, and softening tension in the left ribcage and jaw.",
     cueDisplay: "Varun Mudra, pinky to thumb on your left hand. Soften and expand into your left ribcage and flank.",
-    mindfulDisplay: "Unclench your jaw and let your tongue rest softly. Sense floating weightlessly in a calm, moonlit ocean pool. Let a cool tide rinse away internal rigidity, leaving your left side fluid, receptive, and calm.",
-    tattvaDisplay: "Tattva mood: Hold the silver crescent of Apas/Varuna in mind. Notice coolness, fluidity, contraction giving way to ease, and smooth emotional tides.",
-    witchcraftDisplay: "Witchcraft mood: Hold the downward triangle of Water. Sense a charged chalice or cool tide washing away tension, restoring intuition and flow.",
-    tarotDisplay: "Tarot mood: Suit of Cups. Visualize a calm, brimming cup—emotional clarity, receptivity, compassion, and quiet intuition."
+    mindfulDisplay: "Mindfulness: Unclench your jaw and let your tongue rest softly. Sense floating weightlessly in a calm, moonlit ocean pool. Let a cool tide rinse away internal rigidity, leaving your left side fluid, receptive, and calm.",
+    tattvaDisplay: "Tattva Mood: Hold the silver crescent of Apas/Varuna in mind. Notice coolness, fluidity, contraction giving way to ease, and smooth emotional tides."
   },
   fire: {
     name: "Fire (Agni)", noteBase: "E", freqs: { 2: 82.41, 3: 164.81, 4: 329.63 },
     mudra: "Agni Mudra (Right)", mantra: "RAM", phoneticDisplay: "Rahm",
     focus: "Focus: Building warmth, quiet authority, willpower, and forward momentum.",
     cueDisplay: "Agni Mudra, ring finger folded under thumb on your right hand. Draw warm breath into your solar plexus and right flank.",
-    mindfulDisplay: "Sit tall with an open chest. Envision standing beside a golden campfire at twilight, feeling clean warmth radiating against your core. Let a bright spark of courage and calm vitality awaken in your solar plexus.",
-    tattvaDisplay: "Tattva mood: Hold the red upward triangle of Tejas/Agni in mind. Notice crisp warmth, radiant expansion, clarity of will, and quiet vitality in your core.",
-    witchcraftDisplay: "Witchcraft mood: Hold the upward triangle of Fire. Sense a steady candle flame in your solar plexus—focused will, warmth, and protective courage.",
-    tarotDisplay: "Tarot mood: Suit of Wands. Visualize a glowing wand—creative spark, quiet authority, courage, and purposeful momentum."
+    mindfulDisplay: "Mindfulness: Sit tall with an open chest. Envision standing beside a golden campfire at twilight, feeling clean warmth radiating against your core. Let a bright spark of courage and calm vitality awaken in your solar plexus.",
+    tattvaDisplay: "Tattva Mood: Hold the red upward triangle of Tejas/Agni in mind. Notice crisp warmth, radiant expansion, clarity of will, and quiet vitality in your core."
   },
   air: {
     name: "Air (Vayu)", noteBase: "G", freqs: { 2: 98.00, 3: 196.00, 4: 392.00 },
     mudra: "Vayu Mudra", mantra: "YAM", phoneticDisplay: "Yahm",
     focus: "Focus: Clearing brain fog, lifting heaviness, and sharpening wide mental perspective.",
     cueDisplay: "Vayu Mudra, index finger folded under thumb on both hands. Lift breath smoothly upward through your throat and crown.",
-    mindfulDisplay: "Imagine standing on a high windswept cliff beneath an endless sky. Feel mental clutter drift outward like passing clouds. Whenever a distraction arises, acknowledge it lightly and return to open, luminous air.",
-    tattvaDisplay: "Tattva mood: Hold the blue circle of Vayu in mind. Notice lightness, spacious movement, open perspective, and clean airflow around your chest and mind.",
-    witchcraftDisplay: "Witchcraft mood: Hold the barred upward triangle of Air. Sense rising incense smoke clearing stale energy, bringing sharp focus and open space.",
-    tarotDisplay: "Tarot mood: Suit of Swords. Visualize a crisp, balanced sword—clear intellect, honest discernment, and cutting through mental fog."
+    mindfulDisplay: "Mindfulness: Imagine standing on a high windswept cliff beneath an endless sky. Feel mental clutter drift outward like passing clouds. Whenever a distraction arises, acknowledge it lightly and return to open, luminous air.",
+    tattvaDisplay: "Tattva Mood: Hold the blue circle of Vayu in mind. Notice lightness, spacious movement, open perspective, and clean airflow around your chest and mind."
   },
   spirit: {
     name: "Spirit Wheel (Akasha)", noteBase: "A", freqs: { 2: 110.00, 3: 220.00, 4: 440.00 },
     mudra: "Akasha Mudra", mantra: "HAM", phoneticDisplay: "Hahm",
     focus: "Focus: Zero-point stillness, balanced composure, and gathering all four directions into the heart hub.",
     cueDisplay: "Akasha Mudra, middle finger to thumb on both hands. Gather breath evenly from all directions into the center of your chest.",
-    mindfulDisplay: "Imagine resting at the center of a luminous, vast cosmic void where all directional winds sink into quiet. Drop beneath surface mental chatter into the calm, still depths of your chest center.",
-    tattvaDisplay: "Tattva mood: Hold the indigo egg/vesica of Akasha in mind. Notice vast stillness, neutral witness awareness, and quiet equilibrium at your center.",
-    witchcraftDisplay: "Witchcraft mood: Hold the spiral of Spirit at your center. Sense the circle cast around you—all four quarters balanced in calm, sovereign presence.",
-    tarotDisplay: "Tarot mood: Major Arcana / The Star. Visualize the spiral hub linking all four suits—perspective, wholeness, and still witness awareness."
+    mindfulDisplay: "Mindfulness: Imagine resting at the center of a luminous, vast cosmic void where all directional winds sink into quiet. Drop beneath surface mental chatter into the calm, still depths of your chest center.",
+    tattvaDisplay: "Tattva Mood: Hold the indigo egg/vesica of Akasha in mind. Notice vast stillness, neutral witness awareness, and quiet equilibrium at your center."
   }
 };
 
@@ -201,7 +146,7 @@ const PRESETS = {
 
 let currentPresetKey = "earth";
 let currentElKey = "earth";
-let practiceMode = "witchcraft";
+let practiceMode = "quick";
 let timer = null;
 let running = false;
 let audioCtx = null;
@@ -224,6 +169,7 @@ const stageBadge = document.getElementById("stageBadge");
 const etaBadge = document.getElementById("etaBadge");
 const lastDeltaPill = document.getElementById("lastDeltaPill");
 const cueText = document.getElementById("cueText");
+const moodText = document.getElementById("moodText");
 const stateSelect = document.getElementById("stateSelect");
 const practiceStyleSelect = document.getElementById("practiceStyleSelect");
 const ratioSelect = document.getElementById("ratioSelect");
@@ -250,16 +196,16 @@ function getShortElName(elKey) {
 }
 
 function updateCueDisplay(el) {
+  cueText.textContent = el.cueDisplay;
   if (practiceMode === "mindful") {
-    cueText.textContent = `${el.cueDisplay} ${el.mindfulDisplay}`;
+    moodText.textContent = el.mindfulDisplay;
+    moodText.style.display = "block";
   } else if (practiceMode === "tattva") {
-    cueText.textContent = `${el.cueDisplay} ${el.tattvaDisplay}`;
-  } else if (practiceMode === "witchcraft") {
-    cueText.textContent = `${el.cueDisplay} ${el.witchcraftDisplay}`;
-  } else if (practiceMode === "tarot") {
-    cueText.textContent = `${el.cueDisplay} ${el.tarotDisplay}`;
+    moodText.textContent = el.tattvaDisplay;
+    moodText.style.display = "block";
   } else {
-    cueText.textContent = el.cueDisplay;
+    moodText.textContent = "";
+    moodText.style.display = "none";
   }
 }
 
@@ -351,13 +297,11 @@ function getTargetGain() {
 }
 
 function getActivePalette() {
-  if (practiceMode === "tattva") return THEMES.tattva;
-  if (practiceMode === "tarot") return THEMES.tarot;
-  return THEMES.western;
+  return practiceMode === "tattva" ? THEMES.tattva : THEMES.solid;
 }
 
 function applyOrbVisuals() {
-  const isSolid = practiceMode === "quick" || practiceMode === "mindful";
+  const isSolid = practiceMode !== "tattva";
   const palette = getActivePalette();
   document.body.classList.toggle("style-solid", isSolid);
 
@@ -381,14 +325,6 @@ function applyOrbVisuals() {
 
 function updateFieldGuide(elKey) {
   const el = ELEMENTS[elKey];
-  const ratio = RATIOS[ratioSelect.value];
-  const elPill = document.getElementById("guideElement");
-  if (elPill) elPill.textContent = el.name;
-  document.getElementById("guideMudra").textContent = el.mudra;
-  document.getElementById("guideMantra").textContent = `${el.mantra} ("${el.phoneticDisplay}")`;
-  document.getElementById("guideRatio").textContent = ratio.label;
-  const methodPill = document.getElementById("guideMethod");
-  if (methodPill) methodPill.textContent = METHOD_LABELS[methodSelect.value] || methodSelect.value;
   document.getElementById("guideFocus").textContent = el.focus;
 }
 
@@ -934,7 +870,7 @@ document.getElementById("saveLogBtn").addEventListener("click", () => {
   logs.unshift({
     date: new Date().toLocaleDateString() + " " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
     element: preset ? preset.label : ELEMENTS[currentElKey].name,
-    mode: PRACTICE_LABELS[practiceMode] || "Quick Breathwork",
+    mode: PRACTICE_LABELS[practiceMode] || "Simple Breathwork",
     method: methodSelect.value,
     ratio: RATIOS[ratioSelect.value].label,
     distortion: distortionSelect.value,

@@ -7,7 +7,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23181c26' stroke='%236c5ce7' stroke-width='6'/%3E%3Cpath d='M50 50 m-5 0 a5 5 0 1 0 10 0 a10 10 0 1 1 -20 0 a15 15 0 1 0 30 0 a20 20 0 1 1 -40 0 a25 25 0 1 0 50 0' fill='none' stroke='%238b7cf6' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
+<body class="style-solid">
   <header>
     <h1>Breathwork Magick Lab</h1>
     <p>Choose your practice, adjust audio if needed, check in, and click Start Session.</p>
@@ -15,7 +15,8 @@
 
   <main class="container">
     <!-- 5-Element Compass Box -->
-    <section class="compass-wrap" id="compassBox" aria-label="Elemental Compass">
+    <section class="panel compass-wrap" id="compassBox" aria-label="Elemental Compass">
+      <h2 class="card-title">Elemental Compass</h2>
       <div class="compass" aria-hidden="true">
         <div class="el-btn el-air" data-el="air">
           <div class="symbol-mark"></div>
@@ -64,11 +65,9 @@
         <div>
           <label for="practiceStyleSelect">Practice Style</label>
           <select id="practiceStyleSelect">
-            <option value="quick">Quick Breathwork</option>
+            <option value="quick" selected>Simple Breathwork</option>
             <option value="mindful">Mindfulness</option>
             <option value="tattva">Tattva Mood</option>
-            <option value="witchcraft" selected>Witchcraft Mood</option>
-            <option value="tarot">Tarot Mood</option>
           </select>
         </div>
       </div>
@@ -93,17 +92,15 @@
         </div>
       </div>
 
-      <div class="grid-2" style="margin-top: 12px;">
-        <div>
-          <label for="ratioSelect">Breath Ratio (Ch. 5 &amp; Field Guide)</label>
-          <select id="ratioSelect">
-            <option value="golden" selected>1 : 1 : 2 Golden Ratio (4-4-8)</option>
-            <option value="beginner">Beginner 1 : 1 : 2 Scaling (3-3-6)</option>
-            <option value="box">Balancing Box Breath (4-4-4-4)</option>
-            <option value="coherent">Coherent Steady Breath (5-5)</option>
-            <option value="energizing">Up-Regulating Energizing (4-2)</option>
-          </select>
-        </div>
+      <div style="margin-top: 12px;">
+        <label for="ratioSelect">Breath Ratio (Ch. 5 &amp; Field Guide)</label>
+        <select id="ratioSelect">
+          <option value="golden" selected>1 : 1 : 2 Golden Ratio (4-4-8)</option>
+          <option value="beginner">Beginner 1 : 1 : 2 Scaling (3-3-6)</option>
+          <option value="box">Balancing Box Breath (4-4-4-4)</option>
+          <option value="coherent">Coherent Steady Breath (5-5)</option>
+          <option value="energizing">Up-Regulating Energizing (4-2)</option>
+        </select>
       </div>
     </section>
 
@@ -195,16 +192,10 @@
           <span id="etaBadge" class="eta-badge">Est. ~2m</span>
         </div>
         <div id="phaseLabel" class="phase-label"></div>
-        <div class="guide-strip">
-          <div class="guide-pill element-pill" id="elementPill"><span>Element:</span><strong id="guideElement">Earth (Prithvi)</strong></div>
-          <div class="guide-pill"><span>Mudra:</span><strong id="guideMudra">Prithvi Mudra</strong></div>
-          <div class="guide-pill"><span>Mantra:</span><strong id="guideMantra">LAM ("Luhm")</strong></div>
-          <div class="guide-pill"><span>Ratio:</span><strong id="guideRatio">4 • 4 • 8 (1:1:2)</strong></div>
-          <div class="guide-pill"><span>Method:</span><strong id="guideMethod">B • Silent Hold</strong></div>
-        </div>
 
         <p class="guide-focus" id="guideFocus">Focus: Grounding, slowing racing thoughts, and anchoring attention into the lower body.</p>
-        <div id="cueText" class="cue-text">Prithvi Mudra, ring finger to thumb on both hands. Draw breath down into your belly, hips, and feet.</div>
+        <p class="cue-text" id="cueText">Prithvi Mudra, ring finger to thumb on both hands. Draw breath down into your belly, hips, and feet.</p>
+        <p class="mood-text" id="moodText" style="display: none;"></p>
       </div>
 
       <div class="btn-row">
