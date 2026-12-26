@@ -57,93 +57,93 @@ const THOUGHT_EXAMPLES = {
   }
 };
 
-// All orb text white (#ffffff), all watermark symbols black (#000000)
+// Transparent orbs with colored symbols and white text
 const THEMES = {
   nature: {
     earth: {
-      color: "#2e8b57", textColor: "#ffffff", symbolColor: "#000000",
+      color: "#2e8b57", textColor: "#ffffff",
       svg: `<svg viewBox="0 0 100 100"><path d="M20 78 C20 35, 55 18, 82 20 C80 48, 64 80, 20 78 Z" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linejoin="round"/><path d="M20 78 C38 60, 56 42, 76 26" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>`
     },
     water: {
-      color: "#2b82c9", textColor: "#ffffff", symbolColor: "#000000",
+      color: "#2b82c9", textColor: "#ffffff",
       svg: `<svg viewBox="0 0 100 100"><path d="M12 36 Q31 20 50 36 T88 36" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/><path d="M12 54 Q31 38 50 54 T88 54" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/><path d="M12 72 Q31 56 50 72 T88 72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/></svg>`
     },
     fire: {
-      color: "#d94e3b", textColor: "#ffffff", symbolColor: "#000000",
+      color: "#d94e3b", textColor: "#ffffff",
       svg: `<svg viewBox="0 0 100 100"><path d="M52 14 C68 34, 80 46, 80 62 A30 30 0 0 1 20 62 C20 48, 30 38, 36 28 C38 40, 46 42, 46 42 C46 30, 50 22, 52 14 Z" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linejoin="round"/><path d="M50 82 C60 82, 65 73, 65 65 C65 56, 56 49, 50 42 C44 49, 35 56, 35 65 C35 73, 40 82, 50 82 Z" fill="currentColor" opacity="0.5"/></svg>`
     },
     air: {
-      color: "#d4a815", textColor: "#ffffff", symbolColor: "#000000",
+      color: "#d4a815", textColor: "#ffffff",
       svg: `<svg viewBox="0 0 100 100"><path d="M14 40 H62 A10 10 0 1 0 54 24" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/><path d="M14 56 H76 A11 11 0 1 1 66 74" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/><path d="M22 72 H46" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/></svg>`
     },
     spirit: {
-      color: "#6c5ce7", textColor: "#ffffff", symbolColor: "#000000",
+      color: "#6c5ce7", textColor: "#ffffff",
       svg: `<svg viewBox="0 0 100 100"><path d="M46 50 A4 4 0 0 1 54 50 A8 8 0 0 1 38 50 A12 12 0 0 1 62 50 A16 16 0 0 1 30 50 A20 20 0 0 1 70 50 A24 24 0 0 1 22 50 A28 28 0 0 1 78 50" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>`
     }
   },
   witchcraft: {
     earth: {
-      color: "#2e8b57", textColor: "#ffffff", symbolColor: "#000000",
+      color: "#2e8b57", textColor: "#ffffff",
       svg: `<svg viewBox="0 0 100 100"><polygon points="14,22 86,22 50,86" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linejoin="round"/><line x1="20" y1="58" x2="80" y2="58" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/></svg>`
     },
     water: {
-      color: "#2b82c9", textColor: "#ffffff", symbolColor: "#000000",
+      color: "#2b82c9", textColor: "#ffffff",
       svg: `<svg viewBox="0 0 100 100"><polygon points="14,22 86,22 50,86" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linejoin="round"/></svg>`
     },
     fire: {
-      color: "#d94e3b", textColor: "#ffffff", symbolColor: "#000000",
+      color: "#d94e3b", textColor: "#ffffff",
       svg: `<svg viewBox="0 0 100 100"><polygon points="50,14 86,78 14,78" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linejoin="round"/></svg>`
     },
     air: {
-      color: "#d4a815", textColor: "#ffffff", symbolColor: "#000000",
+      color: "#d4a815", textColor: "#ffffff",
       svg: `<svg viewBox="0 0 100 100"><polygon points="50,14 86,78 14,78" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linejoin="round"/><line x1="20" y1="42" x2="80" y2="42" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/></svg>`
     },
     spirit: {
-      color: "#6c5ce7", textColor: "#ffffff", symbolColor: "#000000",
+      color: "#6c5ce7", textColor: "#ffffff",
       svg: `<svg viewBox="0 0 100 100"><path d="M46 50 A4 4 0 0 1 54 50 A8 8 0 0 1 38 50 A12 12 0 0 1 62 50 A16 16 0 0 1 30 50 A20 20 0 0 1 70 50 A24 24 0 0 1 22 50 A28 28 0 0 1 78 50" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>`
     }
   },
   tarot: {
     earth: {
-      color: "#2e8b57", textColor: "#ffffff", symbolColor: "#000000",
+      color: "#2e8b57", textColor: "#ffffff",
       svg: `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="36" fill="none" stroke="currentColor" stroke-width="5.5"/><polygon points="50,15 71,80 16,40 84,40 29,80" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/></svg>`
     },
     water: {
-      color: "#2b82c9", textColor: "#ffffff", symbolColor: "#000000",
+      color: "#2b82c9", textColor: "#ffffff",
       svg: `<svg viewBox="0 0 100 100"><path d="M24 22 H76 L72 48 A22 22 0 0 1 28 48 Z" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linejoin="round"/><line x1="50" y1="70" x2="50" y2="85" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><line x1="34" y1="85" x2="66" y2="85" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>`
     },
     fire: {
-      color: "#d94e3b", textColor: "#ffffff", symbolColor: "#000000",
+      color: "#d94e3b", textColor: "#ffffff",
       svg: `<svg viewBox="0 0 100 100"><line x1="30" y1="82" x2="70" y2="18" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/><circle cx="72" cy="16" r="5" fill="currentColor"/><line x1="42" y1="62" x2="36" y2="54" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><line x1="56" y1="42" x2="64" y2="44" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/></svg>`
     },
     air: {
-      color: "#d4a815", textColor: "#ffffff", symbolColor: "#000000",
+      color: "#d4a815", textColor: "#ffffff",
       svg: `<svg viewBox="0 0 100 100"><polygon points="50,12 57,26 55,64 45,64 43,26" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><line x1="30" y1="64" x2="70" y2="64" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="64" x2="50" y2="84" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="86" r="4" fill="currentColor"/></svg>`
     },
     spirit: {
-      color: "#6c5ce7", textColor: "#ffffff", symbolColor: "#000000",
+      color: "#6c5ce7", textColor: "#ffffff",
       svg: `<svg viewBox="0 0 100 100"><path d="M46 50 A4 4 0 0 1 54 50 A8 8 0 0 1 38 50 A12 12 0 0 1 62 50 A16 16 0 0 1 30 50 A20 20 0 0 1 70 50 A24 24 0 0 1 22 50 A28 28 0 0 1 78 50" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>`
     }
   },
   tattva: {
     earth: {
-      color: "#d4a815", textColor: "#ffffff", symbolColor: "#000000",
+      color: "#d4a815", textColor: "#ffffff",
       svg: `<svg viewBox="0 0 100 100"><rect x="18" y="18" width="64" height="64" fill="none" stroke="currentColor" stroke-width="7"/></svg>`
     },
     water: {
-      color: "#8fa2b8", textColor: "#ffffff", symbolColor: "#000000",
+      color: "#8fa2b8", textColor: "#ffffff",
       svg: `<svg viewBox="0 0 100 100"><path d="M64 18 A34 34 0 1 0 64 82 A25 25 0 1 1 64 18 Z" fill="currentColor"/></svg>`
     },
     fire: {
-      color: "#d94e3b", textColor: "#ffffff", symbolColor: "#000000",
+      color: "#d94e3b", textColor: "#ffffff",
       svg: `<svg viewBox="0 0 100 100"><polygon points="50,14 86,78 14,78" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/></svg>`
     },
     air: {
-      color: "#2b82c9", textColor: "#ffffff", symbolColor: "#000000",
+      color: "#2b82c9", textColor: "#ffffff",
       svg: `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="35" fill="none" stroke="currentColor" stroke-width="7"/></svg>`
     },
     spirit: {
-      color: "#311f66", textColor: "#ffffff", symbolColor: "#000000",
+      color: "#6c5ce7", textColor: "#ffffff",
       svg: `<svg viewBox="0 0 100 100"><ellipse cx="50" cy="50" rx="26" ry="37" fill="none" stroke="currentColor" stroke-width="7"/></svg>`
     }
   }
@@ -166,7 +166,7 @@ const MUDRA_SVGS = {
 const ELEMENTS = {
   earth: {
     name: "Earth (Prithvi)", noteBase: "C", freqs: { 2: 65.41, 3: 130.81, 4: 261.63 },
-    mudra: "Prithvi Mudra", mantra: "LAM", phoneticDisplay: "Luhm",
+    mudra: "Prithvi Mudra", hands: "Both Hands", mantra: "LAM", phoneticDisplay: "Luhm",
     focus: "Focus: Grounding, slowing racing thoughts, and anchoring attention into the lower body.",
     breathDisplay: "Draw breath down into your belly, hips, and feet.",
     mindfulDisplay: "Mindfulness: Visualize standing at the base of a timeless granite mountain, feet rooted deep into rich soil. Let your shoulders drop and your belly soften. When a thought pulls you away, notice it without judgment and return to the steady bedrock beneath you.",
@@ -176,7 +176,7 @@ const ELEMENTS = {
   },
   water: {
     name: "Water (Varuna)", noteBase: "D", freqs: { 2: 73.42, 3: 146.83, 4: 293.66 },
-    mudra: "Varun Mudra (Left)", mantra: "VAM", phoneticDisplay: "Vuhm",
+    mudra: "Varun Mudra", hands: "Left Hand", mantra: "VAM", phoneticDisplay: "Vuhm",
     focus: "Focus: Cooling irritability, emotional flow, and softening tension in the left ribcage and jaw.",
     breathDisplay: "Soften and expand into your left ribcage and flank.",
     mindfulDisplay: "Mindfulness: Unclench your jaw and let your tongue rest softly. Sense floating weightlessly in a calm, moonlit ocean pool. Let a cool tide rinse away internal rigidity, leaving your left side fluid, receptive, and calm.",
@@ -186,7 +186,7 @@ const ELEMENTS = {
   },
   fire: {
     name: "Fire (Agni)", noteBase: "E", freqs: { 2: 82.41, 3: 164.81, 4: 329.63 },
-    mudra: "Agni Mudra (Right)", mantra: "RAM", phoneticDisplay: "Rahm",
+    mudra: "Agni Mudra", hands: "Right Hand", mantra: "RAM", phoneticDisplay: "Rahm",
     focus: "Focus: Building warmth, quiet authority, willpower, and forward momentum.",
     breathDisplay: "Draw warm breath into your solar plexus and right flank.",
     mindfulDisplay: "Mindfulness: Sit tall with an open chest. Envision standing beside a golden campfire at twilight, feeling clean warmth radiating against your core. Let a bright spark of courage and calm vitality awaken in your solar plexus.",
@@ -196,7 +196,7 @@ const ELEMENTS = {
   },
   air: {
     name: "Air (Vayu)", noteBase: "G", freqs: { 2: 98.00, 3: 196.00, 4: 392.00 },
-    mudra: "Vayu Mudra", mantra: "YAM", phoneticDisplay: "Yahm",
+    mudra: "Vayu Mudra", hands: "Both Hands", mantra: "YAM", phoneticDisplay: "Yahm",
     focus: "Focus: Clearing brain fog, lifting heaviness, and sharpening wide mental perspective.",
     breathDisplay: "Lift breath smoothly upward through your throat and crown.",
     mindfulDisplay: "Mindfulness: Imagine standing on a high windswept cliff beneath an endless sky. Feel mental clutter drift outward like passing clouds. Whenever a distraction arises, acknowledge it lightly and return to open, luminous air.",
@@ -206,7 +206,7 @@ const ELEMENTS = {
   },
   spirit: {
     name: "Spirit Wheel (Akasha)", noteBase: "A", freqs: { 2: 110.00, 3: 220.00, 4: 440.00 },
-    mudra: "Akasha Mudra", mantra: "HAM", phoneticDisplay: "Hahm",
+    mudra: "Akasha Mudra", hands: "Both Hands", mantra: "HAM", phoneticDisplay: "Hahm",
     focus: "Focus: Zero-point stillness, balanced composure, and gathering all four directions into the heart hub.",
     breathDisplay: "Gather breath evenly from all directions into the center of your chest.",
     mindfulDisplay: "Mindfulness: Imagine resting at the center of a luminous, vast cosmic void where all directional winds sink into quiet. Drop beneath surface mental chatter into the calm, still depths of your chest center.",
@@ -252,6 +252,7 @@ const stageBadge = document.getElementById("stageBadge");
 const etaBadge = document.getElementById("etaBadge");
 const lastDeltaPill = document.getElementById("lastDeltaPill");
 const mudraIcon = document.getElementById("mudraIcon");
+const mudraCaption = document.getElementById("mudraCaption");
 const breathText = document.getElementById("breathText");
 const moodText = document.getElementById("moodText");
 const stateSelect = document.getElementById("stateSelect");
@@ -322,6 +323,7 @@ function clearAllPacerStates() {
 function updateCueDisplay(elKey) {
   const el = ELEMENTS[elKey];
   if (mudraIcon) mudraIcon.innerHTML = MUDRA_SVGS[elKey] || "";
+  if (mudraCaption) mudraCaption.textContent = `${el.mudra} — ${el.hands}`;
   if (breathText) breathText.textContent = el.breathDisplay;
 
   if (practiceMode === "mindful") {
@@ -438,18 +440,18 @@ function applyOrbVisuals() {
   document.querySelectorAll(".el-btn").forEach(btn => {
     const k = btn.getAttribute("data-el");
     const themeEl = palette[k];
-    btn.style.backgroundColor = themeEl.color;
-    btn.style.color = themeEl.textColor;
+    btn.style.backgroundColor = "transparent";
+    btn.style.color = "#ffffff";
     const mark = btn.querySelector(".symbol-mark");
     if (mark) {
       mark.innerHTML = themeEl.svg;
-      mark.style.color = themeEl.symbolColor;
+      mark.style.color = themeEl.color;
     }
   });
 
   const activeTheme = palette[currentElKey];
   document.documentElement.style.setProperty("--active-color", activeTheme.color);
-  document.documentElement.style.setProperty("--active-text", activeTheme.textColor);
+  document.documentElement.style.setProperty("--active-text", "#ffffff");
 }
 
 function updateFieldGuide(elKey) {
@@ -792,27 +794,28 @@ function startSession() {
     if (activeOrb) activeOrb.classList.add("is-pacer-active");
 
     const note = el.noteBase;
+    const chantWord = el.phoneticDisplay; // "Luhm", "Vuhm", "Rahm", "Yahm", "Hahm"
+    const hasHold = ratio.hold > 0;
     const phases = [];
     if (ratio.inhale) {
       phases.push({
         type: "inhale",
-        label: method === "C" ? `Inhale • Chant ${el.mantra} Silently on ${note}` : "Inhale",
+        label: method === "C" ? `Inhale • Chant "${chantWord}" Silently on ${note}` : "Inhale",
         sec: ratio.inhale
       });
     }
     if (ratio.hold) {
       phases.push({
         type: "hold",
-        label: (method === "B" || method === "C") ? `Hold • Chant ${el.mantra} Silently on ${note}` : "Hold (Still Vessel)",
+        label: (method === "B" || method === "C") ? `Hold • Chant "${chantWord}" Silently on ${note}` : "Hold (Still Vessel)",
         sec: ratio.hold
       });
     }
     if (ratio.exhale) {
-      phases.push({
-        type: "exhale",
-        label: method === "A" ? `Exhale • Chant ${el.mantra} on ${note}` : "Exhale",
-        sec: ratio.exhale
-      });
+      let exLabel = "Exhale";
+      if (method === "A") exLabel = `Exhale • Chant "${chantWord}" on ${note}`;
+      else if (!hasHold && (method === "B" || method === "C")) exLabel = `Exhale • Chant "${chantWord}" Silently on ${note}`;
+      phases.push({ type: "exhale", label: exLabel, sec: ratio.exhale });
     }
     if (ratio.rest) phases.push({ type: "rest", label: "Rest", sec: ratio.rest });
 
@@ -825,7 +828,7 @@ function startSession() {
       let count = 1;
       const beatMs = getBeatMs();
       if (activeOrb) {
-        activeOrb.style.transition = `transform ${beatMs}ms ease-in-out, background-color 0.4s ease, box-shadow 0.4s ease, color 0.3s ease, filter 0.25s ease`;
+        activeOrb.style.transition = `transform ${beatMs}ms ease-in-out, box-shadow 0.3s ease, border-color 0.25s ease, color 0.3s ease, filter 0.25s ease`;
       }
       if (phaseLabel) {
         phaseLabel.textContent = continuous
@@ -839,13 +842,13 @@ function startSession() {
         const isMantraBeat =
           (p.type === "inhale" && method === "C") ||
           (p.type === "hold" && (method === "B" || method === "C")) ||
-          (p.type === "exhale" && method === "A");
+          (p.type === "exhale" && (method === "A" || (!hasHold && (method === "B" || method === "C"))));
 
         playDrumPulse();
 
         if (isMantraBeat) {
           if (liveTextEl) {
-            liveTextEl.textContent = el.phoneticDisplay.toUpperCase();
+            liveTextEl.textContent = chantWord;
             liveTextEl.classList.add("is-mantra");
           }
           if (activeOrb) {
