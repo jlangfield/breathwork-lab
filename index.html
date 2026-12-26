@@ -18,23 +18,24 @@
     <section class="panel" id="practiceBox">
       <h2 class="card-title">Practice Settings</h2>
 
-      <div class="grid-2">
-        <div>
-          <label for="stateSelect">Targeted Elemental Script (Field Guide)</label>
-          <select id="stateSelect">
-            <option value="earth" selected>Script 1: Anxiety &amp; Racing Thoughts (Earth • 1:1:2)</option>
-            <option value="depression">Script 2: Depression &amp; Low Drive (Fire → Air • 4-2)</option>
-            <option value="anger">Script 3: Anger &amp; Heat (Water → Spirit • 1:1:2)</option>
-            <option value="pain">Script 4: Physical Pain &amp; Tension (Water → Earth • 1:1:2)</option>
-            <option value="spirit">Script 5: Stress &amp; Overwhelm (Spirit • 4-4-4-4 Box)</option>
-            <option value="morning">Script 6: Morning / Full 5-Element Sweep (C→D→E→G→A)</option>
-            <option value="sleep">Script 7: Sleep &amp; Nighttime Rest (Earth → Water • 3-3-6)</option>
-            <option value="interview">Ch. 9: 5-Min Pre-Interview Protocol (Earth → Fire → Spirit)</option>
-            <option value="air">Quick Reset: Brain Fog / Deficient Air (Air • 4-2)</option>
-            <option value="water">Quick Reset: Deficient Water / Left Flank (Water • 1:1:2)</option>
-            <option value="fire">Quick Reset: Deficient Fire / Right Flank (Fire • 4-2)</option>
-          </select>
-        </div>
+      <div>
+        <label for="stateSelect">Targeted Elemental Script (Field Guide)</label>
+        <select id="stateSelect">
+          <option value="earth" selected>Script 1: Anxiety &amp; Racing Thoughts (Earth • 1:1:2)</option>
+          <option value="depression">Script 2: Depression &amp; Low Drive (Fire → Air • 4-2)</option>
+          <option value="anger">Script 3: Anger &amp; Heat (Water → Spirit • 1:1:2)</option>
+          <option value="pain">Script 4: Physical Pain &amp; Tension (Water → Earth • 1:1:2)</option>
+          <option value="spirit">Script 5: Stress &amp; Overwhelm (Spirit • 4-4-4-4 Box)</option>
+          <option value="morning">Script 6: Morning / Full 5-Element Sweep (C→D→E→G→A)</option>
+          <option value="sleep">Script 7: Sleep &amp; Nighttime Rest (Earth → Water • 3-3-6)</option>
+          <option value="interview">Ch. 9: 5-Min Pre-Interview Protocol (Earth → Fire → Spirit)</option>
+          <option value="air">Quick Reset: Brain Fog / Deficient Air (Air • 4-2)</option>
+          <option value="water">Quick Reset: Deficient Water / Left Flank (Water • 1:1:2)</option>
+          <option value="fire">Quick Reset: Deficient Fire / Right Flank (Fire • 4-2)</option>
+        </select>
+      </div>
+
+      <div class="grid-2" style="margin-top: 12px;">
         <div>
           <label for="practiceStyleSelect">Practice Style</label>
           <select id="practiceStyleSelect">
@@ -43,9 +44,6 @@
             <option value="tattva">Tattva Mood</option>
           </select>
         </div>
-      </div>
-
-      <div class="grid-2" style="margin-top: 12px;">
         <div>
           <label for="methodSelect">Mantra Delivery Method (Ch. 4 &amp; 5)</label>
           <select id="methodSelect">
@@ -54,6 +52,9 @@
             <option value="C">Method C: Continuous Current (Inhale + Hold Stream)</option>
           </select>
         </div>
+      </div>
+
+      <div class="grid-2" style="margin-top: 12px;">
         <div>
           <label for="cyclesSelect">Cycles Per Element</label>
           <select id="cyclesSelect">
@@ -63,17 +64,16 @@
             <option value="continuous">Continuous (Loop until Stopped)</option>
           </select>
         </div>
-      </div>
-
-      <div style="margin-top: 12px;">
-        <label for="ratioSelect">Breath Ratio (Ch. 5 &amp; Field Guide)</label>
-        <select id="ratioSelect">
-          <option value="golden" selected>1 : 1 : 2 Golden Ratio (4-4-8)</option>
-          <option value="beginner">Beginner 1 : 1 : 2 Scaling (3-3-6)</option>
-          <option value="box">Balancing Box Breath (4-4-4-4)</option>
-          <option value="coherent">Coherent Steady Breath (5-5)</option>
-          <option value="energizing">Up-Regulating Energizing (4-2)</option>
-        </select>
+        <div>
+          <label for="ratioSelect">Breath Ratio (Ch. 5 &amp; Field Guide)</label>
+          <select id="ratioSelect">
+            <option value="golden" selected>1 : 1 : 2 Golden Ratio (4-4-8)</option>
+            <option value="beginner">Beginner 1 : 1 : 2 Scaling (3-3-6)</option>
+            <option value="box">Balancing Box Breath (4-4-4-4)</option>
+            <option value="coherent">Coherent Steady Breath (5-5)</option>
+            <option value="energizing">Up-Regulating Energizing (4-2)</option>
+          </select>
+        </div>
       </div>
     </section>
 
@@ -143,12 +143,12 @@
         </div>
         <div>
           <label for="thoughtInput">Trigger Thought or Sensation</label>
-          <input type="text" id="thoughtInput" placeholder="e.g., Jaw tight, racing mind before interview..." />
+          <textarea id="thoughtInput" rows="2" placeholder="e.g., Jaw tight, racing mind before interview..."></textarea>
         </div>
       </div>
       <div style="margin-top: 12px;">
         <label for="intentInput">Magickal Intention (Ch. 9, optional)</label>
-        <input type="text" id="intentInput" placeholder="e.g., Calm focus and clear communication during tomorrow's interview..." />
+        <textarea id="intentInput" rows="1" placeholder="e.g., Calm focus and clear communication during tomorrow's interview..."></textarea>
       </div>
     </section>
 
@@ -157,55 +157,55 @@
       <h2 class="card-title">Elemental Compass &amp; Breath Pacer</h2>
 
       <div class="compass" id="compass" aria-live="polite">
-        <div class="el-btn el-air" data-el="air">
+        <button type="button" class="el-btn el-air" data-el="air">
           <div class="symbol-mark"></div>
           <div class="orb-idle">
             <div class="el-label">AIR</div>
             <span class="el-sub">YAM • G</span>
-            <span class="el-mudra">Vayu Mudra</span>
+            <span class="el-mudra">Vayu</span>
           </div>
           <span class="orb-live-text"></span>
-        </div>
+        </button>
 
-        <div class="el-btn el-water" data-el="water">
+        <button type="button" class="el-btn el-water" data-el="water">
           <div class="symbol-mark"></div>
           <div class="orb-idle">
             <div class="el-label">WATER</div>
             <span class="el-sub">VAM • D</span>
-            <span class="el-mudra">Varun Mudra</span>
+            <span class="el-mudra">Varun</span>
           </div>
           <span class="orb-live-text"></span>
-        </div>
+        </button>
 
-        <div class="el-btn el-spirit" data-el="spirit">
+        <button type="button" class="el-btn el-spirit" data-el="spirit">
           <div class="symbol-mark"></div>
           <div class="orb-idle">
             <div class="el-label">SPIRIT</div>
             <span class="el-sub">HAM • A</span>
-            <span class="el-mudra">Akasha Mudra</span>
+            <span class="el-mudra">Akasha</span>
           </div>
           <span class="orb-live-text"></span>
-        </div>
+        </button>
 
-        <div class="el-btn el-fire" data-el="fire">
+        <button type="button" class="el-btn el-fire" data-el="fire">
           <div class="symbol-mark"></div>
           <div class="orb-idle">
             <div class="el-label">FIRE</div>
             <span class="el-sub">RAM • E</span>
-            <span class="el-mudra">Agni Mudra</span>
+            <span class="el-mudra">Agni</span>
           </div>
           <span class="orb-live-text"></span>
-        </div>
+        </button>
 
-        <div class="el-btn el-earth selected" data-el="earth">
+        <button type="button" class="el-btn el-earth selected" data-el="earth">
           <div class="symbol-mark"></div>
           <div class="orb-idle">
             <div class="el-label">EARTH</div>
             <span class="el-sub">LAM • C</span>
-            <span class="el-mudra">Prithvi Mudra</span>
+            <span class="el-mudra">Prithvi</span>
           </div>
           <span class="orb-live-text"></span>
-        </div>
+        </button>
       </div>
 
       <div class="pacer-info">
@@ -213,7 +213,7 @@
           <span id="stageBadge" class="stage-badge"></span>
           <span id="etaBadge" class="eta-badge">Est. ~2m</span>
         </div>
-        <div id="phaseLabel" class="phase-label"></div>
+        <div id="phaseLabel" class="phase-label">Ready</div>
 
         <p class="guide-focus" id="guideFocus">Focus: Grounding, slowing racing thoughts, and anchoring attention into the lower body.</p>
         <p class="cue-text" id="cueText">Prithvi Mudra, ring finger to thumb on both hands. Draw breath down into your belly, hips, and feet.</p>
@@ -238,7 +238,7 @@
       </div>
       <div style="margin-top: 12px;">
         <label for="reframeInput">Balanced Reframe (optional)</label>
-        <input type="text" id="reframeInput" placeholder="e.g., A feeling is data, not a verdict; I can prepare one step at a time." />
+        <textarea id="reframeInput" rows="1" placeholder="e.g., A feeling is data, not a verdict; I can prepare one step at a time."></textarea>
       </div>
       <div class="btn-row" style="margin-top: 14px;">
         <button type="button" id="saveLogBtn" class="action btn-start">Save to N=1 Lab Log</button>

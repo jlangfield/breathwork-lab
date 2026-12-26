@@ -55,42 +55,37 @@ const THOUGHT_EXAMPLES = {
   }
 };
 
-// High-contrast rule: textColor white -> symbolColor black; textColor dark -> symbolColor white
+// All orb text white (#ffffff), all watermark symbols black (#000000)
 const THEMES = {
   nature: {
     earth: {
       color: "#2e8b57", textColor: "#ffffff", symbolColor: "#000000",
-      // Leaf
       svg: `<svg viewBox="0 0 100 100"><path d="M20 78 C20 35, 55 18, 82 20 C80 48, 64 80, 20 78 Z" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linejoin="round"/><path d="M20 78 C38 60, 56 42, 76 26" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>`
     },
     water: {
       color: "#2b82c9", textColor: "#ffffff", symbolColor: "#000000",
-      // Waves
       svg: `<svg viewBox="0 0 100 100"><path d="M12 36 Q31 20 50 36 T88 36" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/><path d="M12 54 Q31 38 50 54 T88 54" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/><path d="M12 72 Q31 56 50 72 T88 72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/></svg>`
     },
     fire: {
       color: "#d94e3b", textColor: "#ffffff", symbolColor: "#000000",
-      // Flame
       svg: `<svg viewBox="0 0 100 100"><path d="M52 14 C68 34, 80 46, 80 62 A30 30 0 0 1 20 62 C20 48, 30 38, 36 28 C38 40, 46 42, 46 42 C46 30, 50 22, 52 14 Z" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linejoin="round"/><path d="M50 82 C60 82, 65 73, 65 65 C65 56, 56 49, 50 42 C44 49, 35 56, 35 65 C35 73, 40 82, 50 82 Z" fill="currentColor" opacity="0.5"/></svg>`
     },
     air: {
-      color: "#e6c229", textColor: "#111111", symbolColor: "#ffffff",
-      // Wind
+      color: "#d4a815", textColor: "#ffffff", symbolColor: "#000000",
       svg: `<svg viewBox="0 0 100 100"><path d="M14 40 H62 A10 10 0 1 0 54 24" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/><path d="M14 56 H76 A11 11 0 1 1 66 74" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/><path d="M22 72 H46" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/></svg>`
     },
     spirit: {
       color: "#6c5ce7", textColor: "#ffffff", symbolColor: "#000000",
-      // Spiral
       svg: `<svg viewBox="0 0 100 100"><path d="M46 50 A4 4 0 0 1 54 50 A8 8 0 0 1 38 50 A12 12 0 0 1 62 50 A16 16 0 0 1 30 50 A20 20 0 0 1 70 50 A24 24 0 0 1 22 50 A28 28 0 0 1 78 50" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>`
     }
   },
   tattva: {
     earth: {
-      color: "#e6c229", textColor: "#111111", symbolColor: "#ffffff",
+      color: "#d4a815", textColor: "#ffffff", symbolColor: "#000000",
       svg: `<svg viewBox="0 0 100 100"><rect x="18" y="18" width="64" height="64" fill="none" stroke="currentColor" stroke-width="7"/></svg>`
     },
     water: {
-      color: "#b9c6d4", textColor: "#111111", symbolColor: "#ffffff",
+      color: "#8fa2b8", textColor: "#ffffff", symbolColor: "#000000",
       svg: `<svg viewBox="0 0 100 100"><path d="M64 18 A34 34 0 1 0 64 82 A25 25 0 1 1 64 18 Z" fill="currentColor"/></svg>`
     },
     fire: {
@@ -209,6 +204,17 @@ const intentInput = document.getElementById("intentInput");
 const reframeInput = document.getElementById("reframeInput");
 const fillExampleBtn = document.getElementById("fillExampleBtn");
 
+function autoResizeTextarea(el) {
+  if (!el) return;
+  el.style.height = "auto";
+  el.style.height = `${el.scrollHeight}px`;
+}
+
+[thoughtInput, intentInput, reframeInput].forEach(el => {
+  if (!el) return;
+  el.addEventListener("input", () => autoResizeTextarea(el));
+});
+
 function getShortElName(elKey) {
   return ELEMENTS[elKey].name.split(" ")[0];
 }
@@ -258,6 +264,7 @@ if (fillExampleBtn) {
     thoughtInput.value = ex.thought;
     intentInput.value = ex.intent;
     reframeInput.value = ex.reframe;
+    [thoughtInput, intentInput, reframeInput].forEach(autoResizeTextarea);
   });
 }
 
@@ -390,12 +397,23 @@ function selectPreset(presetKey) {
   startBtn.disabled = false;
   if (stopBtn) stopBtn.style.display = "none";
   if (restartScriptBtn) restartScriptBtn.style.display = "none";
-  if (phaseLabel) phaseLabel.textContent = "";
+  if (phaseLabel) phaseLabel.textContent = "Ready";
   clearAllPacerStates();
   renderActiveElement(preset.stages[0].el);
   checkHighCharge();
   updateEtaBadge();
 }
+
+// Clickable compass orbs trigger the matching single-element script
+document.querySelectorAll(".el-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const elKey = btn.getAttribute("data-el");
+    if (!PRESETS[elKey]) return;
+    if (running) stopSession(false);
+    stateSelect.value = elKey;
+    selectPreset(elKey);
+  });
+});
 
 stateSelect.addEventListener("change", () => selectPreset(stateSelect.value));
 if (practiceStyleSelect) {
@@ -624,7 +642,7 @@ function stopSession(completed = false) {
       startBtn.textContent = "Start Session";
       if (restartScriptBtn) restartScriptBtn.style.display = "none";
     }
-    if (phaseLabel) phaseLabel.textContent = "";
+    if (phaseLabel) phaseLabel.textContent = "Ready";
   } else {
     activeStageIdx = 0;
     pendingStageIdx = 0;
@@ -804,13 +822,13 @@ function startSession() {
                   stopDrone();
                   releaseWakeLock();
                   clearAllPacerStates();
-                  if (phaseLabel) phaseLabel.textContent = "";
+                  if (phaseLabel) phaseLabel.textContent = "Ready";
                   startBtn.disabled = false;
                   if (stopBtn) stopBtn.style.display = "none";
                   if (restartScriptBtn) restartScriptBtn.style.display = "inline-block";
                   renderActiveElement(
                     nextStage.el,
-                    `Stage ${stageIdx + 1}/${stages.length} Ready — ${nextEl.name}`
+                    `Stage ${stageIdx + 1}/${stages.length} — ${nextEl.name}`
                   );
                   startBtn.textContent = `Start ${getShortElName(nextStage.el)}`;
                   updateEtaBadge();
@@ -848,7 +866,7 @@ if (restartScriptBtn) {
     startBtn.disabled = false;
     if (stopBtn) stopBtn.style.display = "none";
     restartScriptBtn.style.display = "none";
-    if (phaseLabel) phaseLabel.textContent = "";
+    if (phaseLabel) phaseLabel.textContent = "Ready";
     clearAllPacerStates();
   });
 }
@@ -919,6 +937,7 @@ document.getElementById("saveLogBtn").addEventListener("click", () => {
   thoughtInput.value = "";
   intentInput.value = "";
   reframeInput.value = "";
+  [thoughtInput, intentInput, reframeInput].forEach(autoResizeTextarea);
   updateThoughtPlaceholders();
   renderLogs();
 });

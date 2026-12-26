@@ -97,11 +97,11 @@ header p { color: var(--muted); font-size: 0.92rem; }
   height: 104px;
   border-radius: 50%;
   border: 2px solid transparent;
-  color: #fff;
+  color: #ffffff;
   font-weight: 700;
   font-size: 0.88rem;
-  cursor: default;
-  pointer-events: none;
+  font-family: inherit;
+  cursor: pointer;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -109,6 +109,10 @@ header p { color: var(--muted); font-size: 0.92rem; }
   text-align: center;
   padding: 6px;
   transition: transform 0.95s ease-in-out, box-shadow 0.3s ease, border-color 0.25s ease, background-color 0.3s ease, color 0.3s ease, filter 0.25s ease;
+}
+
+.el-btn:hover {
+  filter: brightness(1.08);
 }
 
 .el-btn.selected {
@@ -142,18 +146,12 @@ header p { color: var(--muted); font-size: 0.92rem; }
   letter-spacing: 0.4px;
 }
 
-.el-sub {
+.el-sub,
+.el-mudra {
   font-size: 0.68rem;
   font-weight: 600;
-  opacity: 0.95;
-}
-
-.el-mudra {
-  font-size: 0.58rem;
-  font-weight: 500;
-  opacity: 0.88;
-  line-height: 1.1;
-  margin-top: 1px;
+  opacity: 0.96;
+  line-height: 1.15;
 }
 
 .orb-live-text {
@@ -180,7 +178,7 @@ header p { color: var(--muted); font-size: 0.92rem; }
 .el-fire   { grid-column: 3; grid-row: 2; }
 .el-earth  { grid-column: 2; grid-row: 3; }
 
-/* Elemental Symbol Watermark (Opposite color of orb text) */
+/* Elemental Symbol Watermark (Black behind white text) */
 .symbol-mark {
   position: absolute;
   inset: 0;
@@ -190,6 +188,7 @@ header p { color: var(--muted); font-size: 0.92rem; }
   z-index: 1;
   pointer-events: none;
   opacity: 0.24;
+  color: #000000;
 }
 .symbol-mark svg {
   width: 86% !important;
@@ -235,26 +234,24 @@ header p { color: var(--muted); font-size: 0.92rem; }
 }
 
 .guide-focus {
-  color: color-mix(in srgb, var(--active-color) 70%, #ffffff);
+  color: #ffffff;
   font-size: 0.86rem;
   text-align: center;
   max-width: 560px;
   line-height: 1.45;
   margin-top: 2px;
-  transition: color 0.3s ease;
 }
 
 .cue-text,
 .mood-text {
-  color: color-mix(in srgb, var(--active-color) 65%, #eef1f6);
+  color: #eef1f6;
   font-size: 0.9rem;
   text-align: center;
   max-width: 560px;
   line-height: 1.5;
   margin-top: 4px;
   padding-top: 10px;
-  border-top: 1px solid color-mix(in srgb, var(--active-color) 35%, #232938);
-  transition: color 0.3s ease, border-color 0.3s ease;
+  border-top: 1px solid #262c3a;
 }
 
 /* High-Charge Nudge (Book Ch. 2) */
@@ -278,14 +275,21 @@ header p { color: var(--muted); font-size: 0.92rem; }
 @media (max-width: 560px) { .grid-2 { grid-template-columns: 1fr; } }
 
 label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 5px; }
-select, input[type="range"], input[type="text"] { width: 100%; }
-select, input[type="text"] {
+select, input[type="range"], input[type="text"], textarea { width: 100%; }
+select, input[type="text"], textarea {
   background: #10131b;
   color: var(--text);
   border: 1px solid #2e3647;
   border-radius: 8px;
   padding: 9px 10px;
   font-size: 0.92rem;
+  font-family: inherit;
+}
+
+textarea {
+  resize: none;
+  overflow: hidden;
+  line-height: 1.45;
 }
 
 .toggles { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 12px; font-size: 0.88rem; }
