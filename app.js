@@ -9,7 +9,9 @@ const RATIOS = {
 const PRACTICE_LABELS = {
   quick: "Simple Breathwork",
   mindful: "Mindfulness",
-  tattva: "Tattva Mood"
+  tattva: "Tattva",
+  witchcraft: "Witchcraft",
+  tarot: "Tarot"
 };
 
 const THOUGHT_EXAMPLES = {
@@ -79,6 +81,50 @@ const THEMES = {
       svg: `<svg viewBox="0 0 100 100"><path d="M46 50 A4 4 0 0 1 54 50 A8 8 0 0 1 38 50 A12 12 0 0 1 62 50 A16 16 0 0 1 30 50 A20 20 0 0 1 70 50 A24 24 0 0 1 22 50 A28 28 0 0 1 78 50" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>`
     }
   },
+  witchcraft: {
+    earth: {
+      color: "#2e8b57", textColor: "#ffffff", symbolColor: "#000000",
+      svg: `<svg viewBox="0 0 100 100"><polygon points="14,22 86,22 50,86" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linejoin="round"/><line x1="20" y1="58" x2="80" y2="58" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/></svg>`
+    },
+    water: {
+      color: "#2b82c9", textColor: "#ffffff", symbolColor: "#000000",
+      svg: `<svg viewBox="0 0 100 100"><polygon points="14,22 86,22 50,86" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linejoin="round"/></svg>`
+    },
+    fire: {
+      color: "#d94e3b", textColor: "#ffffff", symbolColor: "#000000",
+      svg: `<svg viewBox="0 0 100 100"><polygon points="50,14 86,78 14,78" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linejoin="round"/></svg>`
+    },
+    air: {
+      color: "#d4a815", textColor: "#ffffff", symbolColor: "#000000",
+      svg: `<svg viewBox="0 0 100 100"><polygon points="50,14 86,78 14,78" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linejoin="round"/><line x1="20" y1="42" x2="80" y2="42" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/></svg>`
+    },
+    spirit: {
+      color: "#6c5ce7", textColor: "#ffffff", symbolColor: "#000000",
+      svg: `<svg viewBox="0 0 100 100"><path d="M46 50 A4 4 0 0 1 54 50 A8 8 0 0 1 38 50 A12 12 0 0 1 62 50 A16 16 0 0 1 30 50 A20 20 0 0 1 70 50 A24 24 0 0 1 22 50 A28 28 0 0 1 78 50" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>`
+    }
+  },
+  tarot: {
+    earth: {
+      color: "#2e8b57", textColor: "#ffffff", symbolColor: "#000000",
+      svg: `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="36" fill="none" stroke="currentColor" stroke-width="5.5"/><polygon points="50,15 71,80 16,40 84,40 29,80" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/></svg>`
+    },
+    water: {
+      color: "#2b82c9", textColor: "#ffffff", symbolColor: "#000000",
+      svg: `<svg viewBox="0 0 100 100"><path d="M24 22 H76 L72 48 A22 22 0 0 1 28 48 Z" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linejoin="round"/><line x1="50" y1="70" x2="50" y2="85" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><line x1="34" y1="85" x2="66" y2="85" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>`
+    },
+    fire: {
+      color: "#d94e3b", textColor: "#ffffff", symbolColor: "#000000",
+      svg: `<svg viewBox="0 0 100 100"><line x1="30" y1="82" x2="70" y2="18" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/><circle cx="72" cy="16" r="5" fill="currentColor"/><line x1="42" y1="62" x2="36" y2="54" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><line x1="56" y1="42" x2="64" y2="44" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/></svg>`
+    },
+    air: {
+      color: "#d4a815", textColor: "#ffffff", symbolColor: "#000000",
+      svg: `<svg viewBox="0 0 100 100"><polygon points="50,12 57,26 55,64 45,64 43,26" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><line x1="30" y1="64" x2="70" y2="64" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="64" x2="50" y2="84" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="86" r="4" fill="currentColor"/></svg>`
+    },
+    spirit: {
+      color: "#6c5ce7", textColor: "#ffffff", symbolColor: "#000000",
+      svg: `<svg viewBox="0 0 100 100"><path d="M46 50 A4 4 0 0 1 54 50 A8 8 0 0 1 38 50 A12 12 0 0 1 62 50 A16 16 0 0 1 30 50 A20 20 0 0 1 70 50 A24 24 0 0 1 22 50 A28 28 0 0 1 78 50" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>`
+    }
+  },
   tattva: {
     earth: {
       color: "#d4a815", textColor: "#ffffff", symbolColor: "#000000",
@@ -103,46 +149,70 @@ const THEMES = {
   }
 };
 
+// Minimal hand mudra SVGs (highlighting active finger-to-thumb contact dot)
+const MUDRA_SVGS = {
+  // Prithvi: Ring finger to thumb (both hands)
+  earth: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M30 88 V58 C30 50, 34 45, 34 45"/><path d="M34 45 V24 C34 18, 42 18, 42 24 V48"/><path d="M42 46 V18 C42 12, 50 12, 50 18 V48"/><path d="M50 48 V26 C50 20, 58 20, 58 26 V50"/><path d="M58 50 V34 C58 28, 66 28, 66 34 V62 C66 76, 56 88, 30 88"/><path d="M32 62 C38 56, 48 56, 54 46" stroke="currentColor"/><circle cx="54" cy="46" r="6" fill="currentColor" stroke="none"/></svg>`,
+  // Varun: Pinky finger to thumb (left hand)
+  water: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M30 88 V58 C30 50, 34 45, 34 45"/><path d="M34 45 V22 C34 16, 42 16, 42 22 V48"/><path d="M42 46 V16 C42 10, 50 10, 50 16 V48"/><path d="M50 48 V22 C50 16, 58 16, 58 22 V50"/><path d="M58 50 V38 C58 32, 66 32, 66 38 V62 C66 76, 56 88, 30 88"/><path d="M32 62 C44 58, 56 56, 62 48" stroke="currentColor"/><circle cx="62" cy="48" r="6" fill="currentColor" stroke="none"/></svg>`,
+  // Agni: Ring finger folded under thumb (right hand)
+  fire: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M30 88 V58 C30 50, 34 45, 34 45"/><path d="M34 45 V22 C34 16, 42 16, 42 22 V48"/><path d="M42 46 V16 C42 10, 50 10, 50 16 V48"/><path d="M58 54 V30 C58 24, 66 24, 66 30 V62 C66 76, 56 88, 30 88"/><path d="M54 50 C54 60, 48 64, 44 58" stroke="currentColor"/><path d="M32 62 C38 62, 48 62, 54 56" stroke="currentColor"/><circle cx="52" cy="58" r="6" fill="currentColor" stroke="none"/></svg>`,
+  // Vayu: Index finger folded under thumb (both hands)
+  air: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M30 88 V58 C30 50, 34 45, 34 45"/><path d="M42 46 V16 C42 10, 50 10, 50 16 V48"/><path d="M50 48 V20 C50 14, 58 14, 58 20 V50"/><path d="M58 50 V30 C58 24, 66 24, 66 30 V62 C66 76, 56 88, 30 88"/><path d="M38 46 C38 56, 36 62, 34 58" stroke="currentColor"/><path d="M30 62 C36 60, 42 58, 46 54" stroke="currentColor"/><circle cx="40" cy="56" r="6" fill="currentColor" stroke="none"/></svg>`,
+  // Akasha: Middle finger to thumb (both hands)
+  spirit: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M30 88 V58 C30 50, 34 45, 34 45"/><path d="M34 45 V22 C34 16, 42 16, 42 22 V48"/><path d="M42 46 V26 C42 20, 50 20, 50 26 V48"/><path d="M50 48 V20 C50 14, 58 14, 58 20 V50"/><path d="M58 50 V30 C58 24, 66 24, 66 30 V62 C66 76, 56 88, 30 88"/><path d="M32 62 C36 54, 42 48, 46 42" stroke="currentColor"/><circle cx="46" cy="42" r="6" fill="currentColor" stroke="none"/></svg>`
+};
+
 const ELEMENTS = {
   earth: {
     name: "Earth (Prithvi)", noteBase: "C", freqs: { 2: 65.41, 3: 130.81, 4: 261.63 },
     mudra: "Prithvi Mudra", mantra: "LAM", phoneticDisplay: "Luhm",
     focus: "Focus: Grounding, slowing racing thoughts, and anchoring attention into the lower body.",
-    cueDisplay: "Prithvi Mudra, ring finger to thumb on both hands. Draw breath down into your belly, hips, and feet.",
+    breathDisplay: "Draw breath down into your belly, hips, and feet.",
     mindfulDisplay: "Mindfulness: Visualize standing at the base of a timeless granite mountain, feet rooted deep into rich soil. Let your shoulders drop and your belly soften. When a thought pulls you away, notice it without judgment and return to the steady bedrock beneath you.",
-    tattvaDisplay: "Tattva Mood: Hold the yellow square of Prithvi in mind. Notice heaviness, steadiness, solidity, and grounding support settling through your lower body."
+    tattvaDisplay: "Tattva: Hold the yellow square of Prithvi in mind. Notice heaviness, steadiness, solidity, and grounding support settling through your lower body.",
+    witchcraftDisplay: "Witchcraft: Hold the barred downward triangle of Earth. Sense the altar beneath you, salt and stone, rooted protection, and quiet stability.",
+    tarotDisplay: "Tarot: Suit of Pentacles. Visualize a grounded pentacle—tangible stability, body awareness, steady craft, and practical abundance."
   },
   water: {
     name: "Water (Varuna)", noteBase: "D", freqs: { 2: 73.42, 3: 146.83, 4: 293.66 },
     mudra: "Varun Mudra (Left)", mantra: "VAM", phoneticDisplay: "Vuhm",
     focus: "Focus: Cooling irritability, emotional flow, and softening tension in the left ribcage and jaw.",
-    cueDisplay: "Varun Mudra, pinky to thumb on your left hand. Soften and expand into your left ribcage and flank.",
+    breathDisplay: "Soften and expand into your left ribcage and flank.",
     mindfulDisplay: "Mindfulness: Unclench your jaw and let your tongue rest softly. Sense floating weightlessly in a calm, moonlit ocean pool. Let a cool tide rinse away internal rigidity, leaving your left side fluid, receptive, and calm.",
-    tattvaDisplay: "Tattva Mood: Hold the silver crescent of Apas/Varuna in mind. Notice coolness, fluidity, contraction giving way to ease, and smooth emotional tides."
+    tattvaDisplay: "Tattva: Hold the silver crescent of Apas/Varuna in mind. Notice coolness, fluidity, contraction giving way to ease, and smooth emotional tides.",
+    witchcraftDisplay: "Witchcraft: Hold the downward triangle of Water. Sense a charged chalice or cool tide washing away tension, restoring intuition and flow.",
+    tarotDisplay: "Tarot: Suit of Cups. Visualize a calm, brimming cup—emotional clarity, receptivity, compassion, and quiet intuition."
   },
   fire: {
     name: "Fire (Agni)", noteBase: "E", freqs: { 2: 82.41, 3: 164.81, 4: 329.63 },
     mudra: "Agni Mudra (Right)", mantra: "RAM", phoneticDisplay: "Rahm",
     focus: "Focus: Building warmth, quiet authority, willpower, and forward momentum.",
-    cueDisplay: "Agni Mudra, ring finger folded under thumb on your right hand. Draw warm breath into your solar plexus and right flank.",
+    breathDisplay: "Draw warm breath into your solar plexus and right flank.",
     mindfulDisplay: "Mindfulness: Sit tall with an open chest. Envision standing beside a golden campfire at twilight, feeling clean warmth radiating against your core. Let a bright spark of courage and calm vitality awaken in your solar plexus.",
-    tattvaDisplay: "Tattva Mood: Hold the red upward triangle of Tejas/Agni in mind. Notice crisp warmth, radiant expansion, clarity of will, and quiet vitality in your core."
+    tattvaDisplay: "Tattva: Hold the red upward triangle of Tejas/Agni in mind. Notice crisp warmth, radiant expansion, clarity of will, and quiet vitality in your core.",
+    witchcraftDisplay: "Witchcraft: Hold the upward triangle of Fire. Sense a steady candle flame in your solar plexus—focused will, warmth, and protective courage.",
+    tarotDisplay: "Tarot: Suit of Wands. Visualize a glowing wand—creative spark, quiet authority, courage, and purposeful momentum."
   },
   air: {
     name: "Air (Vayu)", noteBase: "G", freqs: { 2: 98.00, 3: 196.00, 4: 392.00 },
     mudra: "Vayu Mudra", mantra: "YAM", phoneticDisplay: "Yahm",
     focus: "Focus: Clearing brain fog, lifting heaviness, and sharpening wide mental perspective.",
-    cueDisplay: "Vayu Mudra, index finger folded under thumb on both hands. Lift breath smoothly upward through your throat and crown.",
+    breathDisplay: "Lift breath smoothly upward through your throat and crown.",
     mindfulDisplay: "Mindfulness: Imagine standing on a high windswept cliff beneath an endless sky. Feel mental clutter drift outward like passing clouds. Whenever a distraction arises, acknowledge it lightly and return to open, luminous air.",
-    tattvaDisplay: "Tattva Mood: Hold the blue circle of Vayu in mind. Notice lightness, spacious movement, open perspective, and clean airflow around your chest and mind."
+    tattvaDisplay: "Tattva: Hold the blue circle of Vayu in mind. Notice lightness, spacious movement, open perspective, and clean airflow around your chest and mind.",
+    witchcraftDisplay: "Witchcraft: Hold the barred upward triangle of Air. Sense rising incense smoke clearing stale energy, bringing sharp focus and open space.",
+    tarotDisplay: "Tarot: Suit of Swords. Visualize a crisp, balanced sword—clear intellect, honest discernment, and cutting through mental fog."
   },
   spirit: {
     name: "Spirit Wheel (Akasha)", noteBase: "A", freqs: { 2: 110.00, 3: 220.00, 4: 440.00 },
     mudra: "Akasha Mudra", mantra: "HAM", phoneticDisplay: "Hahm",
     focus: "Focus: Zero-point stillness, balanced composure, and gathering all four directions into the heart hub.",
-    cueDisplay: "Akasha Mudra, middle finger to thumb on both hands. Gather breath evenly from all directions into the center of your chest.",
+    breathDisplay: "Gather breath evenly from all directions into the center of your chest.",
     mindfulDisplay: "Mindfulness: Imagine resting at the center of a luminous, vast cosmic void where all directional winds sink into quiet. Drop beneath surface mental chatter into the calm, still depths of your chest center.",
-    tattvaDisplay: "Tattva Mood: Hold the indigo egg/vesica of Akasha in mind. Notice vast stillness, neutral witness awareness, and quiet equilibrium at your center."
+    tattvaDisplay: "Tattva: Hold the indigo egg/vesica of Akasha in mind. Notice vast stillness, neutral witness awareness, and quiet equilibrium at your center.",
+    witchcraftDisplay: "Witchcraft: Hold the spiral of Spirit at your center. Sense the circle cast around you—all four quarters balanced in calm, sovereign presence.",
+    tarotDisplay: "Tarot: Major Arcana / The Star. Visualize the spiral hub linking all four suits—perspective, wholeness, and still witness awareness."
   }
 };
 
@@ -181,7 +251,8 @@ const phaseLabel = document.getElementById("phaseLabel");
 const stageBadge = document.getElementById("stageBadge");
 const etaBadge = document.getElementById("etaBadge");
 const lastDeltaPill = document.getElementById("lastDeltaPill");
-const cueText = document.getElementById("cueText");
+const mudraIcon = document.getElementById("mudraIcon");
+const breathText = document.getElementById("breathText");
 const moodText = document.getElementById("moodText");
 const stateSelect = document.getElementById("stateSelect");
 const practiceStyleSelect = document.getElementById("practiceStyleSelect");
@@ -196,6 +267,8 @@ const afterSlider = document.getElementById("afterSlider");
 const beforeVal = document.getElementById("beforeVal");
 const afterVal = document.getElementById("afterVal");
 const afterPanel = document.getElementById("afterPanel");
+const afterStatusHint = document.getElementById("afterStatusHint");
+const saveLogBtn = document.getElementById("saveLogBtn");
 const chargeAlert = document.getElementById("chargeAlert");
 const logList = document.getElementById("logList");
 const distortionSelect = document.getElementById("distortionSelect");
@@ -203,6 +276,17 @@ const thoughtInput = document.getElementById("thoughtInput");
 const intentInput = document.getElementById("intentInput");
 const reframeInput = document.getElementById("reframeInput");
 const fillExampleBtn = document.getElementById("fillExampleBtn");
+
+function setAfterPanelEnabled(enabled) {
+  if (!afterPanel) return;
+  afterPanel.classList.toggle("is-disabled", !enabled);
+  afterSlider.disabled = !enabled;
+  reframeInput.disabled = !enabled;
+  saveLogBtn.disabled = !enabled;
+  if (afterStatusHint) {
+    afterStatusHint.textContent = enabled ? "Tap to collapse / expand" : "Complete a session to unlock";
+  }
+}
 
 function autoResizeTextarea(el) {
   if (!el) return;
@@ -235,13 +319,22 @@ function clearAllPacerStates() {
   });
 }
 
-function updateCueDisplay(el) {
-  cueText.textContent = el.cueDisplay;
+function updateCueDisplay(elKey) {
+  const el = ELEMENTS[elKey];
+  if (mudraIcon) mudraIcon.innerHTML = MUDRA_SVGS[elKey] || "";
+  if (breathText) breathText.textContent = el.breathDisplay;
+
   if (practiceMode === "mindful") {
     moodText.textContent = el.mindfulDisplay;
     moodText.style.display = "block";
   } else if (practiceMode === "tattva") {
     moodText.textContent = el.tattvaDisplay;
+    moodText.style.display = "block";
+  } else if (practiceMode === "witchcraft") {
+    moodText.textContent = el.witchcraftDisplay;
+    moodText.style.display = "block";
+  } else if (practiceMode === "tarot") {
+    moodText.textContent = el.tarotDisplay;
     moodText.style.display = "block";
   } else {
     moodText.textContent = "";
@@ -275,13 +368,8 @@ function formatClock(sec) {
   return `${m}:${String(rem).padStart(2, "0")}`;
 }
 
-function getBeatSec() {
-  return 1;
-}
-
-function isContinuousMode() {
-  return cyclesSelect.value === "continuous";
-}
+function getBeatSec() { return 1; }
+function isContinuousMode() { return cyclesSelect.value === "continuous"; }
 
 function computeEstimatedTotalSec() {
   if (isContinuousMode()) return null;
@@ -338,7 +426,10 @@ function getTargetGain() {
 }
 
 function getActivePalette() {
-  return practiceMode === "tattva" ? THEMES.tattva : THEMES.nature;
+  if (practiceMode === "tattva") return THEMES.tattva;
+  if (practiceMode === "witchcraft") return THEMES.witchcraft;
+  if (practiceMode === "tarot") return THEMES.tarot;
+  return THEMES.nature;
 }
 
 function applyOrbVisuals() {
@@ -362,8 +453,7 @@ function applyOrbVisuals() {
 }
 
 function updateFieldGuide(elKey) {
-  const el = ELEMENTS[elKey];
-  document.getElementById("guideFocus").textContent = el.focus;
+  document.getElementById("guideFocus").textContent = ELEMENTS[elKey].focus;
 }
 
 function renderActiveElement(elKey, stageInfo = "") {
@@ -379,7 +469,7 @@ function renderActiveElement(elKey, stageInfo = "") {
   stageBadge.textContent = stageInfo || `Stage ${stageNum}/${totalStages} — ${el.name}`;
   stageBadge.style.display = "inline-block";
 
-  updateCueDisplay(el);
+  updateCueDisplay(elKey);
   applyOrbVisuals();
   updateFieldGuide(elKey);
 }
@@ -404,7 +494,6 @@ function selectPreset(presetKey) {
   updateEtaBadge();
 }
 
-// Clickable compass orbs trigger the matching single-element script
 document.querySelectorAll(".el-btn").forEach(btn => {
   btn.addEventListener("click", () => {
     const elKey = btn.getAttribute("data-el");
@@ -420,7 +509,7 @@ if (practiceStyleSelect) {
   practiceStyleSelect.addEventListener("change", () => {
     practiceMode = practiceStyleSelect.value;
     applyOrbVisuals();
-    updateCueDisplay(ELEMENTS[currentElKey]);
+    updateCueDisplay(currentElKey);
     if (!running) updateEtaBadge();
   });
 }
@@ -428,12 +517,8 @@ ratioSelect.addEventListener("change", () => {
   updateFieldGuide(currentElKey);
   if (!running) updateEtaBadge();
 });
-methodSelect.addEventListener("change", () => {
-  updateFieldGuide(currentElKey);
-});
-cyclesSelect.addEventListener("change", () => {
-  if (!running) updateEtaBadge();
-});
+methodSelect.addEventListener("change", () => { updateFieldGuide(currentElKey); });
+cyclesSelect.addEventListener("change", () => { if (!running) updateEtaBadge(); });
 octaveSelect.addEventListener("change", () => {
   updateFieldGuide(currentElKey);
   if (running && audioCtx) retuneDrone(getElementFreq(currentElKey));
@@ -462,9 +547,7 @@ document.getElementById("switchEarthBtn").addEventListener("click", () => {
 
 function ensureAudioReady() {
   if (!audioCtx) return false;
-  if (audioCtx.state === "suspended") {
-    audioCtx.resume().catch(() => {});
-  }
+  if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
   return true;
 }
 
@@ -655,7 +738,8 @@ function stopSession(completed = false) {
   if (completed) {
     afterSlider.value = Math.max(0, Number(beforeSlider.value) - 2);
     afterVal.textContent = afterSlider.value;
-    afterPanel.style.display = "block";
+    setAfterPanelEnabled(true);
+    if (afterPanel) afterPanel.open = true;
   }
 }
 
@@ -663,7 +747,7 @@ function startSession() {
   if (running) return;
   const isResumingNextStage = pendingStageIdx > 0;
   const resumeIdx = pendingStageIdx;
-  afterPanel.style.display = "none";
+  setAfterPanelEnabled(false);
 
   const preset = PRESETS[currentPresetKey] || { label: ELEMENTS[currentElKey].name, stages: [{ el: currentElKey }] };
   const stages = preset.stages;
@@ -689,9 +773,7 @@ function startSession() {
   requestWakeLock();
   startDrone(getElementFreq(stages[stageIdx].el));
 
-  function getBeatMs() {
-    return Math.round(getBeatSec() * 1000);
-  }
+  function getBeatMs() { return Math.round(getBeatSec() * 1000); }
 
   function runStage() {
     if (!running) return;
@@ -915,7 +997,7 @@ function renderLogs() {
   }).join("");
 }
 
-document.getElementById("saveLogBtn").addEventListener("click", () => {
+saveLogBtn.addEventListener("click", () => {
   const logs = JSON.parse(localStorage.getItem("bm_lab_logs") || "[]");
   const preset = PRESETS[currentPresetKey];
   logs.unshift({
@@ -932,7 +1014,7 @@ document.getElementById("saveLogBtn").addEventListener("click", () => {
     after: afterSlider.value
   });
   localStorage.setItem("bm_lab_logs", JSON.stringify(logs));
-  afterPanel.style.display = "none";
+  setAfterPanelEnabled(false);
   distortionSelect.value = "";
   thoughtInput.value = "";
   intentInput.value = "";
@@ -963,6 +1045,7 @@ document.getElementById("clearLogBtn").addEventListener("click", () => {
   renderLogs();
 });
 
+setAfterPanelEnabled(false);
 selectPreset("earth");
 checkHighCharge();
 renderLogs();

@@ -14,11 +14,14 @@
   </header>
 
   <main class="container">
-    <!-- Practice Controls & Settings -->
-    <section class="panel" id="practiceBox">
-      <h2 class="card-title">Practice Settings</h2>
+    <!-- Collapsible Practice Settings -->
+    <details class="panel card-details" id="practiceBox" open>
+      <summary class="card-summary">
+        <span>Practice Settings</span>
+        <span class="muted summary-hint">Tap to collapse / expand</span>
+      </summary>
 
-      <div>
+      <div style="margin-top: 14px;">
         <label for="stateSelect">Targeted Elemental Script (Field Guide)</label>
         <select id="stateSelect">
           <option value="earth" selected>Script 1: Anxiety &amp; Racing Thoughts (Earth • 1:1:2)</option>
@@ -41,7 +44,9 @@
           <select id="practiceStyleSelect">
             <option value="quick" selected>Simple Breathwork</option>
             <option value="mindful">Mindfulness</option>
-            <option value="tattva">Tattva Mood</option>
+            <option value="tattva">Tattva</option>
+            <option value="witchcraft">Witchcraft</option>
+            <option value="tarot">Tarot</option>
           </select>
         </div>
         <div>
@@ -75,13 +80,13 @@
           </select>
         </div>
       </div>
-    </section>
+    </details>
 
-    <!-- Audio Settings Box (Expanded by default) -->
-    <details class="panel audio-details" id="audioPanel" open>
-      <summary class="audio-summary">
+    <!-- Collapsible Audio Settings -->
+    <details class="panel card-details" id="audioPanel" open>
+      <summary class="card-summary">
         <span>Audio Settings</span>
-        <span class="muted" style="font-size: 0.78rem; font-weight: 500;">Tap to collapse / expand</span>
+        <span class="muted summary-hint">Tap to collapse / expand</span>
       </summary>
       <div style="margin-top: 14px;">
         <label for="octaveSelect">Pentatonic Drone Octave (A440)</label>
@@ -108,51 +113,57 @@
       </div>
     </details>
 
-    <!-- Before Check-In Box -->
-    <section class="panel" id="beforePanel">
-      <div class="box-top-row">
-        <h2 class="card-title" style="margin: 0; width: auto;">Before Check-In</h2>
-        <span id="lastDeltaPill" class="delta-pill" style="display: none;"></span>
-      </div>
-      <label for="beforeSlider">Distress / Intensity (0 = calm, 10 = overwhelmed): <span id="beforeVal" class="badge">5</span></label>
-      <div class="slider-row">
-        <span class="muted">0</span>
-        <input type="range" id="beforeSlider" min="0" max="10" value="5" />
-        <span class="muted">10</span>
-      </div>
-      <div id="chargeAlert" class="charge-alert">
-        <span><strong>High Charge (7–10):</strong> Book Ch. 2 recommends grounding in Earth (1:1:2) first until intensity drops below 6.</span>
-        <button type="button" id="switchEarthBtn" class="btn-small">Switch to Earth</button>
-      </div>
-      <div class="grid-2" style="margin-top: 12px;">
-        <div>
-          <label for="distortionSelect">Thought Distortion</label>
-          <select id="distortionSelect">
-            <option value="">— None / Skip —</option>
-            <option value="Catastrophizing">Catastrophizing (worst-case spiral)</option>
-            <option value="All-or-Nothing">All-or-Nothing Thinking</option>
-            <option value="Mind Reading">Mind Reading (assuming what others think)</option>
-            <option value="Should Statements">Should / Must Statements</option>
-            <option value="Emotional Reasoning">Emotional Reasoning ("Feelings are not facts")</option>
-            <option value="Urge / Craving Wave">Urge / Craving Wave (90-Second Somatic Reset)</option>
-            <option value="Overwhelmed">General Overwhelm / Stress</option>
-          </select>
-          <button id="fillExampleBtn" class="btn-secondary" type="button" style="margin-top:8px; padding:6px 12px; font-size:0.82rem;">
-            Fill Matched Example
-          </button>
-        </div>
-        <div>
-          <label for="thoughtInput">Trigger Thought or Sensation</label>
-          <textarea id="thoughtInput" rows="2" placeholder="e.g., Jaw tight, racing mind before interview..."></textarea>
-        </div>
-      </div>
-      <div style="margin-top: 12px;">
-        <label for="intentInput">Magickal Intention (Ch. 9, optional)</label>
-        <textarea id="intentInput" rows="1" placeholder="e.g., Calm focus and clear communication during tomorrow's interview..."></textarea>
-      </div>
-    </section>
+    <!-- Collapsible Before Check-In -->
+    <details class="panel card-details" id="beforePanel" open>
+      <summary class="card-summary">
+        <span class="summary-title-group">
+          <span>Before Check-In</span>
+          <span id="lastDeltaPill" class="delta-pill" style="display: none;"></span>
+        </span>
+        <span class="muted summary-hint">Tap to collapse / expand</span>
+      </summary>
 
-    <!-- Unified Elemental Compass & Breath Pacer Box -->
+      <div style="margin-top: 14px;">
+        <label for="beforeSlider">Distress / Intensity (0 = calm, 10 = overwhelmed): <span id="beforeVal" class="badge">5</span></label>
+        <div class="slider-row">
+          <span class="muted">0</span>
+          <input type="range" id="beforeSlider" min="0" max="10" value="5" />
+          <span class="muted">10</span>
+        </div>
+        <div id="chargeAlert" class="charge-alert">
+          <span><strong>High Charge (7–10):</strong> Book Ch. 2 recommends grounding in Earth (1:1:2) first until intensity drops below 6.</span>
+          <button type="button" id="switchEarthBtn" class="btn-small">Switch to Earth</button>
+        </div>
+        <div class="grid-2" style="margin-top: 12px;">
+          <div>
+            <label for="distortionSelect">Thought Distortion</label>
+            <select id="distortionSelect">
+              <option value="">— None / Skip —</option>
+              <option value="Catastrophizing">Catastrophizing (worst-case spiral)</option>
+              <option value="All-or-Nothing">All-or-Nothing Thinking</option>
+              <option value="Mind Reading">Mind Reading (assuming what others think)</option>
+              <option value="Should Statements">Should / Must Statements</option>
+              <option value="Emotional Reasoning">Emotional Reasoning ("Feelings are not facts")</option>
+              <option value="Urge / Craving Wave">Urge / Craving Wave (90-Second Somatic Reset)</option>
+              <option value="Overwhelmed">General Overwhelm / Stress</option>
+            </select>
+            <button id="fillExampleBtn" class="btn-secondary" type="button" style="margin-top:8px; padding:6px 12px; font-size:0.82rem;">
+              Fill Matched Example
+            </button>
+          </div>
+          <div>
+            <label for="thoughtInput">Trigger Thought or Sensation</label>
+            <textarea id="thoughtInput" rows="2" placeholder="e.g., Jaw tight, racing mind before interview..."></textarea>
+          </div>
+        </div>
+        <div style="margin-top: 12px;">
+          <label for="intentInput">Magickal Intention (Ch. 9, optional)</label>
+          <textarea id="intentInput" rows="1" placeholder="e.g., Calm focus and clear communication during tomorrow's interview..."></textarea>
+        </div>
+      </div>
+    </details>
+
+    <!-- Always-Open Unified Elemental Compass & Breath Pacer Box -->
     <section class="panel compass-wrap" id="orbBox" aria-label="Elemental Compass and Breath Pacer">
       <h2 class="card-title">Elemental Compass &amp; Breath Pacer</h2>
 
@@ -216,7 +227,13 @@
         <div id="phaseLabel" class="phase-label">Ready</div>
 
         <p class="guide-focus" id="guideFocus">Focus: Grounding, slowing racing thoughts, and anchoring attention into the lower body.</p>
-        <p class="cue-text" id="cueText">Prithvi Mudra, ring finger to thumb on both hands. Draw breath down into your belly, hips, and feet.</p>
+
+        <!-- Dedicated Hand Mudra Graphic + Separate Breath Direction -->
+        <div class="mudra-row">
+          <div class="mudra-icon" id="mudraIcon" aria-hidden="true"></div>
+          <p class="breath-text" id="breathText">Draw breath down into your belly, hips, and feet.</p>
+        </div>
+
         <p class="mood-text" id="moodText" style="display: none;"></p>
       </div>
 
@@ -227,26 +244,32 @@
       </div>
     </section>
 
-    <!-- After Check -->
-    <section class="panel" id="afterPanel" style="display: none;">
-      <h2 class="card-title">After Check-In</h2>
-      <label for="afterSlider">Session Complete! Distress / Intensity now (0 = calm, 10 = overwhelmed): <span id="afterVal" class="badge">3</span></label>
-      <div class="slider-row">
-        <span class="muted">0</span>
-        <input type="range" id="afterSlider" min="0" max="10" value="3" />
-        <span class="muted">10</span>
-      </div>
-      <div style="margin-top: 12px;">
-        <label for="reframeInput">Balanced Reframe (optional)</label>
-        <textarea id="reframeInput" rows="1" placeholder="e.g., A feeling is data, not a verdict; I can prepare one step at a time."></textarea>
-      </div>
-      <div class="btn-row" style="margin-top: 14px;">
-        <button type="button" id="saveLogBtn" class="action btn-start">Save to N=1 Lab Log</button>
-      </div>
-    </section>
+    <!-- Collapsible After Check-In (Visible, disabled until session finishes) -->
+    <details class="panel card-details is-disabled" id="afterPanel" open>
+      <summary class="card-summary">
+        <span>After Check-In</span>
+        <span class="muted summary-hint" id="afterStatusHint">Complete a session to unlock</span>
+      </summary>
 
-    <!-- Local N=1 Lab Log -->
-    <section class="panel">
+      <div class="after-body" style="margin-top: 14px;">
+        <label for="afterSlider">Distress / Intensity now (0 = calm, 10 = overwhelmed): <span id="afterVal" class="badge">3</span></label>
+        <div class="slider-row">
+          <span class="muted">0</span>
+          <input type="range" id="afterSlider" min="0" max="10" value="3" disabled />
+          <span class="muted">10</span>
+        </div>
+        <div style="margin-top: 12px;">
+          <label for="reframeInput">Balanced Reframe (optional)</label>
+          <textarea id="reframeInput" rows="1" placeholder="e.g., A feeling is data, not a verdict; I can prepare one step at a time." disabled></textarea>
+        </div>
+        <div class="btn-row" style="margin-top: 14px;">
+          <button type="button" id="saveLogBtn" class="action btn-start" disabled>Save to N=1 Lab Log</button>
+        </div>
+      </div>
+    </details>
+
+    <!-- Always-Open Local N=1 Lab Log -->
+    <section class="panel" id="logPanel">
       <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
         <h2 class="card-title" style="margin: 0; width: auto;">Personal N=1 Lab Log (Local Browser)</h2>
         <div style="display: flex; gap: 8px;">
