@@ -68,7 +68,7 @@ header p { color: var(--muted); font-size: 0.92rem; }
   padding: 3px 10px;
 }
 
-/* 5-Element Compass (Non-clickable live indicator) */
+/* Unified Elemental Compass & Breath Pacer */
 .compass-wrap {
   display: flex;
   flex-direction: column;
@@ -78,46 +78,109 @@ header p { color: var(--muted); font-size: 0.92rem; }
 
 .compass {
   position: relative;
-  width: 280px;
-  height: 280px;
+  width: 344px;
+  height: 344px;
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
   grid-template-rows: 1fr 1fr 1fr;
-  gap: 8px;
+  gap: 10px;
   align-items: center;
   justify-items: center;
   user-select: none;
+  margin: 12px 0;
 }
 
 .el-btn {
   position: relative;
   overflow: hidden;
-  width: 84px;
-  height: 84px;
+  width: 104px;
+  height: 104px;
   border-radius: 50%;
   border: 2px solid transparent;
   color: #fff;
   font-weight: 700;
-  font-size: 0.84rem;
+  font-size: 0.88rem;
   cursor: default;
   pointer-events: none;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.3s ease, color 0.3s ease;
+  text-align: center;
+  padding: 6px;
+  transition: transform 0.95s ease-in-out, box-shadow 0.3s ease, border-color 0.25s ease, background-color 0.3s ease, color 0.3s ease, filter 0.25s ease;
 }
-.el-btn .el-label, .el-btn span { position: relative; z-index: 2; }
-.el-btn span { font-size: 0.68rem; font-weight: 500; opacity: 0.92; margin-top: 2px; }
-.el-btn.selected { border-color: #fff; box-shadow: 0 0 22px var(--active-color); transform: scale(1.04); }
+
+.el-btn.selected {
+  border-color: #fff;
+  box-shadow: 0 0 28px var(--active-color);
+  z-index: 5;
+}
+
+.el-btn.mantra-pulse {
+  filter: brightness(1.18);
+  box-shadow: 0 0 40px var(--active-color), 0 0 12px rgba(255, 255, 255, 0.35);
+}
+
+.orb-idle {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+.el-btn.is-pacer-active .orb-idle {
+  display: none;
+}
+
+.el-label {
+  font-size: 0.86rem;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+}
+
+.el-sub {
+  font-size: 0.68rem;
+  font-weight: 600;
+  opacity: 0.95;
+}
+
+.el-mudra {
+  font-size: 0.58rem;
+  font-weight: 500;
+  opacity: 0.88;
+  line-height: 1.1;
+  margin-top: 1px;
+}
+
+.orb-live-text {
+  display: none;
+  position: relative;
+  z-index: 2;
+  font-size: 1.65rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.el-btn.is-pacer-active .orb-live-text {
+  display: block;
+}
+
+.orb-live-text.is-mantra {
+  font-size: 1.15rem;
+  letter-spacing: 1px;
+}
 
 .el-air    { grid-column: 2; grid-row: 1; }
 .el-water  { grid-column: 1; grid-row: 2; }
-.el-spirit { grid-column: 2; grid-row: 2; width: 92px; height: 92px; }
+.el-spirit { grid-column: 2; grid-row: 2; width: 112px; height: 112px; }
 .el-fire   { grid-column: 3; grid-row: 2; }
 .el-earth  { grid-column: 2; grid-row: 3; }
 
-/* Elemental Symbol Watermark (Eastern Tattva only) */
+/* Elemental Symbol Watermark (Opposite color of orb text) */
 .symbol-mark {
   position: absolute;
   inset: 0;
@@ -126,53 +189,20 @@ header p { color: var(--muted); font-size: 0.92rem; }
   justify-content: center;
   z-index: 1;
   pointer-events: none;
-  opacity: 0.36;
+  opacity: 0.24;
 }
 .symbol-mark svg {
-  width: 88% !important;
-  height: 88% !important;
+  width: 86% !important;
+  height: 86% !important;
 }
-body.style-solid .symbol-mark { display: none; }
 
-/* Breathing Pacer Orb */
-.pacer-box {
+.pacer-info {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
-  min-height: 215px;
-  padding-top: 12px;
-  justify-content: center;
+  gap: 8px;
   width: 100%;
-}
-
-.orb {
-  position: relative;
-  overflow: hidden;
-  width: 100px;
-  height: 100px;
-  border-radius: 50%;
-  background-color: var(--active-color);
-  color: var(--active-text);
-  box-shadow: 0 0 28px var(--active-color);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.15rem;
-  font-weight: 700;
-  margin-bottom: 24px;
-  user-select: none;
-  transition: transform 0.95s ease-in-out, background-color 0.4s ease, box-shadow 0.4s ease, color 0.3s ease;
-}
-.orb-text { position: relative; z-index: 2; }
-
-.orb-text.is-mantra {
-  font-size: 1.02rem;
-  letter-spacing: 1px;
-}
-.orb.mantra-pulse {
-  filter: brightness(1.18);
-  box-shadow: 0 0 38px var(--active-color), 0 0 12px rgba(255, 255, 255, 0.35);
+  margin-top: 4px;
 }
 
 .meta-badges {
@@ -192,11 +222,10 @@ body.style-solid .symbol-mark { display: none; }
   padding: 4px 12px;
   letter-spacing: 0.2px;
 }
-.stage-badge { display: none; }
 
 .phase-label {
   min-height: 1.4em;
-  margin-top: 8px;
+  margin-top: 4px;
   font-size: 1rem;
   font-weight: 600;
   letter-spacing: 0.02em;
@@ -211,7 +240,7 @@ body.style-solid .symbol-mark { display: none; }
   text-align: center;
   max-width: 560px;
   line-height: 1.45;
-  margin-top: 4px;
+  margin-top: 2px;
   transition: color 0.3s ease;
 }
 
@@ -222,7 +251,7 @@ body.style-solid .symbol-mark { display: none; }
   text-align: center;
   max-width: 560px;
   line-height: 1.5;
-  margin-top: 6px;
+  margin-top: 4px;
   padding-top: 10px;
   border-top: 1px solid color-mix(in srgb, var(--active-color) 35%, #232938);
   transition: color 0.3s ease, border-color 0.3s ease;
@@ -268,6 +297,7 @@ select, input[type="text"] {
   justify-content: center;
   align-items: center;
   gap: 10px;
+  margin-top: 6px;
 }
 
 button.action {

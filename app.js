@@ -55,34 +55,55 @@ const THOUGHT_EXAMPLES = {
   }
 };
 
+// High-contrast rule: textColor white -> symbolColor black; textColor dark -> symbolColor white
 const THEMES = {
-  solid: {
-    earth: { color: "#2e8b57", textColor: "#ffffff", svg: "" },
-    water: { color: "#2b82c9", textColor: "#ffffff", svg: "" },
-    fire: { color: "#d94e3b", textColor: "#ffffff", svg: "" },
-    air: { color: "#e6c229", textColor: "#111111", svg: "" },
-    spirit: { color: "#6c5ce7", textColor: "#ffffff", svg: "" }
+  nature: {
+    earth: {
+      color: "#2e8b57", textColor: "#ffffff", symbolColor: "#000000",
+      // Leaf
+      svg: `<svg viewBox="0 0 100 100"><path d="M20 78 C20 35, 55 18, 82 20 C80 48, 64 80, 20 78 Z" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linejoin="round"/><path d="M20 78 C38 60, 56 42, 76 26" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>`
+    },
+    water: {
+      color: "#2b82c9", textColor: "#ffffff", symbolColor: "#000000",
+      // Waves
+      svg: `<svg viewBox="0 0 100 100"><path d="M12 36 Q31 20 50 36 T88 36" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/><path d="M12 54 Q31 38 50 54 T88 54" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/><path d="M12 72 Q31 56 50 72 T88 72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/></svg>`
+    },
+    fire: {
+      color: "#d94e3b", textColor: "#ffffff", symbolColor: "#000000",
+      // Flame
+      svg: `<svg viewBox="0 0 100 100"><path d="M52 14 C68 34, 80 46, 80 62 A30 30 0 0 1 20 62 C20 48, 30 38, 36 28 C38 40, 46 42, 46 42 C46 30, 50 22, 52 14 Z" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linejoin="round"/><path d="M50 82 C60 82, 65 73, 65 65 C65 56, 56 49, 50 42 C44 49, 35 56, 35 65 C35 73, 40 82, 50 82 Z" fill="currentColor" opacity="0.5"/></svg>`
+    },
+    air: {
+      color: "#e6c229", textColor: "#111111", symbolColor: "#ffffff",
+      // Wind
+      svg: `<svg viewBox="0 0 100 100"><path d="M14 40 H62 A10 10 0 1 0 54 24" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/><path d="M14 56 H76 A11 11 0 1 1 66 74" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/><path d="M22 72 H46" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/></svg>`
+    },
+    spirit: {
+      color: "#6c5ce7", textColor: "#ffffff", symbolColor: "#000000",
+      // Spiral
+      svg: `<svg viewBox="0 0 100 100"><path d="M46 50 A4 4 0 0 1 54 50 A8 8 0 0 1 38 50 A12 12 0 0 1 62 50 A16 16 0 0 1 30 50 A20 20 0 0 1 70 50 A24 24 0 0 1 22 50 A28 28 0 0 1 78 50" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>`
+    }
   },
   tattva: {
     earth: {
-      color: "#e6c229", textColor: "#111111",
-      svg: `<svg width="60" height="60" viewBox="0 0 100 100"><rect x="18" y="18" width="64" height="64" fill="none" stroke="currentColor" stroke-width="7"/></svg>`
+      color: "#e6c229", textColor: "#111111", symbolColor: "#ffffff",
+      svg: `<svg viewBox="0 0 100 100"><rect x="18" y="18" width="64" height="64" fill="none" stroke="currentColor" stroke-width="7"/></svg>`
     },
     water: {
-      color: "#b9c6d4", textColor: "#111111",
-      svg: `<svg width="60" height="60" viewBox="0 0 100 100"><path d="M64 18 A34 34 0 1 0 64 82 A25 25 0 1 1 64 18 Z" fill="currentColor"/></svg>`
+      color: "#b9c6d4", textColor: "#111111", symbolColor: "#ffffff",
+      svg: `<svg viewBox="0 0 100 100"><path d="M64 18 A34 34 0 1 0 64 82 A25 25 0 1 1 64 18 Z" fill="currentColor"/></svg>`
     },
     fire: {
-      color: "#d94e3b", textColor: "#ffffff",
-      svg: `<svg width="62" height="62" viewBox="0 0 100 100"><polygon points="50,14 86,78 14,78" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/></svg>`
+      color: "#d94e3b", textColor: "#ffffff", symbolColor: "#000000",
+      svg: `<svg viewBox="0 0 100 100"><polygon points="50,14 86,78 14,78" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/></svg>`
     },
     air: {
-      color: "#2b82c9", textColor: "#ffffff",
-      svg: `<svg width="60" height="60" viewBox="0 0 100 100"><circle cx="50" cy="50" r="35" fill="none" stroke="currentColor" stroke-width="7"/></svg>`
+      color: "#2b82c9", textColor: "#ffffff", symbolColor: "#000000",
+      svg: `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="35" fill="none" stroke="currentColor" stroke-width="7"/></svg>`
     },
     spirit: {
-      color: "#311f66", textColor: "#ffffff",
-      svg: `<svg width="62" height="62" viewBox="0 0 100 100"><ellipse cx="50" cy="50" rx="26" ry="37" fill="none" stroke="currentColor" stroke-width="7"/></svg>`
+      color: "#311f66", textColor: "#ffffff", symbolColor: "#000000",
+      svg: `<svg viewBox="0 0 100 100"><ellipse cx="50" cy="50" rx="26" ry="37" fill="none" stroke="currentColor" stroke-width="7"/></svg>`
     }
   }
 };
@@ -158,9 +179,6 @@ let sessionElapsedSec = 0;
 let pendingStageIdx = 0;
 let activeStageIdx = 0;
 
-const orb = document.getElementById("orb");
-const orbText = document.getElementById("orbText");
-const orbSymbol = document.getElementById("orbSymbol");
 const startBtn = document.getElementById("startBtn");
 const stopBtn = document.getElementById("stopBtn");
 const restartScriptBtn = document.getElementById("restartScriptBtn");
@@ -193,6 +211,22 @@ const fillExampleBtn = document.getElementById("fillExampleBtn");
 
 function getShortElName(elKey) {
   return ELEMENTS[elKey].name.split(" ")[0];
+}
+
+function getActiveOrbEl() {
+  return document.querySelector(`.el-btn[data-el="${currentElKey}"]`);
+}
+
+function clearAllPacerStates() {
+  document.querySelectorAll(".el-btn").forEach(btn => {
+    btn.classList.remove("is-pacer-active", "mantra-pulse");
+    btn.style.transform = "";
+    const live = btn.querySelector(".orb-live-text");
+    if (live) {
+      live.textContent = "";
+      live.classList.remove("is-mantra");
+    }
+  });
 }
 
 function updateCueDisplay(el) {
@@ -297,13 +331,11 @@ function getTargetGain() {
 }
 
 function getActivePalette() {
-  return practiceMode === "tattva" ? THEMES.tattva : THEMES.solid;
+  return practiceMode === "tattva" ? THEMES.tattva : THEMES.nature;
 }
 
 function applyOrbVisuals() {
-  const isSolid = practiceMode !== "tattva";
   const palette = getActivePalette();
-  document.body.classList.toggle("style-solid", isSolid);
 
   document.querySelectorAll(".el-btn").forEach(btn => {
     const k = btn.getAttribute("data-el");
@@ -311,16 +343,15 @@ function applyOrbVisuals() {
     btn.style.backgroundColor = themeEl.color;
     btn.style.color = themeEl.textColor;
     const mark = btn.querySelector(".symbol-mark");
-    if (mark) mark.innerHTML = themeEl.svg;
+    if (mark) {
+      mark.innerHTML = themeEl.svg;
+      mark.style.color = themeEl.symbolColor;
+    }
   });
 
   const activeTheme = palette[currentElKey];
   document.documentElement.style.setProperty("--active-color", activeTheme.color);
   document.documentElement.style.setProperty("--active-text", activeTheme.textColor);
-  orb.style.backgroundColor = activeTheme.color;
-  orb.style.color = activeTheme.textColor;
-  orb.style.boxShadow = `0 0 28px ${activeTheme.color}`;
-  orbSymbol.innerHTML = activeTheme.svg;
 }
 
 function updateFieldGuide(elKey) {
@@ -334,18 +365,13 @@ function renderActiveElement(elKey, stageInfo = "") {
   document.querySelectorAll(".el-btn").forEach(b => {
     b.classList.toggle("selected", b.getAttribute("data-el") === elKey);
   });
-  if (stageInfo) {
-    stageBadge.textContent = stageInfo;
-    stageBadge.style.display = "inline-block";
-  } else {
-    const preset = PRESETS[currentPresetKey];
-    if (preset && preset.stages.length > 1) {
-      stageBadge.textContent = "Sequence: " + preset.stages.map(s => getShortElName(s.el)).join(" → ");
-      stageBadge.style.display = "inline-block";
-    } else {
-      stageBadge.style.display = "none";
-    }
-  }
+
+  const preset = PRESETS[currentPresetKey] || { stages: [{ el: elKey }] };
+  const totalStages = preset.stages.length;
+  const stageNum = Math.min(activeStageIdx + 1, totalStages);
+  stageBadge.textContent = stageInfo || `Stage ${stageNum}/${totalStages} — ${el.name}`;
+  stageBadge.style.display = "inline-block";
+
   updateCueDisplay(el);
   applyOrbVisuals();
   updateFieldGuide(elKey);
@@ -365,8 +391,8 @@ function selectPreset(presetKey) {
   if (stopBtn) stopBtn.style.display = "none";
   if (restartScriptBtn) restartScriptBtn.style.display = "none";
   if (phaseLabel) phaseLabel.textContent = "";
+  clearAllPacerStates();
   renderActiveElement(preset.stages[0].el);
-  orbText.textContent = getShortElName(preset.stages[0].el);
   checkHighCharge();
   updateEtaBadge();
 }
@@ -579,10 +605,7 @@ function stopSession(completed = false) {
   clearTimeout(timer);
   stopDrone();
   releaseWakeLock();
-  orb.style.transform = "scale(1)";
-  orbText.textContent = completed ? "Done" : getShortElName(currentElKey);
-  orbText.classList.remove("is-mantra");
-  orb.classList.remove("mantra-pulse");
+  clearAllPacerStates();
 
   startBtn.disabled = false;
   if (stopBtn) stopBtn.style.display = "none";
@@ -605,7 +628,7 @@ function stopSession(completed = false) {
   } else {
     activeStageIdx = 0;
     pendingStageIdx = 0;
-    startBtn.textContent = "Start Session";
+    startBtn.textContent = "Restart Session";
     if (restartScriptBtn) restartScriptBtn.style.display = "none";
     if (phaseLabel) phaseLabel.textContent = "Session Complete";
   }
@@ -658,12 +681,15 @@ function startSession() {
     const stage = stages[stageIdx];
     const el = ELEMENTS[stage.el];
     const totalCycles = continuous ? Infinity : (stage.cycles || defaultCycles);
-    const stageLabel = stages.length > 1
-      ? `Stage ${stageIdx + 1}/${stages.length} — ${el.name}`
-      : "";
+    const stageLabel = `Stage ${stageIdx + 1}/${stages.length} — ${el.name}`;
 
+    clearAllPacerStates();
     renderActiveElement(stage.el, stageLabel);
     if (stageIdx > 0) retuneDrone(getElementFreq(stage.el));
+
+    const activeOrb = getActiveOrbEl();
+    const liveTextEl = activeOrb ? activeOrb.querySelector(".orb-live-text") : null;
+    if (activeOrb) activeOrb.classList.add("is-pacer-active");
 
     const note = el.noteBase;
     const phases = [];
@@ -698,7 +724,9 @@ function startSession() {
       const p = phases[pIdx];
       let count = 1;
       const beatMs = getBeatMs();
-      orb.style.transition = `transform ${beatMs}ms ease-in-out, background-color 0.4s ease, box-shadow 0.4s ease, color 0.3s ease`;
+      if (activeOrb) {
+        activeOrb.style.transition = `transform ${beatMs}ms ease-in-out, background-color 0.4s ease, box-shadow 0.4s ease, color 0.3s ease, filter 0.25s ease`;
+      }
       if (phaseLabel) {
         phaseLabel.textContent = continuous
           ? `${p.label} — Cycle ${cycle} (Continuous)`
@@ -716,15 +744,21 @@ function startSession() {
         playDrumPulse();
 
         if (isMantraBeat) {
-          orbText.textContent = el.phoneticDisplay.toUpperCase();
-          orbText.classList.add("is-mantra");
-          orb.classList.add("mantra-pulse");
-          setTimeout(() => orb.classList.remove("mantra-pulse"), Math.min(360, beatMs * 0.45));
+          if (liveTextEl) {
+            liveTextEl.textContent = el.phoneticDisplay.toUpperCase();
+            liveTextEl.classList.add("is-mantra");
+          }
+          if (activeOrb) {
+            activeOrb.classList.add("mantra-pulse");
+            setTimeout(() => activeOrb.classList.remove("mantra-pulse"), Math.min(360, beatMs * 0.45));
+          }
           playMantraChime();
         } else {
-          orbText.textContent = count;
-          orbText.classList.remove("is-mantra");
-          orb.classList.remove("mantra-pulse");
+          if (liveTextEl) {
+            liveTextEl.textContent = count;
+            liveTextEl.classList.remove("is-mantra");
+          }
+          if (activeOrb) activeOrb.classList.remove("mantra-pulse");
           playCountChime();
         }
 
@@ -733,19 +767,21 @@ function startSession() {
           updateEtaBadge(sessionTotalSec - sessionElapsedSec);
         }
 
-        const minScale = 0.85;
-        const maxScale = 1.32;
+        const minScale = 0.88;
+        const maxScale = 1.24;
         const progress = count / p.sec;
-        if (p.type === "inhale") {
-          const s = minScale + (maxScale - minScale) * progress;
-          orb.style.transform = `scale(${s.toFixed(3)})`;
-        } else if (p.type === "hold") {
-          orb.style.transform = `scale(${maxScale})`;
-        } else if (p.type === "exhale") {
-          const s = maxScale - (maxScale - minScale) * progress;
-          orb.style.transform = `scale(${s.toFixed(3)})`;
-        } else if (p.type === "rest") {
-          orb.style.transform = `scale(${minScale})`;
+        if (activeOrb) {
+          if (p.type === "inhale") {
+            const s = minScale + (maxScale - minScale) * progress;
+            activeOrb.style.transform = `scale(${s.toFixed(3)})`;
+          } else if (p.type === "hold") {
+            activeOrb.style.transform = `scale(${maxScale})`;
+          } else if (p.type === "exhale") {
+            const s = maxScale - (maxScale - minScale) * progress;
+            activeOrb.style.transform = `scale(${s.toFixed(3)})`;
+          } else if (p.type === "rest") {
+            activeOrb.style.transform = `scale(${minScale})`;
+          }
         }
 
         if (count >= p.sec) {
@@ -767,10 +803,7 @@ function startSession() {
                   clearTimeout(timer);
                   stopDrone();
                   releaseWakeLock();
-                  orb.style.transform = "scale(1)";
-                  orbText.textContent = getShortElName(nextStage.el);
-                  orbText.classList.remove("is-mantra");
-                  orb.classList.remove("mantra-pulse");
+                  clearAllPacerStates();
                   if (phaseLabel) phaseLabel.textContent = "";
                   startBtn.disabled = false;
                   if (stopBtn) stopBtn.style.display = "none";
@@ -816,7 +849,7 @@ if (restartScriptBtn) {
     if (stopBtn) stopBtn.style.display = "none";
     restartScriptBtn.style.display = "none";
     if (phaseLabel) phaseLabel.textContent = "";
-    orbText.textContent = getShortElName(preset.stages[0].el);
+    clearAllPacerStates();
   });
 }
 

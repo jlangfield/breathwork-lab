@@ -7,14 +7,13 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23181c26' stroke='%236c5ce7' stroke-width='6'/%3E%3Cpath d='M50 50 m-5 0 a5 5 0 1 0 10 0 a10 10 0 1 1 -20 0 a15 15 0 1 0 30 0 a20 20 0 1 1 -40 0 a25 25 0 1 0 50 0' fill='none' stroke='%238b7cf6' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="style.css" />
 </head>
-<body class="style-solid">
+<body>
   <header>
     <h1>Breathwork Magick Lab</h1>
     <p>Choose your practice, adjust audio if needed, check in, and click Start Session.</p>
   </header>
 
   <main class="container">
-
     <!-- Practice Controls & Settings -->
     <section class="panel" id="practiceBox">
       <h2 class="card-title">Practice Settings</h2>
@@ -153,41 +152,63 @@
       </div>
     </section>
 
-    <!-- 5-Element Compass Box -->
-    <section class="panel compass-wrap" id="compassBox" aria-label="Elemental Compass">
-      <h2 class="card-title">Elemental Compass</h2>
-      <div class="compass" aria-hidden="true">
+    <!-- Unified Elemental Compass & Breath Pacer Box -->
+    <section class="panel compass-wrap" id="orbBox" aria-label="Elemental Compass and Breath Pacer">
+      <h2 class="card-title">Elemental Compass &amp; Breath Pacer</h2>
+
+      <div class="compass" id="compass" aria-live="polite">
         <div class="el-btn el-air" data-el="air">
           <div class="symbol-mark"></div>
-          <div class="el-label">AIR</div><span>YAM • G</span>
+          <div class="orb-idle">
+            <div class="el-label">AIR</div>
+            <span class="el-sub">YAM • G</span>
+            <span class="el-mudra">Vayu Mudra</span>
+          </div>
+          <span class="orb-live-text"></span>
         </div>
+
         <div class="el-btn el-water" data-el="water">
           <div class="symbol-mark"></div>
-          <div class="el-label">WATER</div><span>VAM • D</span>
+          <div class="orb-idle">
+            <div class="el-label">WATER</div>
+            <span class="el-sub">VAM • D</span>
+            <span class="el-mudra">Varun Mudra</span>
+          </div>
+          <span class="orb-live-text"></span>
         </div>
+
         <div class="el-btn el-spirit" data-el="spirit">
           <div class="symbol-mark"></div>
-          <div class="el-label">SPIRIT</div><span>HAM • A</span>
+          <div class="orb-idle">
+            <div class="el-label">SPIRIT</div>
+            <span class="el-sub">HAM • A</span>
+            <span class="el-mudra">Akasha Mudra</span>
+          </div>
+          <span class="orb-live-text"></span>
         </div>
+
         <div class="el-btn el-fire" data-el="fire">
           <div class="symbol-mark"></div>
-          <div class="el-label">FIRE</div><span>RAM • E</span>
+          <div class="orb-idle">
+            <div class="el-label">FIRE</div>
+            <span class="el-sub">RAM • E</span>
+            <span class="el-mudra">Agni Mudra</span>
+          </div>
+          <span class="orb-live-text"></span>
         </div>
+
         <div class="el-btn el-earth selected" data-el="earth">
           <div class="symbol-mark"></div>
-          <div class="el-label">EARTH</div><span>LAM • C</span>
+          <div class="orb-idle">
+            <div class="el-label">EARTH</div>
+            <span class="el-sub">LAM • C</span>
+            <span class="el-mudra">Prithvi Mudra</span>
+          </div>
+          <span class="orb-live-text"></span>
         </div>
       </div>
-    </section>
 
-    <!-- Pacer Orb Box -->
-    <section class="panel compass-wrap" id="orbBox" aria-label="Breath Pacer">
-      <h2 class="card-title">Breath Pacer</h2>
-      <div class="pacer-box">
-        <div id="orb" class="orb">
-          <div class="symbol-mark" id="orbSymbol"></div>
-          <span id="orbText" class="orb-text">Earth</span>
-        </div>
+      <div class="pacer-info">
         <div class="meta-badges">
           <span id="stageBadge" class="stage-badge"></span>
           <span id="etaBadge" class="eta-badge">Est. ~2m</span>
@@ -202,7 +223,7 @@
       <div class="btn-row">
         <button id="startBtn" class="btn-start" type="button">Start Session</button>
         <button id="stopBtn" class="btn-stop" type="button" style="display:none;">Stop</button>
-        <button id="restartScriptBtn" class="btn-secondary" type="button" style="display:none;">Restart Script</button>
+        <button id="restartScriptBtn" class="btn-secondary" type="button" style="display:none;">Restart Session</button>
       </div>
     </section>
 
