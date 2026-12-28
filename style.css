@@ -162,16 +162,16 @@ header p { color: var(--muted); font-size: 0.92rem; }
   height: 100% !important;
 }
 
-/* Tighter, sharper resting glow matching the active element */
+/* Clean, tight resting glow directly from --active-color */
 .el-btn.selected .symbol-mark {
   opacity: 1;
-  filter: drop-shadow(0 0 5px var(--active-color)) drop-shadow(0 0 10px color-mix(in srgb, var(--active-color) 65%, transparent));
+  filter: drop-shadow(0 0 4px var(--active-color)) drop-shadow(0 0 8px var(--active-color));
 }
 
-/* Dynamic pulse glow matching the active element */
+/* Slightly wider glow on the mantra pulse, no color-mix */
 .el-btn.mantra-pulse .symbol-mark {
   opacity: 1;
-  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--active-color) 70%, #ffffff)) drop-shadow(0 0 20px var(--active-color)) brightness(1.18);
+  filter: drop-shadow(0 0 10px var(--active-color)) drop-shadow(0 0 18px var(--active-color)) brightness(1.15);
 }
 
 .orb-idle {
