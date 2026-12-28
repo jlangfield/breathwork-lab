@@ -149,14 +149,14 @@ const THEMES = {
   }
 };
 
-// Minimal hand mudra SVGs
+// Minimal hand mudra SVGs + relaxed neutral hand for single-hand mudras
 const MUDRA_SVGS = {
+  neutral: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M30 88 V58 C30 50, 34 45, 34 45"/><path d="M34 45 V24 C34 18, 42 18, 42 24 V48"/><path d="M42 46 V18 C42 12, 50 12, 50 18 V48"/><path d="M50 48 V22 C50 16, 58 16, 58 22 V50"/><path d="M58 50 V32 C58 26, 66 26, 66 32 V62 C66 76, 56 88, 30 88"/><path d="M30 62 C22 56, 20 46, 24 40 C27 36, 32 42, 32 50"/></svg>`,
   earth: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M30 88 V58 C30 50, 34 45, 34 45"/><path d="M34 45 V24 C34 18, 42 18, 42 24 V48"/><path d="M42 46 V18 C42 12, 50 12, 50 18 V48"/><path d="M50 48 V26 C50 20, 58 20, 58 26 V50"/><path d="M58 50 V34 C58 28, 66 28, 66 34 V62 C66 76, 56 88, 30 88"/><path d="M32 62 C38 56, 48 56, 54 46" stroke="currentColor"/><circle cx="54" cy="46" r="6" fill="currentColor" stroke="none"/></svg>`,
   water: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M30 88 V58 C30 50, 34 45, 34 45"/><path d="M34 45 V22 C34 16, 42 16, 42 22 V48"/><path d="M42 46 V16 C42 10, 50 10, 50 16 V48"/><path d="M50 48 V22 C50 16, 58 16, 58 22 V50"/><path d="M58 50 V38 C58 32, 66 32, 66 38 V62 C66 76, 56 88, 30 88"/><path d="M32 62 C44 58, 56 56, 62 48" stroke="currentColor"/><circle cx="62" cy="48" r="6" fill="currentColor" stroke="none"/></svg>`,
   fire: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M30 88 V58 C30 50, 34 45, 34 45"/><path d="M34 45 V22 C34 16, 42 16, 42 22 V48"/><path d="M42 46 V16 C42 10, 50 10, 50 16 V48"/><path d="M58 54 V30 C58 24, 66 24, 66 30 V62 C66 76, 56 88, 30 88"/><path d="M54 50 C54 60, 48 64, 44 58" stroke="currentColor"/><path d="M32 62 C38 62, 48 62, 54 56" stroke="currentColor"/><circle cx="52" cy="58" r="6" fill="currentColor" stroke="none"/></svg>`,
   air: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M30 88 V58 C30 50, 34 45, 34 45"/><path d="M42 46 V16 C42 10, 50 10, 50 16 V48"/><path d="M50 48 V20 C50 14, 58 14, 58 20 V50"/><path d="M58 50 V30 C58 24, 66 24, 66 30 V62 C66 76, 56 88, 30 88"/><path d="M38 46 C38 56, 36 62, 34 58" stroke="currentColor"/><path d="M30 62 C36 60, 42 58, 46 54" stroke="currentColor"/><circle cx="40" cy="56" r="6" fill="currentColor" stroke="none"/></svg>`,
-  spirit: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M30 88 V58 C30 50, 34 45, 34 45"/><path d="M34 45 V22 C34 16, 42 16, 42 22 V48"/><path d="M42 46 V26 C42 20, 50 20, 50 26 V48"/><path d="M50 48 V20 C50 14, 58 14, 58 20 V50"/><path d="M58 50 V30 C58 24, 66 24, 66 30 V62 C66 76, 56 88, 30 88"/><path d="M32 62 C36 54, 42 48, 46 42" stroke="currentColor"/><circle cx="46" cy="42" r="6" fill="currentColor" stroke="none"/></svg>`,
-  neutral: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M30 88 V58 C30 50, 34 45, 34 45"/><path d="M34 45 V24 C34 18, 42 18, 42 24 V48"/><path d="M42 46 V18 C42 12, 50 12, 50 18 V48"/><path d="M50 48 V22 C50 16, 58 16, 58 22 V50"/><path d="M58 50 V32 C58 26, 66 26, 66 32 V62 C66 76, 56 88, 30 88"/><path d="M30 62 C22 56, 20 46, 24 40 C27 36, 32 42, 32 50"/></svg>`
+  spirit: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M30 88 V58 C30 50, 34 45, 34 45"/><path d="M34 45 V22 C34 16, 42 16, 42 22 V48"/><path d="M42 46 V26 C42 20, 50 20, 50 26 V48"/><path d="M50 48 V20 C50 14, 58 14, 58 20 V50"/><path d="M58 50 V30 C58 24, 66 24, 66 30 V62 C66 76, 56 88, 30 88"/><path d="M32 62 C36 54, 42 48, 46 42" stroke="currentColor"/><circle cx="46" cy="42" r="6" fill="currentColor" stroke="none"/></svg>`
 };
 
 const ELEMENTS = {
@@ -240,7 +240,6 @@ const phaseLabel = document.getElementById("phaseLabel");
 const lastDeltaPill = document.getElementById("lastDeltaPill");
 const mudraLeft = document.getElementById("mudraLeft");
 const mudraRight = document.getElementById("mudraRight");
-const mudraCaption = document.getElementById("mudraCaption");
 const combinedCueText = document.getElementById("combinedCueText");
 const moodText = document.getElementById("moodText");
 const stateSelect = document.getElementById("stateSelect");
@@ -321,8 +320,8 @@ function updateCueDisplay(elKey) {
   const neutralSvg = MUDRA_SVGS.neutral;
 
   if (mudraLeft && mudraRight) {
-    mudraLeft.classList.remove("is-hidden", "is-inactive");
-    mudraRight.classList.remove("is-hidden", "is-inactive");
+    mudraLeft.classList.remove("is-inactive");
+    mudraRight.classList.remove("is-inactive");
 
     if (el.hands === "Both Hands") {
       mudraLeft.innerHTML = activeSvg;
