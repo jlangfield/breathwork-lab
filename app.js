@@ -57,7 +57,7 @@ const THOUGHT_EXAMPLES = {
   }
 };
 
-// Transparent orbs with colored symbols and white text
+// Full-color symbols with no orbs and white text
 const THEMES = {
   nature: {
     earth: {
@@ -149,17 +149,12 @@ const THEMES = {
   }
 };
 
-// Minimal hand mudra SVGs (highlighting active finger-to-thumb contact dot)
+// Minimal hand mudra SVGs
 const MUDRA_SVGS = {
-  // Prithvi: Ring finger to thumb (both hands)
   earth: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M30 88 V58 C30 50, 34 45, 34 45"/><path d="M34 45 V24 C34 18, 42 18, 42 24 V48"/><path d="M42 46 V18 C42 12, 50 12, 50 18 V48"/><path d="M50 48 V26 C50 20, 58 20, 58 26 V50"/><path d="M58 50 V34 C58 28, 66 28, 66 34 V62 C66 76, 56 88, 30 88"/><path d="M32 62 C38 56, 48 56, 54 46" stroke="currentColor"/><circle cx="54" cy="46" r="6" fill="currentColor" stroke="none"/></svg>`,
-  // Varun: Pinky finger to thumb (left hand)
   water: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M30 88 V58 C30 50, 34 45, 34 45"/><path d="M34 45 V22 C34 16, 42 16, 42 22 V48"/><path d="M42 46 V16 C42 10, 50 10, 50 16 V48"/><path d="M50 48 V22 C50 16, 58 16, 58 22 V50"/><path d="M58 50 V38 C58 32, 66 32, 66 38 V62 C66 76, 56 88, 30 88"/><path d="M32 62 C44 58, 56 56, 62 48" stroke="currentColor"/><circle cx="62" cy="48" r="6" fill="currentColor" stroke="none"/></svg>`,
-  // Agni: Ring finger folded under thumb (right hand)
   fire: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M30 88 V58 C30 50, 34 45, 34 45"/><path d="M34 45 V22 C34 16, 42 16, 42 22 V48"/><path d="M42 46 V16 C42 10, 50 10, 50 16 V48"/><path d="M58 54 V30 C58 24, 66 24, 66 30 V62 C66 76, 56 88, 30 88"/><path d="M54 50 C54 60, 48 64, 44 58" stroke="currentColor"/><path d="M32 62 C38 62, 48 62, 54 56" stroke="currentColor"/><circle cx="52" cy="58" r="6" fill="currentColor" stroke="none"/></svg>`,
-  // Vayu: Index finger folded under thumb (both hands)
   air: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M30 88 V58 C30 50, 34 45, 34 45"/><path d="M42 46 V16 C42 10, 50 10, 50 16 V48"/><path d="M50 48 V20 C50 14, 58 14, 58 20 V50"/><path d="M58 50 V30 C58 24, 66 24, 66 30 V62 C66 76, 56 88, 30 88"/><path d="M38 46 C38 56, 36 62, 34 58" stroke="currentColor"/><path d="M30 62 C36 60, 42 58, 46 54" stroke="currentColor"/><circle cx="40" cy="56" r="6" fill="currentColor" stroke="none"/></svg>`,
-  // Akasha: Middle finger to thumb (both hands)
   spirit: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M30 88 V58 C30 50, 34 45, 34 45"/><path d="M34 45 V22 C34 16, 42 16, 42 22 V48"/><path d="M42 46 V26 C42 20, 50 20, 50 26 V48"/><path d="M50 48 V20 C50 14, 58 14, 58 20 V50"/><path d="M58 50 V30 C58 24, 66 24, 66 30 V62 C66 76, 56 88, 30 88"/><path d="M32 62 C36 54, 42 48, 46 42" stroke="currentColor"/><circle cx="46" cy="42" r="6" fill="currentColor" stroke="none"/></svg>`
 };
 
@@ -167,8 +162,7 @@ const ELEMENTS = {
   earth: {
     name: "Earth (Prithvi)", noteBase: "C", freqs: { 2: 65.41, 3: 130.81, 4: 261.63 },
     mudra: "Prithvi Mudra", hands: "Both Hands", mantra: "LAM", phoneticDisplay: "Luhm",
-    focus: "Focus: Grounding, slowing racing thoughts, and anchoring attention into the lower body.",
-    breathDisplay: "Draw breath down into your belly, hips, and feet.",
+    combinedCue: "Ring finger to thumb on both hands. Draw breath down into your belly, hips, and feet. Focus on grounding, slowing racing thoughts, and anchoring attention into the lower body.",
     mindfulDisplay: "Mindfulness: Visualize standing at the base of a timeless granite mountain, feet rooted deep into rich soil. Let your shoulders drop and your belly soften. When a thought pulls you away, notice it without judgment and return to the steady bedrock beneath you.",
     tattvaDisplay: "Tattva: Hold the yellow square of Prithvi in mind. Notice heaviness, steadiness, solidity, and grounding support settling through your lower body.",
     witchcraftDisplay: "Witchcraft: Hold the barred downward triangle of Earth. Sense the altar beneath you, salt and stone, rooted protection, and quiet stability.",
@@ -177,8 +171,7 @@ const ELEMENTS = {
   water: {
     name: "Water (Varuna)", noteBase: "D", freqs: { 2: 73.42, 3: 146.83, 4: 293.66 },
     mudra: "Varun Mudra", hands: "Left Hand", mantra: "VAM", phoneticDisplay: "Vuhm",
-    focus: "Focus: Cooling irritability, emotional flow, and softening tension in the left ribcage and jaw.",
-    breathDisplay: "Soften and expand into your left ribcage and flank.",
+    combinedCue: "Pinky to thumb on your left hand. Soften and expand into your left ribcage and flank. Focus on cooling irritability, emotional flow, and softening tension in the left ribcage and jaw.",
     mindfulDisplay: "Mindfulness: Unclench your jaw and let your tongue rest softly. Sense floating weightlessly in a calm, moonlit ocean pool. Let a cool tide rinse away internal rigidity, leaving your left side fluid, receptive, and calm.",
     tattvaDisplay: "Tattva: Hold the silver crescent of Apas/Varuna in mind. Notice coolness, fluidity, contraction giving way to ease, and smooth emotional tides.",
     witchcraftDisplay: "Witchcraft: Hold the downward triangle of Water. Sense a charged chalice or cool tide washing away tension, restoring intuition and flow.",
@@ -187,8 +180,7 @@ const ELEMENTS = {
   fire: {
     name: "Fire (Agni)", noteBase: "E", freqs: { 2: 82.41, 3: 164.81, 4: 329.63 },
     mudra: "Agni Mudra", hands: "Right Hand", mantra: "RAM", phoneticDisplay: "Rahm",
-    focus: "Focus: Building warmth, quiet authority, willpower, and forward momentum.",
-    breathDisplay: "Draw warm breath into your solar plexus and right flank.",
+    combinedCue: "Ring finger folded under thumb on your right hand. Draw warm breath into your solar plexus and right flank. Focus on building warmth, quiet authority, willpower, and forward momentum.",
     mindfulDisplay: "Mindfulness: Sit tall with an open chest. Envision standing beside a golden campfire at twilight, feeling clean warmth radiating against your core. Let a bright spark of courage and calm vitality awaken in your solar plexus.",
     tattvaDisplay: "Tattva: Hold the red upward triangle of Tejas/Agni in mind. Notice crisp warmth, radiant expansion, clarity of will, and quiet vitality in your core.",
     witchcraftDisplay: "Witchcraft: Hold the upward triangle of Fire. Sense a steady candle flame in your solar plexus—focused will, warmth, and protective courage.",
@@ -197,8 +189,7 @@ const ELEMENTS = {
   air: {
     name: "Air (Vayu)", noteBase: "G", freqs: { 2: 98.00, 3: 196.00, 4: 392.00 },
     mudra: "Vayu Mudra", hands: "Both Hands", mantra: "YAM", phoneticDisplay: "Yahm",
-    focus: "Focus: Clearing brain fog, lifting heaviness, and sharpening wide mental perspective.",
-    breathDisplay: "Lift breath smoothly upward through your throat and crown.",
+    combinedCue: "Index finger folded under thumb on both hands. Lift breath smoothly upward through your throat and crown. Focus on clearing brain fog, lifting heaviness, and sharpening wide mental perspective.",
     mindfulDisplay: "Mindfulness: Imagine standing on a high windswept cliff beneath an endless sky. Feel mental clutter drift outward like passing clouds. Whenever a distraction arises, acknowledge it lightly and return to open, luminous air.",
     tattvaDisplay: "Tattva: Hold the blue circle of Vayu in mind. Notice lightness, spacious movement, open perspective, and clean airflow around your chest and mind.",
     witchcraftDisplay: "Witchcraft: Hold the barred upward triangle of Air. Sense rising incense smoke clearing stale energy, bringing sharp focus and open space.",
@@ -207,8 +198,7 @@ const ELEMENTS = {
   spirit: {
     name: "Spirit Wheel (Akasha)", noteBase: "A", freqs: { 2: 110.00, 3: 220.00, 4: 440.00 },
     mudra: "Akasha Mudra", hands: "Both Hands", mantra: "HAM", phoneticDisplay: "Hahm",
-    focus: "Focus: Zero-point stillness, balanced composure, and gathering all four directions into the heart hub.",
-    breathDisplay: "Gather breath evenly from all directions into the center of your chest.",
+    combinedCue: "Middle finger to thumb on both hands. Gather breath evenly from all directions into the center of your chest. Focus on zero-point stillness, balanced composure, and gathering all four directions into the heart hub.",
     mindfulDisplay: "Mindfulness: Imagine resting at the center of a luminous, vast cosmic void where all directional winds sink into quiet. Drop beneath surface mental chatter into the calm, still depths of your chest center.",
     tattvaDisplay: "Tattva: Hold the indigo egg/vesica of Akasha in mind. Notice vast stillness, neutral witness awareness, and quiet equilibrium at your center.",
     witchcraftDisplay: "Witchcraft: Hold the spiral of Spirit at your center. Sense the circle cast around you—all four quarters balanced in calm, sovereign presence.",
@@ -239,8 +229,6 @@ let audioCtx = null;
 let droneVoiceNodes = [];
 let droneGain = null;
 let wakeLockSentinel = null;
-let sessionTotalSec = 0;
-let sessionElapsedSec = 0;
 let pendingStageIdx = 0;
 let activeStageIdx = 0;
 
@@ -248,12 +236,11 @@ const startBtn = document.getElementById("startBtn");
 const stopBtn = document.getElementById("stopBtn");
 const restartScriptBtn = document.getElementById("restartScriptBtn");
 const phaseLabel = document.getElementById("phaseLabel");
-const stageBadge = document.getElementById("stageBadge");
-const etaBadge = document.getElementById("etaBadge");
 const lastDeltaPill = document.getElementById("lastDeltaPill");
-const mudraIcon = document.getElementById("mudraIcon");
+const mudraLeft = document.getElementById("mudraLeft");
+const mudraRight = document.getElementById("mudraRight");
 const mudraCaption = document.getElementById("mudraCaption");
-const breathText = document.getElementById("breathText");
+const combinedCueText = document.getElementById("combinedCueText");
 const moodText = document.getElementById("moodText");
 const stateSelect = document.getElementById("stateSelect");
 const practiceStyleSelect = document.getElementById("practiceStyleSelect");
@@ -304,6 +291,13 @@ function getShortElName(elKey) {
   return ELEMENTS[elKey].name.split(" ")[0];
 }
 
+function getStageText(elKey) {
+  const preset = PRESETS[currentPresetKey] || { stages: [{ el: elKey }] };
+  const totalStages = preset.stages.length;
+  const stageNum = Math.min(activeStageIdx + 1, totalStages);
+  return `Stage ${stageNum}/${totalStages} — ${ELEMENTS[elKey].name}`;
+}
+
 function getActiveOrbEl() {
   return document.querySelector(`.el-btn[data-el="${currentElKey}"]`);
 }
@@ -322,9 +316,29 @@ function clearAllPacerStates() {
 
 function updateCueDisplay(elKey) {
   const el = ELEMENTS[elKey];
-  if (mudraIcon) mudraIcon.innerHTML = MUDRA_SVGS[elKey] || "";
+  const svg = MUDRA_SVGS[elKey] || "";
+
+  if (mudraLeft && mudraRight) {
+    if (el.hands === "Both Hands") {
+      mudraLeft.innerHTML = svg;
+      mudraRight.innerHTML = svg;
+      mudraLeft.classList.remove("is-hidden");
+      mudraRight.classList.remove("is-hidden");
+    } else if (el.hands === "Left Hand") {
+      mudraLeft.innerHTML = svg;
+      mudraRight.innerHTML = "";
+      mudraLeft.classList.remove("is-hidden");
+      mudraRight.classList.add("is-hidden");
+    } else {
+      mudraLeft.innerHTML = "";
+      mudraRight.innerHTML = svg;
+      mudraLeft.classList.add("is-hidden");
+      mudraRight.classList.remove("is-hidden");
+    }
+  }
+
   if (mudraCaption) mudraCaption.textContent = `${el.mudra} — ${el.hands}`;
-  if (breathText) breathText.textContent = el.breathDisplay;
+  if (combinedCueText) combinedCueText.textContent = el.combinedCue;
 
   if (practiceMode === "mindful") {
     moodText.textContent = el.mindfulDisplay;
@@ -363,37 +377,8 @@ if (fillExampleBtn) {
   });
 }
 
-function formatClock(sec) {
-  const s = Math.max(0, Math.round(sec));
-  const m = Math.floor(s / 60);
-  const rem = s % 60;
-  return `${m}:${String(rem).padStart(2, "0")}`;
-}
-
 function getBeatSec() { return 1; }
 function isContinuousMode() { return cyclesSelect.value === "continuous"; }
-
-function computeEstimatedTotalSec() {
-  if (isContinuousMode()) return null;
-  const preset = PRESETS[currentPresetKey] || { stages: [{ el: currentElKey }] };
-  const ratio = RATIOS[ratioSelect.value];
-  const defaultCycles = Number(cyclesSelect.value);
-  const cycleSec = (ratio.inhale + ratio.hold + ratio.exhale + ratio.rest) * getBeatSec();
-  const totalCycles = preset.stages.reduce((sum, st) => sum + (st.cycles || defaultCycles), 0);
-  return Math.round(totalCycles * cycleSec);
-}
-
-function updateEtaBadge(remainingSec = null) {
-  if (isContinuousMode()) {
-    etaBadge.textContent = "Continuous";
-    return;
-  }
-  if (running && remainingSec !== null) {
-    etaBadge.textContent = `${formatClock(remainingSec)} left`;
-  } else {
-    etaBadge.textContent = `Est. ${formatClock(computeEstimatedTotalSec())}`;
-  }
-}
 
 async function requestWakeLock() {
   try {
@@ -454,26 +439,18 @@ function applyOrbVisuals() {
   document.documentElement.style.setProperty("--active-text", "#ffffff");
 }
 
-function updateFieldGuide(elKey) {
-  document.getElementById("guideFocus").textContent = ELEMENTS[elKey].focus;
-}
-
-function renderActiveElement(elKey, stageInfo = "") {
+function renderActiveElement(elKey, showStageText = true) {
   currentElKey = elKey;
-  const el = ELEMENTS[elKey];
   document.querySelectorAll(".el-btn").forEach(b => {
     b.classList.toggle("selected", b.getAttribute("data-el") === elKey);
   });
 
-  const preset = PRESETS[currentPresetKey] || { stages: [{ el: elKey }] };
-  const totalStages = preset.stages.length;
-  const stageNum = Math.min(activeStageIdx + 1, totalStages);
-  stageBadge.textContent = stageInfo || `Stage ${stageNum}/${totalStages} — ${el.name}`;
-  stageBadge.style.display = "inline-block";
+  if (showStageText && !running && phaseLabel) {
+    phaseLabel.textContent = getStageText(elKey);
+  }
 
   updateCueDisplay(elKey);
   applyOrbVisuals();
-  updateFieldGuide(elKey);
 }
 
 function selectPreset(presetKey) {
@@ -489,11 +466,9 @@ function selectPreset(presetKey) {
   startBtn.disabled = false;
   if (stopBtn) stopBtn.style.display = "none";
   if (restartScriptBtn) restartScriptBtn.style.display = "none";
-  if (phaseLabel) phaseLabel.textContent = "Ready";
   clearAllPacerStates();
-  renderActiveElement(preset.stages[0].el);
+  renderActiveElement(preset.stages[0].el, true);
   checkHighCharge();
-  updateEtaBadge();
 }
 
 document.querySelectorAll(".el-btn").forEach(btn => {
@@ -512,17 +487,9 @@ if (practiceStyleSelect) {
     practiceMode = practiceStyleSelect.value;
     applyOrbVisuals();
     updateCueDisplay(currentElKey);
-    if (!running) updateEtaBadge();
   });
 }
-ratioSelect.addEventListener("change", () => {
-  updateFieldGuide(currentElKey);
-  if (!running) updateEtaBadge();
-});
-methodSelect.addEventListener("change", () => { updateFieldGuide(currentElKey); });
-cyclesSelect.addEventListener("change", () => { if (!running) updateEtaBadge(); });
 octaveSelect.addEventListener("change", () => {
-  updateFieldGuide(currentElKey);
   if (running && audioCtx) retuneDrone(getElementFreq(currentElKey));
 });
 
@@ -727,7 +694,7 @@ function stopSession(completed = false) {
       startBtn.textContent = "Start Session";
       if (restartScriptBtn) restartScriptBtn.style.display = "none";
     }
-    if (phaseLabel) phaseLabel.textContent = "Ready";
+    if (phaseLabel) phaseLabel.textContent = getStageText(currentElKey);
   } else {
     activeStageIdx = 0;
     pendingStageIdx = 0;
@@ -736,7 +703,6 @@ function stopSession(completed = false) {
     if (phaseLabel) phaseLabel.textContent = "Session Complete";
   }
 
-  updateEtaBadge();
   if (completed) {
     afterSlider.value = Math.max(0, Number(beforeSlider.value) - 2);
     afterVal.textContent = afterSlider.value;
@@ -769,9 +735,6 @@ function startSession() {
   }
 
   running = true;
-  sessionTotalSec = computeEstimatedTotalSec();
-  sessionElapsedSec = 0;
-  updateEtaBadge(sessionTotalSec);
   requestWakeLock();
   startDrone(getElementFreq(stages[stageIdx].el));
 
@@ -783,10 +746,9 @@ function startSession() {
     const stage = stages[stageIdx];
     const el = ELEMENTS[stage.el];
     const totalCycles = continuous ? Infinity : (stage.cycles || defaultCycles);
-    const stageLabel = `Stage ${stageIdx + 1}/${stages.length} — ${el.name}`;
 
     clearAllPacerStates();
-    renderActiveElement(stage.el, stageLabel);
+    renderActiveElement(stage.el, false);
     if (stageIdx > 0) retuneDrone(getElementFreq(stage.el));
 
     const activeOrb = getActiveOrbEl();
@@ -794,7 +756,7 @@ function startSession() {
     if (activeOrb) activeOrb.classList.add("is-pacer-active");
 
     const note = el.noteBase;
-    const chantWord = el.phoneticDisplay; // "Luhm", "Vuhm", "Rahm", "Yahm", "Hahm"
+    const chantWord = el.phoneticDisplay;
     const hasHold = ratio.hold > 0;
     const phases = [];
     if (ratio.inhale) {
@@ -828,7 +790,7 @@ function startSession() {
       let count = 1;
       const beatMs = getBeatMs();
       if (activeOrb) {
-        activeOrb.style.transition = `transform ${beatMs}ms ease-in-out, box-shadow 0.3s ease, border-color 0.25s ease, color 0.3s ease, filter 0.25s ease`;
+        activeOrb.style.transition = `transform ${beatMs}ms ease-in-out, color 0.3s ease, filter 0.25s ease`;
       }
       if (phaseLabel) {
         phaseLabel.textContent = continuous
@@ -865,11 +827,6 @@ function startSession() {
           playCountChime();
         }
 
-        if (!continuous && sessionTotalSec !== null) {
-          sessionElapsedSec += beatMs / 1000;
-          updateEtaBadge(sessionTotalSec - sessionElapsedSec);
-        }
-
         const minScale = 0.88;
         const maxScale = 1.24;
         const progress = count / p.sec;
@@ -899,7 +856,6 @@ function startSession() {
               } else {
                 timer = setTimeout(() => {
                   const nextStage = stages[stageIdx];
-                  const nextEl = ELEMENTS[nextStage.el];
                   pendingStageIdx = stageIdx;
                   activeStageIdx = stageIdx;
                   running = false;
@@ -907,16 +863,11 @@ function startSession() {
                   stopDrone();
                   releaseWakeLock();
                   clearAllPacerStates();
-                  if (phaseLabel) phaseLabel.textContent = "Ready";
                   startBtn.disabled = false;
                   if (stopBtn) stopBtn.style.display = "none";
                   if (restartScriptBtn) restartScriptBtn.style.display = "inline-block";
-                  renderActiveElement(
-                    nextStage.el,
-                    `Stage ${stageIdx + 1}/${stages.length} — ${nextEl.name}`
-                  );
+                  renderActiveElement(nextStage.el, true);
                   startBtn.textContent = `Start ${getShortElName(nextStage.el)}`;
-                  updateEtaBadge();
                 }, beatMs);
               }
               return;
@@ -946,12 +897,11 @@ if (restartScriptBtn) {
     pendingStageIdx = 0;
     activeStageIdx = 0;
     const preset = PRESETS[currentPresetKey] || { stages: [{ el: currentElKey }] };
-    renderActiveElement(preset.stages[0].el);
+    renderActiveElement(preset.stages[0].el, true);
     startBtn.textContent = "Start Session";
     startBtn.disabled = false;
     if (stopBtn) stopBtn.style.display = "none";
     restartScriptBtn.style.display = "none";
-    if (phaseLabel) phaseLabel.textContent = "Ready";
     clearAllPacerStates();
   });
 }

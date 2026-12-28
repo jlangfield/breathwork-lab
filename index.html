@@ -170,75 +170,48 @@
       <div class="compass" id="compass" aria-live="polite">
         <button type="button" class="el-btn el-air" data-el="air">
           <div class="symbol-mark"></div>
-          <div class="orb-idle">
-            <div class="el-label">AIR</div>
-            <span class="el-sub">YAM • G</span>
-            <span class="el-mudra">Vayu</span>
-          </div>
+          <div class="orb-idle"><span class="el-label">AIR</span></div>
           <span class="orb-live-text"></span>
         </button>
 
         <button type="button" class="el-btn el-water" data-el="water">
           <div class="symbol-mark"></div>
-          <div class="orb-idle">
-            <div class="el-label">WATER</div>
-            <span class="el-sub">VAM • D</span>
-            <span class="el-mudra">Varun</span>
-          </div>
+          <div class="orb-idle"><span class="el-label">WATER</span></div>
           <span class="orb-live-text"></span>
         </button>
 
         <button type="button" class="el-btn el-spirit" data-el="spirit">
           <div class="symbol-mark"></div>
-          <div class="orb-idle">
-            <div class="el-label">SPIRIT</div>
-            <span class="el-sub">HAM • A</span>
-            <span class="el-mudra">Akasha</span>
-          </div>
+          <div class="orb-idle"><span class="el-label">SPIRIT</span></div>
           <span class="orb-live-text"></span>
         </button>
 
         <button type="button" class="el-btn el-fire" data-el="fire">
           <div class="symbol-mark"></div>
-          <div class="orb-idle">
-            <div class="el-label">FIRE</div>
-            <span class="el-sub">RAM • E</span>
-            <span class="el-mudra">Agni</span>
-          </div>
+          <div class="orb-idle"><span class="el-label">FIRE</span></div>
           <span class="orb-live-text"></span>
         </button>
 
         <button type="button" class="el-btn el-earth selected" data-el="earth">
           <div class="symbol-mark"></div>
-          <div class="orb-idle">
-            <div class="el-label">EARTH</div>
-            <span class="el-sub">LAM • C</span>
-            <span class="el-mudra">Prithvi</span>
-          </div>
+          <div class="orb-idle"><span class="el-label">EARTH</span></div>
           <span class="orb-live-text"></span>
         </button>
       </div>
 
       <div class="pacer-info">
+        <div id="phaseLabel" class="phase-label">Stage 1/1 — Earth (Prithvi)</div>
 
-        <div id="phaseLabel" class="phase-label">Ready</div>
-
-        <!-- Centered Element-Colored Hand Mudra Graphic + Label + Breath Direction -->
-        <div class="mudra-stack">
-          <div class="mudra-icon" id="mudraIcon" aria-hidden="true"></div>
-          <div class="mudra-caption" id="mudraCaption">Prithvi Mudra — Both Hands</div>
-          <p class="breath-text" id="breathText">Draw breath down into your belly, hips, and feet.</p>
+        <div class="mudra-flank">
+          <div class="mudra-icon mudra-left" id="mudraLeft" aria-hidden="true"></div>
+          <div class="mudra-center">
+            <div class="mudra-caption" id="mudraCaption">Prithvi Mudra — Both Hands</div>
+            <p class="combined-cue" id="combinedCueText">Ring finger to thumb on both hands. Draw breath down into your belly, hips, and feet. Focus on grounding, slowing racing thoughts, and anchoring attention into the lower body.</p>
+          </div>
+          <div class="mudra-icon mudra-right" id="mudraRight" aria-hidden="true"></div>
         </div>
-
-        <p class="guide-focus" id="guideFocus">Focus: Grounding, slowing racing thoughts, and anchoring attention into the lower body.</p>
 
         <p class="mood-text" id="moodText" style="display: none;"></p>
-
-                <div class="meta-badges">
-          <span id="stageBadge" class="stage-badge"></span>
-          <span id="etaBadge" class="eta-badge">Est. ~2m</span>
-        </div>
-        
       </div>
 
       <div class="btn-row">
