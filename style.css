@@ -171,7 +171,7 @@ header p { color: var(--muted); font-size: 0.92rem; }
 
 .el-btn.mantra-pulse .symbol-mark {
   opacity: 1;
-  filter: drop-shadow(0 0 10px var(--active-light)) drop-shadow(0 0 20px var(--active-color)) brightness(1.18);
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--active-color) 70%, #ffffff)) drop-shadow(0 0 20px var(--active-color)) brightness(1.18);
 }
 
 .orb-idle {
