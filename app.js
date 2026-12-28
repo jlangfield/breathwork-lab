@@ -155,14 +155,15 @@ const MUDRA_SVGS = {
   water: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M30 88 V58 C30 50, 34 45, 34 45"/><path d="M34 45 V22 C34 16, 42 16, 42 22 V48"/><path d="M42 46 V16 C42 10, 50 10, 50 16 V48"/><path d="M50 48 V22 C50 16, 58 16, 58 22 V50"/><path d="M58 50 V38 C58 32, 66 32, 66 38 V62 C66 76, 56 88, 30 88"/><path d="M32 62 C44 58, 56 56, 62 48" stroke="currentColor"/><circle cx="62" cy="48" r="6" fill="currentColor" stroke="none"/></svg>`,
   fire: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M30 88 V58 C30 50, 34 45, 34 45"/><path d="M34 45 V22 C34 16, 42 16, 42 22 V48"/><path d="M42 46 V16 C42 10, 50 10, 50 16 V48"/><path d="M58 54 V30 C58 24, 66 24, 66 30 V62 C66 76, 56 88, 30 88"/><path d="M54 50 C54 60, 48 64, 44 58" stroke="currentColor"/><path d="M32 62 C38 62, 48 62, 54 56" stroke="currentColor"/><circle cx="52" cy="58" r="6" fill="currentColor" stroke="none"/></svg>`,
   air: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M30 88 V58 C30 50, 34 45, 34 45"/><path d="M42 46 V16 C42 10, 50 10, 50 16 V48"/><path d="M50 48 V20 C50 14, 58 14, 58 20 V50"/><path d="M58 50 V30 C58 24, 66 24, 66 30 V62 C66 76, 56 88, 30 88"/><path d="M38 46 C38 56, 36 62, 34 58" stroke="currentColor"/><path d="M30 62 C36 60, 42 58, 46 54" stroke="currentColor"/><circle cx="40" cy="56" r="6" fill="currentColor" stroke="none"/></svg>`,
-  spirit: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M30 88 V58 C30 50, 34 45, 34 45"/><path d="M34 45 V22 C34 16, 42 16, 42 22 V48"/><path d="M42 46 V26 C42 20, 50 20, 50 26 V48"/><path d="M50 48 V20 C50 14, 58 14, 58 20 V50"/><path d="M58 50 V30 C58 24, 66 24, 66 30 V62 C66 76, 56 88, 30 88"/><path d="M32 62 C36 54, 42 48, 46 42" stroke="currentColor"/><circle cx="46" cy="42" r="6" fill="currentColor" stroke="none"/></svg>`
+  spirit: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M30 88 V58 C30 50, 34 45, 34 45"/><path d="M34 45 V22 C34 16, 42 16, 42 22 V48"/><path d="M42 46 V26 C42 20, 50 20, 50 26 V48"/><path d="M50 48 V20 C50 14, 58 14, 58 20 V50"/><path d="M58 50 V30 C58 24, 66 24, 66 30 V62 C66 76, 56 88, 30 88"/><path d="M32 62 C36 54, 42 48, 46 42" stroke="currentColor"/><circle cx="46" cy="42" r="6" fill="currentColor" stroke="none"/></svg>`,
+  neutral: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M30 88 V58 C30 50, 34 45, 34 45"/><path d="M34 45 V24 C34 18, 42 18, 42 24 V48"/><path d="M42 46 V18 C42 12, 50 12, 50 18 V48"/><path d="M50 48 V22 C50 16, 58 16, 58 22 V50"/><path d="M58 50 V32 C58 26, 66 26, 66 32 V62 C66 76, 56 88, 30 88"/><path d="M30 62 C22 56, 20 46, 24 40 C27 36, 32 42, 32 50"/></svg>`
 };
 
 const ELEMENTS = {
   earth: {
     name: "Earth (Prithvi)", noteBase: "C", freqs: { 2: 65.41, 3: 130.81, 4: 261.63 },
     mudra: "Prithvi Mudra", hands: "Both Hands", mantra: "LAM", phoneticDisplay: "Luhm",
-    combinedCue: "Ring finger to thumb on both hands. Draw breath down into your belly, hips, and feet. Focus on grounding, slowing racing thoughts, and anchoring attention into the lower body.",
+    combinedCue: "Prithvi Mudra: Ring finger to thumb on both hands. Draw breath down into your belly, hips, and feet. Focus on grounding, slowing racing thoughts, and anchoring attention into the lower body.",
     mindfulDisplay: "Mindfulness: Visualize standing at the base of a timeless granite mountain, feet rooted deep into rich soil. Let your shoulders drop and your belly soften. When a thought pulls you away, notice it without judgment and return to the steady bedrock beneath you.",
     tattvaDisplay: "Tattva: Hold the yellow square of Prithvi in mind. Notice heaviness, steadiness, solidity, and grounding support settling through your lower body.",
     witchcraftDisplay: "Witchcraft: Hold the barred downward triangle of Earth. Sense the altar beneath you, salt and stone, rooted protection, and quiet stability.",
@@ -171,7 +172,7 @@ const ELEMENTS = {
   water: {
     name: "Water (Varuna)", noteBase: "D", freqs: { 2: 73.42, 3: 146.83, 4: 293.66 },
     mudra: "Varun Mudra", hands: "Left Hand", mantra: "VAM", phoneticDisplay: "Vuhm",
-    combinedCue: "Pinky to thumb on your left hand. Soften and expand into your left ribcage and flank. Focus on cooling irritability, emotional flow, and softening tension in the left ribcage and jaw.",
+    combinedCue: "Varun Mudra: Pinky to thumb on your left hand. Soften and expand into your left ribcage and flank. Focus on cooling irritability, emotional flow, and softening tension in the left ribcage and jaw.",
     mindfulDisplay: "Mindfulness: Unclench your jaw and let your tongue rest softly. Sense floating weightlessly in a calm, moonlit ocean pool. Let a cool tide rinse away internal rigidity, leaving your left side fluid, receptive, and calm.",
     tattvaDisplay: "Tattva: Hold the silver crescent of Apas/Varuna in mind. Notice coolness, fluidity, contraction giving way to ease, and smooth emotional tides.",
     witchcraftDisplay: "Witchcraft: Hold the downward triangle of Water. Sense a charged chalice or cool tide washing away tension, restoring intuition and flow.",
@@ -180,7 +181,7 @@ const ELEMENTS = {
   fire: {
     name: "Fire (Agni)", noteBase: "E", freqs: { 2: 82.41, 3: 164.81, 4: 329.63 },
     mudra: "Agni Mudra", hands: "Right Hand", mantra: "RAM", phoneticDisplay: "Rahm",
-    combinedCue: "Ring finger folded under thumb on your right hand. Draw warm breath into your solar plexus and right flank. Focus on building warmth, quiet authority, willpower, and forward momentum.",
+    combinedCue: "Agni Mudra: Ring finger folded under thumb on your right hand. Draw warm breath into your solar plexus and right flank. Focus on building warmth, quiet authority, willpower, and forward momentum.",
     mindfulDisplay: "Mindfulness: Sit tall with an open chest. Envision standing beside a golden campfire at twilight, feeling clean warmth radiating against your core. Let a bright spark of courage and calm vitality awaken in your solar plexus.",
     tattvaDisplay: "Tattva: Hold the red upward triangle of Tejas/Agni in mind. Notice crisp warmth, radiant expansion, clarity of will, and quiet vitality in your core.",
     witchcraftDisplay: "Witchcraft: Hold the upward triangle of Fire. Sense a steady candle flame in your solar plexus—focused will, warmth, and protective courage.",
@@ -189,7 +190,7 @@ const ELEMENTS = {
   air: {
     name: "Air (Vayu)", noteBase: "G", freqs: { 2: 98.00, 3: 196.00, 4: 392.00 },
     mudra: "Vayu Mudra", hands: "Both Hands", mantra: "YAM", phoneticDisplay: "Yahm",
-    combinedCue: "Index finger folded under thumb on both hands. Lift breath smoothly upward through your throat and crown. Focus on clearing brain fog, lifting heaviness, and sharpening wide mental perspective.",
+    combinedCue: "Vayu Mudra: Index finger folded under thumb on both hands. Lift breath smoothly upward through your throat and crown. Focus on clearing brain fog, lifting heaviness, and sharpening wide mental perspective.",
     mindfulDisplay: "Mindfulness: Imagine standing on a high windswept cliff beneath an endless sky. Feel mental clutter drift outward like passing clouds. Whenever a distraction arises, acknowledge it lightly and return to open, luminous air.",
     tattvaDisplay: "Tattva: Hold the blue circle of Vayu in mind. Notice lightness, spacious movement, open perspective, and clean airflow around your chest and mind.",
     witchcraftDisplay: "Witchcraft: Hold the barred upward triangle of Air. Sense rising incense smoke clearing stale energy, bringing sharp focus and open space.",
@@ -198,7 +199,7 @@ const ELEMENTS = {
   spirit: {
     name: "Spirit Wheel (Akasha)", noteBase: "A", freqs: { 2: 110.00, 3: 220.00, 4: 440.00 },
     mudra: "Akasha Mudra", hands: "Both Hands", mantra: "HAM", phoneticDisplay: "Hahm",
-    combinedCue: "Middle finger to thumb on both hands. Gather breath evenly from all directions into the center of your chest. Focus on zero-point stillness, balanced composure, and gathering all four directions into the heart hub.",
+    combinedCue: "Akasha Mudra: Middle finger to thumb on both hands. Gather breath evenly from all directions into the center of your chest. Focus on zero-point stillness, balanced composure, and gathering all four directions into the heart hub.",
     mindfulDisplay: "Mindfulness: Imagine resting at the center of a luminous, vast cosmic void where all directional winds sink into quiet. Drop beneath surface mental chatter into the calm, still depths of your chest center.",
     tattvaDisplay: "Tattva: Hold the indigo egg/vesica of Akasha in mind. Notice vast stillness, neutral witness awareness, and quiet equilibrium at your center.",
     witchcraftDisplay: "Witchcraft: Hold the spiral of Spirit at your center. Sense the circle cast around you—all four quarters balanced in calm, sovereign presence.",
@@ -316,28 +317,27 @@ function clearAllPacerStates() {
 
 function updateCueDisplay(elKey) {
   const el = ELEMENTS[elKey];
-  const svg = MUDRA_SVGS[elKey] || "";
+  const activeSvg = MUDRA_SVGS[elKey] || "";
+  const neutralSvg = MUDRA_SVGS.neutral;
 
   if (mudraLeft && mudraRight) {
+    mudraLeft.classList.remove("is-hidden", "is-inactive");
+    mudraRight.classList.remove("is-hidden", "is-inactive");
+
     if (el.hands === "Both Hands") {
-      mudraLeft.innerHTML = svg;
-      mudraRight.innerHTML = svg;
-      mudraLeft.classList.remove("is-hidden");
-      mudraRight.classList.remove("is-hidden");
+      mudraLeft.innerHTML = activeSvg;
+      mudraRight.innerHTML = activeSvg;
     } else if (el.hands === "Left Hand") {
-      mudraLeft.innerHTML = svg;
-      mudraRight.innerHTML = "";
-      mudraLeft.classList.remove("is-hidden");
-      mudraRight.classList.add("is-hidden");
+      mudraLeft.innerHTML = activeSvg;
+      mudraRight.innerHTML = neutralSvg;
+      mudraRight.classList.add("is-inactive");
     } else {
-      mudraLeft.innerHTML = "";
-      mudraRight.innerHTML = svg;
-      mudraLeft.classList.add("is-hidden");
-      mudraRight.classList.remove("is-hidden");
+      mudraLeft.innerHTML = neutralSvg;
+      mudraLeft.classList.add("is-inactive");
+      mudraRight.innerHTML = activeSvg;
     }
   }
 
-  if (mudraCaption) mudraCaption.textContent = `${el.mudra} — ${el.hands}`;
   if (combinedCueText) combinedCueText.textContent = el.combinedCue;
 
   if (practiceMode === "mindful") {

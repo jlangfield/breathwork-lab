@@ -163,15 +163,15 @@ header p { color: var(--muted); font-size: 0.92rem; }
   height: 100% !important;
 }
 
-/* Active symbol glows using the lighter --active-light tone */
+/* Tighter, sharper resting glow so symbol lines stay crisp */
 .el-btn.selected .symbol-mark {
   opacity: 1;
-  filter: drop-shadow(0 0 12px var(--active-light)) drop-shadow(0 0 24px var(--active-color));
+  filter: drop-shadow(0 0 5px var(--active-color)) drop-shadow(0 0 10px color-mix(in srgb, var(--active-color) 65%, transparent));
 }
 
 .el-btn.mantra-pulse .symbol-mark {
   opacity: 1;
-  filter: drop-shadow(0 0 18px var(--active-light)) drop-shadow(0 0 36px var(--active-color)) brightness(1.22);
+  filter: drop-shadow(0 0 10px var(--active-light)) drop-shadow(0 0 20px var(--active-color)) brightness(1.18);
 }
 
 .orb-idle {
@@ -264,8 +264,10 @@ header p { color: var(--muted); font-size: 0.92rem; }
   transform: scaleX(-1);
 }
 
-.mudra-icon.is-hidden {
-  display: none;
+/* Dimmed inactive hand keeps the paragraph perfectly centered */
+.mudra-icon.is-inactive {
+  opacity: 0.24;
+  color: var(--muted);
 }
 
 .mudra-center {
