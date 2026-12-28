@@ -5,7 +5,6 @@
   --muted: #9aa3b2;
   --border: #262c3a;
   --active-color: #2e8b57;
-  --active-light: color-mix(in srgb, var(--active-color) 70%, #ffffff);
   --active-text: #ffffff;
 }
 
@@ -163,15 +162,16 @@ header p { color: var(--muted); font-size: 0.92rem; }
   height: 100% !important;
 }
 
-/* Tighter, sharper resting glow so symbol lines stay crisp */
+/* Tighter, sharper resting glow matching the active element */
 .el-btn.selected .symbol-mark {
   opacity: 1;
   filter: drop-shadow(0 0 5px var(--active-color)) drop-shadow(0 0 10px color-mix(in srgb, var(--active-color) 65%, transparent));
 }
 
+/* Dynamic pulse glow matching the active element */
 .el-btn.mantra-pulse .symbol-mark {
   opacity: 1;
-  filter: drop-shadow(0 0 10px var(--active-light)) drop-shadow(0 0 20px var(--active-color)) brightness(1.18);
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--active-color) 70%, #ffffff)) drop-shadow(0 0 20px var(--active-color)) brightness(1.18);
 }
 
 .orb-idle {
@@ -229,12 +229,12 @@ header p { color: var(--muted); font-size: 0.92rem; }
   font-size: 1.12rem;
   font-weight: 700;
   letter-spacing: 0.02em;
-  color: var(--active-light);
+  color: color-mix(in srgb, var(--active-color) 70%, #ffffff);
   text-align: center;
   transition: color 0.3s ease;
 }
 
-/* Flanked Mudra Hands + Combined Paragraph (no horizontal borders) */
+/* Flanked Mudra Hands + Combined Paragraph */
 .mudra-flank {
   display: flex;
   align-items: center;
@@ -251,8 +251,8 @@ header p { color: var(--muted); font-size: 0.92rem; }
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--active-light);
-  transition: color 0.3s ease;
+  color: color-mix(in srgb, var(--active-color) 70%, #ffffff);
+  transition: color 0.3s ease, opacity 0.25s ease;
 }
 
 .mudra-icon svg {
@@ -264,7 +264,7 @@ header p { color: var(--muted); font-size: 0.92rem; }
   transform: scaleX(-1);
 }
 
-/* Dimmed inactive hand keeps the paragraph perfectly centered */
+/* Dimmed inactive hand keeps the paragraph centered */
 .mudra-icon.is-inactive {
   opacity: 0.24;
   color: var(--muted);
@@ -278,14 +278,6 @@ header p { color: var(--muted); font-size: 0.92rem; }
   align-items: center;
   gap: 6px;
   text-align: center;
-}
-
-.mudra-caption {
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: var(--active-light);
-  letter-spacing: 0.2px;
-  transition: color 0.3s ease;
 }
 
 .combined-cue {
@@ -449,7 +441,7 @@ footer {
 }
 
 .footer-note a {
-  color: var(--active-light);
+  color: color-mix(in srgb, var(--active-color) 70%, #ffffff);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
