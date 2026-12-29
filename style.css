@@ -144,7 +144,7 @@ header p { color: var(--muted); font-size: 0.92rem; }
 .el-btn:hover { filter: brightness(1.15); }
 .el-btn.selected { z-index: 5; }
 
-/* Slightly softer inactive symbols so the active one pops */
+/* Full-color, full-size symbols with no orb background or border */
 .symbol-mark {
   position: absolute;
   inset: 0;
@@ -157,7 +157,12 @@ header p { color: var(--muted); font-size: 0.92rem; }
   transition: opacity 0.25s ease, filter 0.25s ease;
 }
 
-/* Single tight halo — keeps thin lines like the pentagram razor sharp */
+.symbol-mark svg {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Single tight halo keeps thin lines like the pentagram sharp */
 .el-btn.selected .symbol-mark {
   opacity: 1;
   filter: drop-shadow(0 0 2px var(--active-color));

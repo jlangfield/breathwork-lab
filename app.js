@@ -149,8 +149,8 @@ const THEMES = {
   }
 };
 
+// Detailed hand mudra SVGs based on your 5 reference images + neutral inactive hand
 const MUDRA_SVGS = {
-  // Neutral relaxed open hand (dimmed on the inactive side for single-hand mudras)
   neutral: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
     <path d="M30 92 L29 66 C26 52 24 44 24 38 C24 33 29 31 32 35 L36 44"/>
     <path d="M36 48 L36 20 C36 14 44 14 44 20 L44 46"/>
@@ -158,8 +158,6 @@ const MUDRA_SVGS = {
     <path d="M53 46 L55 18 C55 12 63 12 63 18 L62 48"/>
     <path d="M62 48 L66 28 C66 22 74 22 74 28 L71 58 C70 72 64 80 61 92 Z"/>
   </svg>`,
-
-  // Prithvi Mudra (Earth): ring finger tip touching thumb tip, pinky extended
   earth: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
     <path d="M31 92 L30 74 C24 62 20 50 18 40 C16 32 23 28 28 34 L34 45"/>
     <path d="M34 45 C36 32 45 27 51 34"/>
@@ -170,8 +168,6 @@ const MUDRA_SVGS = {
     <path d="M38 46 C44 48 48 53 50 60"/>
     <circle cx="42" cy="49" r="3" fill="currentColor" stroke="none"/>
   </svg>`,
-
-  // Varun Mudra (Water): pinky tip touching thumb tip, other three fingers straight up
   water: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
     <path d="M30 92 L29 74 C24 64 21 54 22 46 C23 40 28 37 33 40"/>
     <path d="M33 40 L34 20 C34 14 42 14 42 20 L42 42"/>
@@ -182,8 +178,6 @@ const MUDRA_SVGS = {
     <path d="M38 52 C41 60 39 68 35 74"/>
     <path d="M46 52 C54 53 59 59 61 68"/>
   </svg>`,
-
-  // Agni Mudra (Fire): ring finger folded down, thumb pressed horizontally across it
   fire: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
     <path d="M31 92 L30 74 C24 60 20 42 18 30 C17 22 25 20 29 27 L35 42"/>
     <path d="M51 40 L52 14 C52 8 60 8 60 14 L60 42"/>
@@ -192,8 +186,6 @@ const MUDRA_SVGS = {
     <path d="M32 48 C40 43 50 43 56 47 C54 53 43 55 34 52 Z"/>
     <path d="M42 54 C46 62 46 72 52 79"/>
   </svg>`,
-
-  // Vayu Mudra (Air): index finger folded down, thumb pressed across it
   air: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
     <path d="M30 92 L28 70 C24 54 20 34 20 24 C20 18 28 18 30 24 L34 44"/>
     <path d="M34 44 L36 16 C36 10 44 10 44 16 L45 44"/>
@@ -203,8 +195,6 @@ const MUDRA_SVGS = {
     <path d="M42 46 C49 42 58 43 63 48 C60 54 51 55 44 51 Z"/>
     <path d="M45 64 C49 72 54 78 60 82"/>
   </svg>`,
-
-  // Akasha Mudra (Spirit): middle finger touching thumb tip, others extended
   spirit: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
     <path d="M30 92 L28 68 L28 24 C28 18 36 18 36 24 L36 48"/>
     <path d="M36 48 L37 16 C37 10 45 10 45 16 L45 48"/>
@@ -215,6 +205,54 @@ const MUDRA_SVGS = {
     <path d="M58 48 C62 56 64 68 61 78"/>
     <path d="M42 80 C41 72 44 66 50 62"/>
   </svg>`
+};
+
+const ELEMENTS = {
+  earth: {
+    name: "Earth (Prithvi)", noteBase: "C", freqs: { 2: 65.41, 3: 130.81, 4: 261.63 },
+    mudra: "Prithvi Mudra", hands: "Both Hands", mantra: "LAM", phoneticDisplay: "Luhm",
+    combinedCue: "Prithvi Mudra: Ring finger to thumb on both hands. Draw breath down into your belly, hips, and feet. Focus on grounding, slowing racing thoughts, and anchoring attention into the lower body.",
+    mindfulDisplay: "Mindfulness: Visualize standing at the base of a timeless granite mountain, feet rooted deep into rich soil. Let your shoulders drop and your belly soften. When a thought pulls you away, notice it without judgment and return to the steady bedrock beneath you.",
+    tattvaDisplay: "Tattva: Hold the yellow square of Prithvi in mind. Notice heaviness, steadiness, solidity, and grounding support settling through your lower body.",
+    witchcraftDisplay: "Witchcraft: Hold the barred downward triangle of Earth. Sense the altar beneath you, salt and stone, rooted protection, and quiet stability.",
+    tarotDisplay: "Tarot: Suit of Pentacles. Visualize a grounded pentacle—tangible stability, body awareness, steady craft, and practical abundance."
+  },
+  water: {
+    name: "Water (Varuna)", noteBase: "D", freqs: { 2: 73.42, 3: 146.83, 4: 293.66 },
+    mudra: "Varun Mudra", hands: "Left Hand", mantra: "VAM", phoneticDisplay: "Vuhm",
+    combinedCue: "Varun Mudra: Pinky to thumb on your left hand. Soften and expand into your left ribcage and flank. Focus on cooling irritability, emotional flow, and softening tension in the left ribcage and jaw.",
+    mindfulDisplay: "Mindfulness: Unclench your jaw and let your tongue rest softly. Sense floating weightlessly in a calm, moonlit ocean pool. Let a cool tide rinse away internal rigidity, leaving your left side fluid, receptive, and calm.",
+    tattvaDisplay: "Tattva: Hold the silver crescent of Apas/Varuna in mind. Notice coolness, fluidity, contraction giving way to ease, and smooth emotional tides.",
+    witchcraftDisplay: "Witchcraft: Hold the downward triangle of Water. Sense a charged chalice or cool tide washing away tension, restoring intuition and flow.",
+    tarotDisplay: "Tarot: Suit of Cups. Visualize a calm, brimming cup—emotional clarity, receptivity, compassion, and quiet intuition."
+  },
+  fire: {
+    name: "Fire (Agni)", noteBase: "E", freqs: { 2: 82.41, 3: 164.81, 4: 329.63 },
+    mudra: "Agni Mudra", hands: "Right Hand", mantra: "RAM", phoneticDisplay: "Rahm",
+    combinedCue: "Agni Mudra: Ring finger folded under thumb on your right hand. Draw warm breath into your solar plexus and right flank. Focus on building warmth, quiet authority, willpower, and forward momentum.",
+    mindfulDisplay: "Mindfulness: Sit tall with an open chest. Envision standing beside a golden campfire at twilight, feeling clean warmth radiating against your core. Let a bright spark of courage and calm vitality awaken in your solar plexus.",
+    tattvaDisplay: "Tattva: Hold the red upward triangle of Tejas/Agni in mind. Notice crisp warmth, radiant expansion, clarity of will, and quiet vitality in your core.",
+    witchcraftDisplay: "Witchcraft: Hold the upward triangle of Fire. Sense a steady candle flame in your solar plexus—focused will, warmth, and protective courage.",
+    tarotDisplay: "Tarot: Suit of Wands. Visualize a glowing wand—creative spark, quiet authority, courage, and purposeful momentum."
+  },
+  air: {
+    name: "Air (Vayu)", noteBase: "G", freqs: { 2: 98.00, 3: 196.00, 4: 392.00 },
+    mudra: "Vayu Mudra", hands: "Both Hands", mantra: "YAM", phoneticDisplay: "Yahm",
+    combinedCue: "Vayu Mudra: Index finger folded under thumb on both hands. Lift breath smoothly upward through your throat and crown. Focus on clearing brain fog, lifting heaviness, and sharpening wide mental perspective.",
+    mindfulDisplay: "Mindfulness: Imagine standing on a high windswept cliff beneath an endless sky. Feel mental clutter drift outward like passing clouds. Whenever a distraction arises, acknowledge it lightly and return to open, luminous air.",
+    tattvaDisplay: "Tattva: Hold the blue circle of Vayu in mind. Notice lightness, spacious movement, open perspective, and clean airflow around your chest and mind.",
+    witchcraftDisplay: "Witchcraft: Hold the barred upward triangle of Air. Sense rising incense smoke clearing stale energy, bringing sharp focus and open space.",
+    tarotDisplay: "Tarot: Suit of Swords. Visualize a crisp, balanced sword—clear intellect, honest discernment, and cutting through mental fog."
+  },
+  spirit: {
+    name: "Spirit Wheel (Akasha)", noteBase: "A", freqs: { 2: 110.00, 3: 220.00, 4: 440.00 },
+    mudra: "Akasha Mudra", hands: "Both Hands", mantra: "HAM", phoneticDisplay: "Hahm",
+    combinedCue: "Akasha Mudra: Middle finger to thumb on both hands. Gather breath evenly from all directions into the center of your chest. Focus on zero-point stillness, balanced composure, and gathering all four directions into the heart hub.",
+    mindfulDisplay: "Mindfulness: Imagine resting at the center of a luminous, vast cosmic void where all directional winds sink into quiet. Drop beneath surface mental chatter into the calm, still depths of your chest center.",
+    tattvaDisplay: "Tattva: Hold the indigo egg/vesica of Akasha in mind. Notice vast stillness, neutral witness awareness, and quiet equilibrium at your center.",
+    witchcraftDisplay: "Witchcraft: Hold the spiral of Spirit at your center. Sense the circle cast around you—all four quarters balanced in calm, sovereign presence.",
+    tarotDisplay: "Tarot: Major Arcana / The Star. Visualize the spiral hub linking all four suits—perspective, wholeness, and still witness awareness."
+  }
 };
 
 const PRESETS = {
