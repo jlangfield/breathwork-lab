@@ -144,7 +144,7 @@ header p { color: var(--muted); font-size: 0.92rem; }
 .el-btn:hover { filter: brightness(1.15); }
 .el-btn.selected { z-index: 5; }
 
-/* Full-color, full-size symbols with no orb background or border */
+/* Slightly softer inactive symbols so the active one pops */
 .symbol-mark {
   position: absolute;
   inset: 0;
@@ -153,25 +153,20 @@ header p { color: var(--muted); font-size: 0.92rem; }
   justify-content: center;
   z-index: 1;
   pointer-events: none;
-  opacity: 0.72;
+  opacity: 0.58;
   transition: opacity 0.25s ease, filter 0.25s ease;
 }
 
-.symbol-mark svg {
-  width: 100% !important;
-  height: 100% !important;
-}
-
-/* Clean, tight resting glow directly from --active-color */
+/* Single tight halo — keeps thin lines like the pentagram razor sharp */
 .el-btn.selected .symbol-mark {
   opacity: 1;
-  filter: drop-shadow(0 0 4px var(--active-color)) drop-shadow(0 0 8px var(--active-color));
+  filter: drop-shadow(0 0 2px var(--active-color));
 }
 
-/* Slightly wider glow on the mantra pulse, no color-mix */
+/* Subtle pulse bloom without blurring out the symbol geometry */
 .el-btn.mantra-pulse .symbol-mark {
   opacity: 1;
-  filter: drop-shadow(0 0 10px var(--active-color)) drop-shadow(0 0 18px var(--active-color)) brightness(1.15);
+  filter: drop-shadow(0 0 6px var(--active-color)) brightness(1.1);
 }
 
 .orb-idle {
