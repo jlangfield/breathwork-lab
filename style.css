@@ -248,11 +248,23 @@ header p { color: var(--muted); font-size: 0.92rem; }
   width: 104px;
   height: 104px;
   flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: color-mix(in srgb, var(--active-color) 70%, #ffffff);
-  transition: color 0.3s ease, opacity 0.25s ease;
+  background-color: color-mix(in srgb, var(--active-color) 75%, #ffffff);
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  transition: background-color 0.3s ease, opacity 0.25s ease;
+}
+
+.mudra-right {
+  transform: scaleX(-1);
+}
+
+.mudra-icon.is-inactive {
+  opacity: 0.24;
+  background-color: var(--muted);
 }
 
 .mudra-icon svg {
