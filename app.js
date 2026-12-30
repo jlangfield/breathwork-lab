@@ -316,9 +316,6 @@ function clearAllPacerStates() {
 
 function updateCueDisplay(elKey) {
   const el = ELEMENTS[elKey];
-  const flank = document.querySelector(".mudra-flank");
-  if (flank) flank.setAttribute("data-el", elKey);
-
   const activeUrl = `url('${MUDRA_FILES[elKey]}')`;
   const neutralUrl = `url('${MUDRA_FILES.neutral}')`;
 
@@ -327,8 +324,6 @@ function updateCueDisplay(elKey) {
     mudraRight.innerHTML = "";
     mudraLeft.classList.remove("is-inactive");
     mudraRight.classList.remove("is-inactive");
-    mudraLeft.style.visibility = "visible";
-    mudraRight.style.visibility = "visible";
 
     const setMask = (node, url) => {
       node.style.webkitMaskImage = url;
