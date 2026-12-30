@@ -259,11 +259,11 @@ header p { color: var(--muted); font-size: 0.92rem; }
 }
 
 .mudra-left {
-  transform: scaleX(-1);
+  transform: scaleX(-1) !important;
 }
 
 .mudra-right {
-  transform: scaleX(-1);
+  transform: none !important;
 }
 
 .mudra-icon.is-inactive {
