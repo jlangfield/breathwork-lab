@@ -262,6 +262,10 @@ header p { color: var(--muted); font-size: 0.92rem; }
   transform: scaleX(-1) !important;
 }
 
+.mudra-flank[data-el="water"] .mudra-left {
+  transform: none !important;
+}
+
 .mudra-right {
   transform: none !important;
 }
