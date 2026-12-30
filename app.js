@@ -150,13 +150,61 @@ const THEMES = {
 };
 
 // Detailed hand mudra SVGs based on your 5 reference images + neutral inactive hand
-const MUDRA_FILES = {
-  earth: "images/prithvi.png",
-  water: "images/varun.png",
-  fire: "images/agni.png",
-  air: "images/vayu.png",
-  spirit: "images/akasha.png",
-  neutral: "images/prithvi.png" // swap later if you make a relaxed open-hand PNG
+const MUDRA_SVGS = {
+  neutral: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M30 92 L29 66 C26 52 24 44 24 38 C24 33 29 31 32 35 L36 44"/>
+    <path d="M36 48 L36 20 C36 14 44 14 44 20 L44 46"/>
+    <path d="M44 46 L45 14 C45 8 53 8 53 14 L53 46"/>
+    <path d="M53 46 L55 18 C55 12 63 12 63 18 L62 48"/>
+    <path d="M62 48 L66 28 C66 22 74 22 74 28 L71 58 C70 72 64 80 61 92 Z"/>
+  </svg>`,
+  earth: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M31 92 L30 74 C24 62 20 50 18 40 C16 32 23 28 28 34 L34 45"/>
+    <path d="M34 45 C36 32 45 27 51 34"/>
+    <path d="M51 34 L53 14 C53 8 61 8 61 14 L60 44"/>
+    <path d="M60 44 L64 18 C64 12 72 12 72 18 L69 56 C67 70 61 80 58 92 Z"/>
+    <path d="M33 48 C39 42 48 42 50 47 C47 52 38 52 33 48 Z"/>
+    <path d="M35 66 C41 61 48 59 54 58"/>
+    <path d="M38 46 C44 48 48 53 50 60"/>
+    <circle cx="42" cy="49" r="3" fill="currentColor" stroke="none"/>
+  </svg>`,
+  water: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M30 92 L29 74 C24 64 21 54 22 46 C23 40 28 37 33 40"/>
+    <path d="M33 40 L34 20 C34 14 42 14 42 20 L42 42"/>
+    <path d="M42 42 L44 12 C44 6 52 6 52 12 L52 42"/>
+    <path d="M52 42 L56 18 C56 12 64 12 64 18 L63 48 C65 62 62 76 58 92 Z"/>
+    <path d="M33 46 C38 41 44 41 46 46 C43 51 37 51 33 46 Z"/>
+    <path d="M46 46 C51 42 58 43 60 48 C56 52 49 52 46 46 Z"/>
+    <path d="M38 52 C41 60 39 68 35 74"/>
+    <path d="M46 52 C54 53 59 59 61 68"/>
+  </svg>`,
+  fire: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M31 92 L30 74 C24 60 20 42 18 30 C17 22 25 20 29 27 L35 42"/>
+    <path d="M51 40 L52 14 C52 8 60 8 60 14 L60 42"/>
+    <path d="M60 42 L64 16 C64 10 72 10 72 16 L69 56 C67 70 61 80 58 92 Z"/>
+    <path d="M35 44 C37 36 47 36 49 44 L48 62 C47 68 38 68 36 62 Z"/>
+    <path d="M32 48 C40 43 50 43 56 47 C54 53 43 55 34 52 Z"/>
+    <path d="M42 54 C46 62 46 72 52 79"/>
+  </svg>`,
+  air: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M30 92 L28 70 C24 54 20 34 20 24 C20 18 28 18 30 24 L34 44"/>
+    <path d="M34 44 L36 16 C36 10 44 10 44 16 L45 44"/>
+    <path d="M45 44 L48 12 C48 6 56 6 56 12 L55 44"/>
+    <path d="M55 44 C61 40 67 44 68 52 L67 66 C65 78 60 84 58 92 Z"/>
+    <path d="M48 48 C54 44 61 47 62 54 L60 66 C56 70 49 68 48 62 Z"/>
+    <path d="M42 46 C49 42 58 43 63 48 C60 54 51 55 44 51 Z"/>
+    <path d="M45 64 C49 72 54 78 60 82"/>
+  </svg>`,
+  spirit: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M30 92 L28 68 L28 24 C28 18 36 18 36 24 L36 48"/>
+    <path d="M36 48 L37 16 C37 10 45 10 45 16 L45 48"/>
+    <path d="M45 44 C47 32 56 29 61 36"/>
+    <path d="M61 44 L63 16 C63 10 71 10 71 16 L70 54 C68 68 62 78 58 92 Z"/>
+    <path d="M50 42 C54 38 60 38 61 44 C59 49 52 50 50 45 Z"/>
+    <path d="M46 66 C51 58 55 52 58 48"/>
+    <path d="M58 48 C62 56 64 68 61 78"/>
+    <path d="M42 80 C41 72 44 66 50 62"/>
+  </svg>`
 };
 
 const ELEMENTS = {
