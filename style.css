@@ -461,7 +461,3 @@ footer {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-
-.mudra-flank[data-el="water"] .mudra-left {
-  transform: none !important;
-}

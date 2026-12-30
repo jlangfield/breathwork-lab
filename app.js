@@ -316,14 +316,18 @@ function clearAllPacerStates() {
 
 function updateCueDisplay(elKey) {
   const el = ELEMENTS[elKey];
+  const flank = document.querySelector(".mudra-flank");
+  if (flank) flank.setAttribute("data-el", elKey);
+
   const activeUrl = `url('${MUDRA_FILES[elKey]}')`;
-  const neutralUrl = `url('${MUDRA_FILES.neutral}')`;
 
   if (mudraLeft && mudraRight) {
     mudraLeft.innerHTML = "";
     mudraRight.innerHTML = "";
     mudraLeft.classList.remove("is-inactive");
     mudraRight.classList.remove("is-inactive");
+    mudraLeft.style.visibility = "visible";
+    mudraRight.style.visibility = "visible";
 
     const setMask = (node, url) => {
       node.style.webkitMaskImage = url;
@@ -335,34 +339,12 @@ function updateCueDisplay(elKey) {
       setMask(mudraRight, activeUrl);
     } else if (el.hands === "Left Hand") {
       setMask(mudraLeft, activeUrl);
-      setMask(mudraRight, neutralUrl);
-      mudraRight.classList.add("is-inactive");
+      mudraRight.style.visibility = "hidden";
     } else {
-      setMask(mudraLeft, neutralUrl);
-      mudraLeft.classList.add("is-inactive");
+      mudraLeft.style.visibility = "hidden";
       setMask(mudraRight, activeUrl);
     }
   }
-
-  if (combinedCueText) combinedCueText.textContent = el.combinedCue;
-
-  if (practiceMode === "mindful") {
-    moodText.textContent = el.mindfulDisplay;
-    moodText.style.display = "block";
-  } else if (practiceMode === "tattva") {
-    moodText.textContent = el.tattvaDisplay;
-    moodText.style.display = "block";
-  } else if (practiceMode === "witchcraft") {
-    moodText.textContent = el.witchcraftDisplay;
-    moodText.style.display = "block";
-  } else if (practiceMode === "tarot") {
-    moodText.textContent = el.tarotDisplay;
-    moodText.style.display = "block";
-  } else {
-    moodText.textContent = "";
-    moodText.style.display = "none";
-  }
-}
 
 function updateThoughtPlaceholders() {
   const ex = THOUGHT_EXAMPLES[distortionSelect.value] || THOUGHT_EXAMPLES[""];
