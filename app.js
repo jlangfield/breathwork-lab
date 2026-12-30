@@ -316,31 +316,24 @@ function clearAllPacerStates() {
 
 function updateCueDisplay(elKey) {
   const el = ELEMENTS[elKey];
-  const activeUrl = `url('${MUDRA_FILES[elKey]}')`;
-  const neutralUrl = `url('${MUDRA_FILES.neutral}')`;
+  const activeSvg = MUDRA_SVGS[elKey] || "";
+  const neutralSvg = MUDRA_SVGS.neutral;
 
   if (mudraLeft && mudraRight) {
-    mudraLeft.innerHTML = "";
-    mudraRight.innerHTML = "";
     mudraLeft.classList.remove("is-inactive");
     mudraRight.classList.remove("is-inactive");
 
-    const setMask = (node, url) => {
-      node.style.webkitMaskImage = url;
-      node.style.maskImage = url;
-    };
-
     if (el.hands === "Both Hands") {
-      setMask(mudraLeft, activeUrl);
-      setMask(mudraRight, activeUrl);
+      mudraLeft.innerHTML = activeSvg;
+      mudraRight.innerHTML = activeSvg;
     } else if (el.hands === "Left Hand") {
-      setMask(mudraLeft, activeUrl);
-      setMask(mudraRight, neutralUrl);
+      mudraLeft.innerHTML = activeSvg;
+      mudraRight.innerHTML = neutralSvg;
       mudraRight.classList.add("is-inactive");
     } else {
-      setMask(mudraLeft, neutralUrl);
+      mudraLeft.innerHTML = neutralSvg;
       mudraLeft.classList.add("is-inactive");
-      setMask(mudraRight, activeUrl);
+      mudraRight.innerHTML = activeSvg;
     }
   }
 
