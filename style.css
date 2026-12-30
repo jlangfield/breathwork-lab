@@ -263,7 +263,7 @@ header p { color: var(--muted); font-size: 0.92rem; }
 }
 
 .mudra-right {
-  transform: none;
+  transform: scaleX(-1);
 }
 
 .mudra-icon.is-inactive {
