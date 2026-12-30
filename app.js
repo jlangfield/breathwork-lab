@@ -362,6 +362,11 @@ function updateCueDisplay(elKey) {
     moodText.textContent = "";
     moodText.style.display = "none";
   }
+
+  function updateCueDisplay(elKey) {
+  const el = ELEMENTS[elKey];
+  const flank = document.querySelector(".mudra-flank");
+  if (flank) flank.setAttribute("data-el", elKey);
 }
 
 function updateThoughtPlaceholders() {
