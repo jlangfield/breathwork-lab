@@ -330,17 +330,22 @@ function updateCueDisplay(elKey) {
       node.style.maskImage = url;
     };
 
+    mudraLeft.style.visibility = "visible";
+    mudraRight.style.visibility = "visible";
+    mudraLeft.style.transform = "";
+    mudraRight.style.transform = "";
+
     if (el.hands === "Both Hands") {
       setMask(mudraLeft, activeUrl);
       setMask(mudraRight, activeUrl);
     } else if (el.hands === "Left Hand") {
       setMask(mudraLeft, activeUrl);
-      setMask(mudraRight, neutralUrl);
-      mudraRight.classList.add("is-inactive");
+      mudraLeft.style.transform = "scaleX(1)";
+      mudraRight.style.visibility = "hidden";
     } else {
-      setMask(mudraLeft, neutralUrl);
-      mudraLeft.classList.add("is-inactive");
+      mudraLeft.style.visibility = "hidden";
       setMask(mudraRight, activeUrl);
+      mudraRight.style.transform = "";
     }
   }
 
