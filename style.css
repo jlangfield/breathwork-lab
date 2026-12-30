@@ -262,10 +262,6 @@ header p { color: var(--muted); font-size: 0.92rem; }
   transform: scaleX(-1) !important;
 }
 
-.mudra-flank[data-el="water"] .mudra-left {
-  transform: none !important;
-}
-
 .mudra-right {
   transform: none !important;
 }
@@ -464,4 +460,8 @@ footer {
   color: color-mix(in srgb, var(--active-color) 70%, #ffffff);
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+.mudra-flank[data-el="water"] .mudra-left {
+  transform: none !important;
 }
