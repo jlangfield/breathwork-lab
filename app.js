@@ -100,7 +100,7 @@ const THEMES = {
     },
     spirit: {
       color: "#6c5ce7", textColor: "#ffffff",
-      svg: `<svg viewBox="0 0 100 100"><path d="M46 50 A4 4 0 0 1 54 50 A8 8 0 0 1 38 50 A12 12 0 0 1 62 50 A16 16 0 0 1 30 50 A20 20 0 0 1 70 50 A24 24 0 0 1 22 50 A28 28 0 0 1 78 50" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>`
+      svg: `<svg viewBox="0 0 100 100"><polygon points="50,14 82,70 18,70" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><polygon points="50,86 18,30 82,30" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/></svg>`
     }
   },
   tarot: {
@@ -122,7 +122,7 @@ const THEMES = {
     },
     spirit: {
       color: "#6c5ce7", textColor: "#ffffff",
-      svg: `<svg viewBox="0 0 100 100"><path d="M46 50 A4 4 0 0 1 54 50 A8 8 0 0 1 38 50 A12 12 0 0 1 62 50 A16 16 0 0 1 30 50 A20 20 0 0 1 70 50 A24 24 0 0 1 22 50 A28 28 0 0 1 78 50" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>`
+      svg: `<svg viewBox="0 0 100 100"><polygon points="50,10 59,36 86,36 64,52 72,78 50,62 28,78 36,52 14,36 41,36" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linejoin="round" opacity="0"/><polygon points="50,10 58,34 80,20 66,42 90,50 66,58 80,80 58,66 50,90 42,66 20,80 34,58 10,50 34,42 20,20 42,34" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/></svg>`
     }
   },
   tattva: {
@@ -202,8 +202,8 @@ const ELEMENTS = {
     combinedCue: "Akasha Mudra: Middle finger to thumb on both hands. Gather breath evenly from all directions into the center of your chest. Focus on zero-point stillness, balanced composure, and gathering all four directions into the heart hub.",
     mindfulDisplay: "Mindfulness: Imagine resting at the center of a luminous, vast cosmic void where all directional winds sink into quiet. Drop beneath surface mental chatter into the calm, still depths of your chest center.",
     tattvaDisplay: "Tattva: Hold the indigo egg/vesica of Akasha in mind. Notice vast stillness, neutral witness awareness, and quiet equilibrium at your center.",
-    witchcraftDisplay: "Witchcraft: Hold the spiral of Spirit at your center. Sense the circle cast around you—all four quarters balanced in calm, sovereign presence.",
-    tarotDisplay: "Tarot: Major Arcana / The Star. Visualize the spiral hub linking all four suits—perspective, wholeness, and still witness awareness."
+    witchcraftDisplay: "Witchcraft: Hold the double triangle (hexagram) of Spirit at your center. Sense the upward triangle of Fire and downward triangle of Water interlocking—as above, so below—gathering all four elemental quarters into balanced, sovereign presence.",
+    tarotDisplay: "Tarot: Major Arcana / The Star. Visualize the eight-pointed star radiating quietly at your center—hope, renewal, clear perspective, and the still witness awareness linking all four suits."
   }
 };
 
