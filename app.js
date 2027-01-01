@@ -233,34 +233,6 @@ const DISTORTION_EXAMPLES = {
   ]
 };
 
-let exampleIndex = 0;
-
-function updateThoughtPlaceholders() {
-  const list = DISTORTION_EXAMPLES[distortionSelect.value] || DISTORTION_EXAMPLES[""];
-  const ex = list[0];
-  thoughtInput.placeholder = `e.g., ${ex.thought}`;
-  intentInput.placeholder = `e.g., ${ex.intent}`;
-  reframeInput.placeholder = `e.g., ${ex.reframe}`;
-}
-
-distortionSelect.addEventListener("change", () => {
-  exampleIndex = 0;
-  updateThoughtPlaceholders();
-});
-
-if (fillExampleBtn) {
-  fillExampleBtn.addEventListener("click", () => {
-    const list = DISTORTION_EXAMPLES[distortionSelect.value] || DISTORTION_EXAMPLES[""];
-    const ex = list[exampleIndex % list.length];
-    exampleIndex++;
-
-    thoughtInput.value = ex.thought;
-    intentInput.value = ex.intent;
-    reframeInput.value = ex.reframe;
-    [thoughtInput, intentInput, reframeInput].forEach(autoResizeTextarea);
-  });
-}
-
 // Full-color symbols with no orbs and white text
 const THEMES = {
   nature: {
@@ -326,7 +298,7 @@ const THEMES = {
     },
     spirit: {
       color: "#6c5ce7", textColor: "#ffffff",
-      svg: `<svg viewBox="0 0 100 100"><polygon points="50,10 59,36 86,36 64,52 72,78 50,62 28,78 36,52 14,36 41,36" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linejoin="round" opacity="0"/><polygon points="50,10 58,34 80,20 66,42 90,50 66,58 80,80 58,66 50,90 42,66 20,80 34,58 10,50 34,42 20,20 42,34" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/></svg>`
+      svg: `<svg viewBox="0 0 100 100"><polygon points="50,10 58,34 80,20 66,42 90,50 66,58 80,80 58,66 50,90 42,66 20,80 34,58 10,50 34,42 20,20 42,34" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/></svg>`
     }
   },
   tattva: {
@@ -353,14 +325,13 @@ const THEMES = {
   }
 };
 
-// Detailed hand mudra SVGs based on your 5 reference images + neutral inactive hand
 const MUDRA_FILES = {
   earth: "images/prithvi.png",
-  water: "images/varun.png",
+  water: "images/varun.png?v=2",
   fire: "images/agni.png",
   air: "images/vayu.png",
   spirit: "images/akasha.png",
-  neutral: "images/prithvi.png" // swap later if you make a relaxed open-hand PNG
+  neutral: "images/prithvi.png"
 };
 
 const ELEMENTS = {
@@ -436,6 +407,7 @@ let droneGain = null;
 let wakeLockSentinel = null;
 let pendingStageIdx = 0;
 let activeStageIdx = 0;
+let exampleIndex = 0;
 
 const startBtn = document.getElementById("startBtn");
 const stopBtn = document.getElementById("stopBtn");
@@ -521,7 +493,6 @@ function clearAllPacerStates() {
 function updateCueDisplay(elKey) {
   const el = ELEMENTS[elKey];
   const activeUrl = `url('${MUDRA_FILES[elKey]}')`;
-  const neutralUrl = `url('${MUDRA_FILES.neutral}')`;
 
   if (mudraLeft && mudraRight) {
     mudraLeft.innerHTML = "";
@@ -544,7 +515,7 @@ function updateCueDisplay(elKey) {
       setMask(mudraRight, activeUrl);
     } else if (el.hands === "Left Hand") {
       setMask(mudraLeft, activeUrl);
-      mudraLeft.style.transform = "scaleX(1)";
+      mudraLeft.style.transform = "scaleX(-1)";
       mudraRight.style.visibility = "hidden";
     } else {
       mudraLeft.style.visibility = "hidden";
@@ -573,28 +544,42 @@ function updateCueDisplay(elKey) {
   }
 }
 
-function updateThoughtPlaceholders() {
-  const list = ELEMENT_EXAMPLES[currentElKey] || ELEMENT_EXAMPLES.earth;
-  const match = list.find(item => item.distortion === distortionSelect.value) || list[0];
-  thoughtInput.placeholder = `e.g., ${match.thought}`;
-  intentInput.placeholder = `e.g., ${match.intent}`;
-  reframeInput.placeholder = `e.g., ${match.reframe}`;
+function updateExampleBtnLabel(shownCount = null) {
+  if (!fillExampleBtn) return;
+  const list = DISTORTION_EXAMPLES[distortionSelect.value] || DISTORTION_EXAMPLES[""];
+  if (shownCount === null) {
+    fillExampleBtn.textContent = `Cycle through ${list.length} examples`;
+  } else {
+    fillExampleBtn.textContent = `Cycle through ${list.length} examples (${shownCount}/${list.length})`;
+  }
 }
 
-distortionSelect.addEventListener("change", updateThoughtPlaceholders);
+function updateThoughtPlaceholders() {
+  const list = DISTORTION_EXAMPLES[distortionSelect.value] || DISTORTION_EXAMPLES[""];
+  const ex = list[0];
+  thoughtInput.placeholder = `e.g., ${ex.thought}`;
+  intentInput.placeholder = `e.g., ${ex.intent}`;
+  reframeInput.placeholder = `e.g., ${ex.reframe}`;
+}
+
+distortionSelect.addEventListener("change", () => {
+  exampleIndex = 0;
+  updateThoughtPlaceholders();
+  updateExampleBtnLabel(null);
+});
 
 if (fillExampleBtn) {
   fillExampleBtn.addEventListener("click", () => {
-    const list = ELEMENT_EXAMPLES[currentElKey] || ELEMENT_EXAMPLES.earth;
-    const ex = list[exampleIndex % list.length];
+    const list = DISTORTION_EXAMPLES[distortionSelect.value] || DISTORTION_EXAMPLES[""];
+    const currentIdx = exampleIndex % list.length;
+    const ex = list[currentIdx];
     exampleIndex++;
 
-    distortionSelect.value = ex.distortion;
     thoughtInput.value = ex.thought;
     intentInput.value = ex.intent;
     reframeInput.value = ex.reframe;
     [thoughtInput, intentInput, reframeInput].forEach(autoResizeTextarea);
-    updateThoughtPlaceholders();
+    updateExampleBtnLabel(currentIdx + 1);
   });
 }
 
@@ -1190,11 +1175,13 @@ saveLogBtn.addEventListener("click", () => {
   localStorage.setItem("bm_lab_logs", JSON.stringify(logs));
   setAfterPanelEnabled(false);
   distortionSelect.value = "";
+  exampleIndex = 0;
   thoughtInput.value = "";
   intentInput.value = "";
   reframeInput.value = "";
   [thoughtInput, intentInput, reframeInput].forEach(autoResizeTextarea);
   updateThoughtPlaceholders();
+  updateExampleBtnLabel(null);
   renderLogs();
 });
 
@@ -1222,4 +1209,6 @@ document.getElementById("clearLogBtn").addEventListener("click", () => {
 setAfterPanelEnabled(false);
 selectPreset("earth");
 checkHighCharge();
+updateThoughtPlaceholders();
+updateExampleBtnLabel(null);
 renderLogs();
