@@ -14,48 +14,170 @@ const PRACTICE_LABELS = {
   tarot: "Tarot"
 };
 
-const THOUGHT_EXAMPLES = {
-  "": {
-    thought: "e.g., Jaw tight, racing mind before interview...",
-    intent: "e.g., Ground into my body and speak at a calm, steady pace.",
-    reframe: "e.g., A fast heartbeat is just energy—I can take one breath and answer clearly."
-  },
-  "Catastrophizing": {
-    thought: "e.g., If I stumble on one question, I'll blow the whole thing.",
-    intent: "e.g., Stay anchored in the present question rather than jumping to the end.",
-    reframe: "e.g., One imperfect moment doesn't erase my preparation; people recover from small stumbles all the time."
-  },
-  "All-or-Nothing": {
-    thought: "e.g., Either I do this perfectly or it's a total failure.",
-    intent: "e.g., Aim for steady, honest progress instead of perfection.",
-    reframe: "e.g., There is a lot of middle ground between perfect and failure—good enough right now still moves me forward."
-  },
-  "Mind Reading": {
-    thought: "e.g., They didn't smile, so they must be annoyed with me.",
-    intent: "e.g., Let go of guessing and bring my focus back to my own breath.",
-    reframe: "e.g., A neutral expression could mean they're tired or distracted—I don't actually know what they're thinking."
-  },
-  "Should Statements": {
-    thought: "e.g., I should be way further ahead by now.",
-    intent: "e.g., Drop the harsh timeline and meet myself where I actually am tonight.",
-    reframe: "e.g., I'm working with the energy and circumstances I have today, and steady steps still count."
-  },
-  "Emotional Reasoning": {
-    thought: "e.g., I feel anxious, so something bad must be about to happen.",
-    intent: "e.g., Treat anxiety as a passing body sensation, not a prediction.",
-    reframe: "e.g., A strong feeling is uncomfortable, not proof of danger—my body can settle without the worst happening."
-  },
-  "Urge / Craving Wave": {
-    thought: "e.g., Restless chest, strong urge to check my phone or snack right now.",
-    intent: "e.g., Surf the urge for a few breaths without acting on it immediately.",
-    reframe: "e.g., Urges peak and fade like waves; I can sit with this discomfort for two minutes and choose calmly."
-  },
-  "Overwhelmed": {
-    thought: "e.g., Too many tabs open in my head, tight shoulders, shallow breath.",
-    intent: "e.g., Slow the tempo down and focus on just the very next step.",
-    reframe: "e.g., I don't have to solve everything tonight—clearing one small thing after a breath is enough."
-  }
+const ELEMENT_EXAMPLES = {
+  earth: [
+    {
+      distortion: "Catastrophizing",
+      thought: "If I stumble on one question, I'll blow the whole interview.",
+      intent: "Ground into my body and stay anchored in the present question.",
+      reframe: "One imperfect moment doesn't erase my preparation; people recover from small stumbles all the time."
+    },
+    {
+      distortion: "Emotional Reasoning",
+      thought: "My jaw is tight and my heart is racing, so something bad must be about to happen.",
+      intent: "Treat anxiety as a passing body sensation, not a prediction.",
+      reframe: "A strong feeling is uncomfortable, not proof of danger—my body can settle without the worst happening."
+    },
+    {
+      distortion: "Should Statements",
+      thought: "I should be way further ahead by now.",
+      intent: "Drop the harsh timeline and meet myself where my feet actually are tonight.",
+      reframe: "I'm working with the energy and circumstances I have today, and steady steps still count."
+    },
+    {
+      distortion: "Overwhelmed",
+      thought: "Everything feels unmoored and I can't get my mind to stop spinning.",
+      intent: "Drop my attention down into my hips, heels, and the floor beneath me.",
+      reframe: "I don't have to solve the whole week tonight—slowing my breath and taking one step is enough."
+    },
+    {
+      distortion: "All-or-Nothing",
+      thought: "If I can't fix all of this right now, I'm failing.",
+      intent: "Choose one small, tangible action and let the rest wait.",
+      reframe: "There is a lot of middle ground between perfect and failure—steady progress still builds stability."
+    }
+  ],
+  water: [
+    {
+      distortion: "Mind Reading",
+      thought: "They didn't smile, so they must be annoyed with me.",
+      intent: "Soften my jaw and let go of guessing what others are thinking.",
+      reframe: "A neutral expression could mean they're tired or distracted—I don't actually know what's in their head."
+    },
+    {
+      distortion: "Emotional Reasoning",
+      thought: "I feel irritated and hot right now, so they clearly disrespected me on purpose.",
+      intent: "Cool the heat in my left ribcage before I respond.",
+      reframe: "Anger is a signal to pause, not a verdict on someone else's intent."
+    },
+    {
+      distortion: "Urge / Craving Wave",
+      thought: "Restless chest, strong urge to snap back or check my phone right now.",
+      intent: "Surf the urge like a wave for two minutes without acting on it.",
+      reframe: "Urges peak and fade on their own; I can stay fluid and choose my response calmly."
+    },
+    {
+      distortion: "Should Statements",
+      thought: "I shouldn't feel this hurt or frustrated—I should be over it already.",
+      intent: "Allow this feeling to move through me without fighting it.",
+      reframe: "Emotions are weather, not permanent traits; letting it pass takes less energy than resisting it."
+    },
+    {
+      distortion: "Catastrophizing",
+      thought: "This one tense conversation means the whole relationship is ruined.",
+      intent: "Stay open, receptive, and calm in my breath before jumping ahead.",
+      reframe: "A rough moment is uncomfortable, not the end of the story—tension can be repaired once things cool."
+    }
+  ],
+  fire: [
+    {
+      distortion: "All-or-Nothing",
+      thought: "I have no energy today, so there's no point in even starting.",
+      intent: "Kindle one small spark of momentum and give it five minutes.",
+      reframe: "Starting small still counts—momentum usually shows up after the first step, not before."
+    },
+    {
+      distortion: "Should Statements",
+      thought: "I have to feel motivated before I can take action.",
+      intent: "Draw clean warmth into my solar plexus and act with quiet courage.",
+      reframe: "Action creates energy; I don't need peak motivation to move one inch forward."
+    },
+    {
+      distortion: "Emotional Reasoning",
+      thought: "I feel stuck and flat, so nothing I try is going to work.",
+      intent: "Stand tall and awaken steady willpower in my core.",
+      reframe: "Low drive today is a temporary state, not a permanent forecast for what I can build."
+    },
+    {
+      distortion: "Catastrophizing",
+      thought: "If I put myself out there, I'm just going to get rejected again.",
+      intent: "Hold calm authority and focus on showing up honestly.",
+      reframe: "A 'no' is data, not a verdict on my worth—each attempt sharpens my aim."
+    },
+    {
+      distortion: "Overwhelmed",
+      thought: "My chest feels heavy and I'm dragging my feet on everything.",
+      intent: "Burn off inertia with crisp breath and pick one clear target.",
+      reframe: "I only need enough spark for the very next task—nothing beyond that right now."
+    }
+  ],
+  air: [
+    {
+      distortion: "Overwhelmed",
+      thought: "Too many tabs open in my head, shallow breath, pure brain fog.",
+      intent: "Clear stale mental clutter and lift my breath into open space.",
+      reframe: "I can park every non-urgent thought for ten minutes and focus on just one clear thing."
+    },
+    {
+      distortion: "All-or-Nothing",
+      thought: "My thinking feels fuzzy, so I'm completely useless right now.",
+      intent: "Bring crisp, light airflow through my throat and crown.",
+      reframe: "Mental fog is a cue to pause and oxygenate, not proof that I've lost my sharpness."
+    },
+    {
+      distortion: "Mind Reading",
+      thought: "I'm overanalyzing every word of that message trying to decode hidden meaning.",
+      intent: "Step back to a wide sky view and drop the mental loop.",
+      reframe: "Sticking to the plain facts saves energy—I can ask a direct question instead of guessing."
+    },
+    {
+      distortion: "Catastrophizing",
+      thought: "My thoughts are racing from one worst-case scenario to the next.",
+      intent: "Let passing worries drift outward like clouds across a clear sky.",
+      reframe: "Not every thought deserves a seat at the table; I can let hypothetical spirals pass without chasing them."
+    },
+    {
+      distortion: "Should Statements",
+      thought: "I should have all the answers figured out before I speak.",
+      intent: "Stay curious, clear-headed, and open to thinking out loud.",
+      reframe: "Clarity often comes through conversation; I don't need a perfect script to be understood."
+    }
+  ],
+  spirit: [
+    {
+      distortion: "Overwhelmed",
+      thought: "I feel pulled in ten directions at once and completely out of center.",
+      intent: "Gather all four directions back into zero-point stillness at my chest.",
+      reframe: "Everything I need right now is already here—I can return to my center before deciding what's next."
+    },
+    {
+      distortion: "Catastrophizing",
+      thought: "Everything feels chaotic and like the whole plan is falling apart.",
+      intent: "Rest as the quiet witness in the middle of the storm.",
+      reframe: "Circumstances shift, but my presence stays steady; I can meet change from a calm hub."
+    },
+    {
+      distortion: "Should Statements",
+      thought: "I feel like I'm supposed to hold everything together for everyone.",
+      intent: "Release what isn't mine to carry and breathe into balanced equilibrium.",
+      reframe: "Being steady starts with taking care of my own center first."
+    },
+    {
+      distortion: "All-or-Nothing",
+      thought: "I lost my focus today, so my whole practice is ruined.",
+      intent: "Return softly to the center spiral without judgment.",
+      reframe: "Noticing I drifted *is* the practice—every return strengthens my balance."
+    },
+    {
+      distortion: "Urge / Craving Wave",
+      thought: "I'm craving a quick distraction because I don't want to sit with the quiet.",
+      intent: "Hold still presence in my heart center for three slow cycles.",
+      reframe: "Silence feels unfamiliar at first, not dangerous—my nervous system settles when I stop rushing."
+    }
+  ]
 };
+
+let exampleIndex = 0;
 
 // Full-color symbols with no orbs and white text
 const THEMES = {
@@ -370,21 +492,27 @@ function updateCueDisplay(elKey) {
 }
 
 function updateThoughtPlaceholders() {
-  const ex = THOUGHT_EXAMPLES[distortionSelect.value] || THOUGHT_EXAMPLES[""];
-  thoughtInput.placeholder = ex.thought;
-  intentInput.placeholder = ex.intent;
-  reframeInput.placeholder = ex.reframe;
+  const list = ELEMENT_EXAMPLES[currentElKey] || ELEMENT_EXAMPLES.earth;
+  const match = list.find(item => item.distortion === distortionSelect.value) || list[0];
+  thoughtInput.placeholder = `e.g., ${match.thought}`;
+  intentInput.placeholder = `e.g., ${match.intent}`;
+  reframeInput.placeholder = `e.g., ${match.reframe}`;
 }
 
 distortionSelect.addEventListener("change", updateThoughtPlaceholders);
 
 if (fillExampleBtn) {
   fillExampleBtn.addEventListener("click", () => {
-    const ex = THOUGHT_EXAMPLES[distortionSelect.value] || THOUGHT_EXAMPLES[""];
+    const list = ELEMENT_EXAMPLES[currentElKey] || ELEMENT_EXAMPLES.earth;
+    const ex = list[exampleIndex % list.length];
+    exampleIndex++;
+
+    distortionSelect.value = ex.distortion;
     thoughtInput.value = ex.thought;
     intentInput.value = ex.intent;
     reframeInput.value = ex.reframe;
     [thoughtInput, intentInput, reframeInput].forEach(autoResizeTextarea);
+    updateThoughtPlaceholders();
   });
 }
 
