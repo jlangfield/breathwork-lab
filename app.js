@@ -666,6 +666,8 @@ function selectPreset(presetKey) {
   const preset = PRESETS[presetKey];
   ratioSelect.value = preset.ratio;
   if (presetKey === "interview") methodSelect.value = "C";
+  if (ratioSelect._syncPills) ratioSelect._syncPills();
+  if (methodSelect._syncPills) methodSelect._syncPills();
   pendingStageIdx = 0;
   activeStageIdx = 0;
   startBtn.textContent = "Start Session";
@@ -1212,3 +1214,54 @@ checkHighCharge();
 updateThoughtPlaceholders();
 updateExampleBtnLabel(null);
 renderLogs();
+
+function upgradeSelectToPills(selectEl) {
+  if (!selectEl || selectEl.dataset.pillsReady) return;
+  selectEl.dataset.pillsReady = "true";
+  selectEl.classList.add("has-pills");
+
+  const wrap = document.createElement("div");
+  wrap.className = "pill-group";
+  wrap.setAttribute("role", "group");
+
+  const buttons = [];
+
+  Array.from(selectEl.options).forEach(opt => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "pill-btn";
+    btn.textContent = opt.textContent;
+    btn.dataset.value = opt.value;
+
+    btn.addEventListener("click", () => {
+      selectEl.value = opt.value;
+      selectEl.dispatchEvent(new Event("change", { bubbles: true }));
+      syncPills();
+    });
+
+    buttons.push(btn);
+    wrap.appendChild(btn);
+  });
+
+  function syncPills() {
+    buttons.forEach(btn => {
+      btn.classList.toggle("is-active", btn.dataset.value === selectEl.value);
+    });
+  }
+
+  selectEl.addEventListener("change", syncPills);
+  selectEl.insertAdjacentElement("afterend", wrap);
+  syncPills();
+
+  // Expose sync helper so preset changes keep pills highlighted
+  selectEl._syncPills = syncPills;
+}
+
+// Convert the 5 short dropdowns to one-tap pill buttons
+[
+  practiceStyleSelect,
+  ratioSelect,
+  methodSelect,
+  cyclesSelect,
+  octaveSelect
+].forEach(upgradeSelectToPills);

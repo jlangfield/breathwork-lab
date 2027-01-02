@@ -461,3 +461,44 @@ footer {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+/* Pill Button Selectors */
+.pill-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.pill-btn {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  color: inherit;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 0.85rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.12s ease;
+}
+
+.pill-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.pill-btn:active {
+  transform: scale(0.97);
+}
+
+.pill-btn.is-active {
+  background: var(--active-color, #2e8b57);
+  border-color: var(--active-color, #2e8b57);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* Hide the native select when upgraded to pills */
+select.has-pills {
+  display: none;
+}
