@@ -233,6 +233,16 @@ const DISTORTION_EXAMPLES = {
   ]
 };
 
+const DISTORTION_CUES = {
+  "Catastrophizing": "Anchor in the single breath right in front of you—one imperfect moment is rarely the final outcome.",
+  "All-or-Nothing": "Look for the steady middle ground between perfection and failure; small progress still counts.",
+  "Mind Reading": "Release the story about what others think and bring attention back to plain facts and your own body.",
+  "Should Statements": "Soften the word 'should' into 'could'—meet your current energy without harsh pressure.",
+  "Emotional Reasoning": "Treat this feeling as temporary weather in your nervous system, not proof of a permanent truth.",
+  "Urge / Craving Wave": "Let the impulse crest like a wave for two minutes—you don't have to act on it to let it pass.",
+  "Overwhelmed": "Drop everything non-urgent for this session and focus only on the very next exhale."
+};
+
 // Full-color symbols with no orbs and white text
 const THEMES = {
   nature: {
@@ -526,17 +536,22 @@ function updateCueDisplay(elKey) {
 
   if (combinedCueText) combinedCueText.textContent = el.combinedCue;
 
-  if (practiceMode === "mindful") {
-    moodText.textContent = el.mindfulDisplay;
-    moodText.style.display = "block";
-  } else if (practiceMode === "tattva") {
-    moodText.textContent = el.tattvaDisplay;
-    moodText.style.display = "block";
-  } else if (practiceMode === "witchcraft") {
-    moodText.textContent = el.witchcraftDisplay;
-    moodText.style.display = "block";
-  } else if (practiceMode === "tarot") {
-    moodText.textContent = el.tarotDisplay;
+  const baseCue =
+    practiceMode === "mindful" ? el.mindfulDisplay :
+    practiceMode === "tattva" ? el.tattvaDisplay :
+    practiceMode === "witchcraft" ? el.witchcraftDisplay :
+    practiceMode === "tarot" ? el.tarotDisplay : "";
+
+  const distCue = distortionSelect && distortionSelect.value
+    ? DISTORTION_CUES[distortionSelect.value] || ""
+    : "";
+
+  const fullCue = [baseCue, distCue ? `Focus (${distortionSelect.value}): ${distCue}` : ""]
+    .filter(Boolean)
+    .join(" ");
+
+  if (fullCue) {
+    moodText.textContent = fullCue;
     moodText.style.display = "block";
   } else {
     moodText.textContent = "";
@@ -566,6 +581,7 @@ distortionSelect.addEventListener("change", () => {
   exampleIndex = 0;
   updateThoughtPlaceholders();
   updateExampleBtnLabel(null);
+  updateCueDisplay(currentElKey);
 });
 
 if (fillExampleBtn) {
@@ -679,13 +695,32 @@ function selectPreset(presetKey) {
   checkHighCharge();
 }
 
+function getPresetsStartingWith(elKey) {
+  return Object.keys(PRESETS).filter(
+    key => PRESETS[key].stages && PRESETS[key].stages[0].el === elKey
+  );
+}
+
 document.querySelectorAll(".el-btn").forEach(btn => {
   btn.addEventListener("click", () => {
     const elKey = btn.getAttribute("data-el");
-    if (!PRESETS[elKey]) return;
+    const matches = getPresetsStartingWith(elKey);
+    if (!matches.length) return;
+
     if (running) stopSession(false);
-    stateSelect.value = elKey;
-    selectPreset(elKey);
+
+    // If this element is already selected, cycle to the next preset that starts with it
+    let nextPresetKey = matches[0];
+    const currentIdx = matches.indexOf(currentPresetKey);
+    if (currentIdx !== -1 && matches.length > 1) {
+      nextPresetKey = matches[(currentIdx + 1) % matches.length];
+    }
+
+    stateSelect.value = nextPresetKey;
+    selectPreset(nextPresetKey);
+    if (phaseLabel) {
+      phaseLabel.textContent = `${PRESETS[nextPresetKey].label} (${matches.indexOf(nextPresetKey) + 1}/${matches.length})`;
+    }
   });
 });
 
